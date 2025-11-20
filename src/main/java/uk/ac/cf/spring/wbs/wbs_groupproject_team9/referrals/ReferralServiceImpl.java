@@ -1,0 +1,40 @@
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
+
+import java.util.Random;
+
+public class ReferralServiceImpl implements ReferralService {
+
+    public void save(Referral referral) {
+
+    }
+
+    public Referral getReferral(String hospital) {
+        return null;
+    }
+
+    public String generateCode(Referral referral) {
+        StringBuilder code = new StringBuilder();
+        Random rand = new Random();
+        String letters = "abcdefghijklmnopqrstuvwxyz";
+        String upperLetters = letters.toUpperCase();
+
+//      creates a random code of six length
+//      randomly chooses a number, lowercase or uppercase letter to add to the code
+        for (int i = 0; i < 6; i++){
+            if (rand.nextInt(0,3) == 0){
+                code.append(rand.nextInt(0,9));
+            } else if (rand.nextInt(0,3) == 1){
+                int index = rand.nextInt(1,letters.length());
+                code.append(letters.charAt(index));
+            } else {
+                int index = rand.nextInt(1,letters.length());
+                code.append(upperLetters.charAt(index));
+            }
+        }
+        String refCode = code.toString();
+        referral.setCode(refCode);
+        System.out.println(refCode);
+        return refCode;
+    }
+
+}

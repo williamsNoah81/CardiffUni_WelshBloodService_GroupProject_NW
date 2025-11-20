@@ -7,12 +7,13 @@ import org.springframework.web.servlet.ModelAndView;
 @Controller
 public class ReferralController {
 
+    private ReferralService referralService;
 
     @GetMapping({"/lab/referral"})
     public ModelAndView referralPageLab() {
         ModelAndView mav = new ModelAndView("referrals/ReferralLab");
         Referral ref = new Referral("h","a");
-        String code = ref.generateCode();
+        String code = referralService.generateCode(ref);
         mav.addObject("code", code);
         return mav;
     }
