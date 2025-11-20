@@ -11,7 +11,9 @@ public class ReferralController {
     @GetMapping({"/lab/referral"})
     public ModelAndView referralPageLab() {
         ModelAndView mav = new ModelAndView("referrals/ReferralLab");
-
+        Referral ref = new Referral("h","a");
+        String code = ref.generateCode();
+        mav.addObject("code", code);
         return mav;
     }
 
