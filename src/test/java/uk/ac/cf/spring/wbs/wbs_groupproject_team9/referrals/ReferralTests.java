@@ -10,7 +10,7 @@ public class ReferralTests {
     @Test
     public void shouldGenerateCode(){
         Referral ref = new Referral("h","a");
-        ReferralService referralService = new ReferralServiceImpl();
+        ReferralService referralService = new ReferralServiceImpl(new ReferralRepositoryImpl());
         referralService.generateCode(ref);
         assertTrue(ref.getCode().matches("[a-zA-Z0-9]{6}"));
     }

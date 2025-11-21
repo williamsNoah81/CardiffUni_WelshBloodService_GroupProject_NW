@@ -4,5 +4,5 @@ public interface ReferralRepository {
 
     void save(Referral referral);
     Referral getReferral(String hospital);
-    void isUnique(String code);
+    Boolean isUnique(String code);
 }

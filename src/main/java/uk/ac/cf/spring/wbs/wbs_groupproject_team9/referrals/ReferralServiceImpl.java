@@ -1,11 +1,20 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
 
+import org.springframework.stereotype.Service;
+
 import java.util.Random;
 
+@Service
 public class ReferralServiceImpl implements ReferralService {
 
-    public void save(Referral referral) {
+    private final ReferralRepository referralRepository;
 
+    public ReferralServiceImpl(ReferralRepository referralRepository) {
+        this.referralRepository = referralRepository;
+    }
+
+    public void save(Referral referral) {
+        referralRepository.save(referral);
     }
 
     public Referral getReferral(String hospital) {
@@ -17,23 +26,28 @@ public class ReferralServiceImpl implements ReferralService {
         Random rand = new Random();
         String letters = "abcdefghijklmnopqrstuvwxyz";
         String upperLetters = letters.toUpperCase();
+        String refCode = "";
 
-//      creates a random code of six length
-//      randomly chooses a number, lowercase or uppercase letter to add to the code
-        for (int i = 0; i < 6; i++){
-            if (rand.nextInt(0,3) == 0){
-                code.append(rand.nextInt(0,9));
-            } else if (rand.nextInt(0,3) == 1){
-                int index = rand.nextInt(1,letters.length());
-                code.append(letters.charAt(index));
-            } else {
-                int index = rand.nextInt(1,letters.length());
-                code.append(upperLetters.charAt(index));
+        //will repeat until code is unique
+        do {
+            //creates a random code of six length
+            //randomly chooses a number, lowercase or uppercase letter to add to the code
+            for (int i = 0; i < 6; i++){
+                if (rand.nextInt(0,3) == 0){
+                    code.append(rand.nextInt(0,9));
+                } else if (rand.nextInt(0,3) == 1){
+                    int index = rand.nextInt(1,letters.length());
+                    code.append(letters.charAt(index));
+                } else {
+                    int index = rand.nextInt(1,letters.length());
+                    code.append(upperLetters.charAt(index));
+                }
             }
-        }
-        String refCode = code.toString();
+            refCode = code.toString();
+            System.out.println(refCode);
+        } while (!referralRepository.isUnique(refCode));
+
         referral.setCode(refCode);
-        System.out.println(refCode);
         return refCode;
     }
 
