@@ -22,12 +22,20 @@ function addQuestion() {
         <div class="question-header">
         <span class="question-number">${questionNumber}.</span>
             <input type="text" class="question-input" placeholder="Enter question">
+            <button type="button" class="delete-question">X</button>
             </div>
     <div class="answers-container"></div>
     <button type="button" class="add-answer">Add Answer</button>
     `;
-
     questionContainer.appendChild(card);
+
+    // Delete question
+    const deleteBtn = card.querySelector('.delete-question');
+    deleteBtn.addEventListener('click', (e) => {
+        card.remove();
+        updateQuestionNumbers();
+        updateAllBranchDropdowns();
+    });
 
     const addAnswerBtn = card.querySelector('.add-answer');
     const answersContainer = card.querySelector('.answers-container');
@@ -38,12 +46,29 @@ function addQuestion() {
 
     // For adding more answers
     addAnswerBtn.addEventListener('click', (e) => {
-    addAnswerRow(answersContainer);
-    updateAllBranchDropdowns();
+        addAnswerRow(answersContainer);
+        updateDeleteButtons(answersContainer);
+        updateAllBranchDropdowns();
     });
 
     updateQuestionNumbers();
     updateAllBranchDropdowns();
+}
+
+// For deleting a answer, only if there is more than 2
+function updateDeleteButtons(answersContainer) {
+    const rows = answersContainer.querySelectorAll('.answers-row');
+    rows.forEach(((row, index) => {
+        const btn = row.querySelector('.delete-answer');
+        if (!btn) return;
+
+        // Hide the delete button if there is 2 or less answers
+        if (rows.length <=2 || index < 2) {
+            btn.style.display = 'none';
+        } else {
+            btn.style.display = 'inline-block';
+        }
+    }));
 }
 
 function addAnswerRow(answersContainer) {
@@ -60,10 +85,22 @@ function addAnswerRow(answersContainer) {
     <span>Go to:</span>
     <select class="branch-select"></select>
     </div>
+    <button type="button" class="delete-answer">X</button>
     `;
 
     answersContainer.appendChild(row);
     fillBranchOptions(row.querySelector(".branch-select"));
+
+    const deleteBtn = row.querySelector('.delete-answer');
+    deleteBtn.addEventListener('click', (e) => {
+        const rows = answersContainer.querySelectorAll('.answers-row');
+        if(rows.length > 2){
+            row.remove();
+            updateDeleteButtons(answersContainer);
+            updateAllBranchDropdowns();
+        }
+    })
+    updateDeleteButtons(answersContainer);
 }
 
 // Update question number
@@ -112,13 +149,18 @@ function fillBranchOptions(selectElement) {
         selectElement.appendChild(o);
     });
 
-    // Enf of form option
+    // End the form option
     const endOption = document.createElement("option");
     endOption.value = "end";
     endOption.textContent = "End of form";
     selectElement.appendChild(endOption);
 
-
+    // End the form and tell client to refer to RCI
+    const endReferOption = document.createElement("option");
+    endReferOption.value = "end_refer";
+    endReferOption.textContent = "End - Refer to RCI";
+    selectElement.appendChild(endReferOption);
+    
     if (previous) {
         const match = [...selectElement.options].find(o => o.value === previous);
         if (match) {
