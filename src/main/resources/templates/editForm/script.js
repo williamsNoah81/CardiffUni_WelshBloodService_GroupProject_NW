@@ -8,6 +8,14 @@ addQuestionBtn.addEventListener('click', (e) => {
     updateAllBranchDropdowns();
 });
 
+// Let the info box auto expand as the user types
+document.addEventListener('input', function (e) {
+    if (e.target.classList.contains("question-info")){
+        e.target.style.height = "auto";
+        e.target.style.height = (e.target.scrollHeight) + "px";
+    }
+})
+
 // Start with one question
 addQuestion();
 
@@ -20,14 +28,32 @@ function addQuestion() {
     card.dataset.questionID = questionNumber;
     card.innerHTML =`
         <div class="question-header">
-        <span class="question-number">${questionNumber}.</span>
+            <span class="question-number">${questionNumber}.</span>
             <input type="text" class="question-input" placeholder="Enter question">
-            <button type="button" class="delete-question">X</button>
-            </div>
-    <div class="answers-container"></div>
-    <button type="button" class="add-answer">Add Answer</button>
+            <button type="button" class="delete-question">X</button>  
+        </div>
+        <div class="info-row">
+            <button type="button" class="toggle-info"> Add info</button>
+            <textarea class="question-info" placeholder="Enter info (optional)"></textarea>
+        </div>
+        <div class="answers-container"></div>
+        <button type="button" class="add-answer">Add Answer</button>
     `;
     questionContainer.appendChild(card);
+
+    // For toggling to add info
+    const toggleDescriptionButton = card.querySelector(".toggle-info");
+    const descriptionBox = card.querySelector(".question-info");
+
+    toggleDescriptionButton.addEventListener('click', (e) => {
+        descriptionBox.classList.toggle("is-visible");
+        if (descriptionBox.classList.contains("is-visible")) {
+            toggleDescriptionButton.textContent = "Hide info";
+        } else{
+            toggleDescriptionButton.textContent = "Add info";
+        }
+
+    })
 
     // Delete question
     const deleteBtn = card.querySelector('.delete-question');
@@ -160,7 +186,7 @@ function fillBranchOptions(selectElement) {
     endReferOption.value = "end_refer";
     endReferOption.textContent = "End - Refer to RCI";
     selectElement.appendChild(endReferOption);
-    
+
     if (previous) {
         const match = [...selectElement.options].find(o => o.value === previous);
         if (match) {
