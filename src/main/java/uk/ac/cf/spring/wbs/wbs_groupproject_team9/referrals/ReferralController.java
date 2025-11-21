@@ -35,7 +35,7 @@ public class ReferralController {
 
     @PostMapping({"lab/referral"})
     public ModelAndView generateCodeForHospital (){
-        ModelAndView mav = new ModelAndView("referrals/ReferralLab");
+        ModelAndView mav = new ModelAndView("redirect:/lab/referral?=");
         return  mav;
     }
 
