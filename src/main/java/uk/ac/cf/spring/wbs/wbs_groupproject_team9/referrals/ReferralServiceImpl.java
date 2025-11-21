@@ -2,6 +2,7 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
 
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Random;
 
 @Service
@@ -18,7 +19,11 @@ public class ReferralServiceImpl implements ReferralService {
     }
 
     public Referral getReferral(String hospital) {
-        return null;
+        return referralRepository.getReferral(hospital);
+    }
+
+    public List<Referral> getAllReferrals() {
+        return referralRepository.getAllReferrals();
     }
 
     public String generateCode(Referral referral) {

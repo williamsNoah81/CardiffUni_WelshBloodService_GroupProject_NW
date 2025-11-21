@@ -10,11 +10,9 @@
 <form>
     <div class="form-group">
         <label for="hospitalDropDown">Choose Hospital</label>
-        <select id="hospitalDropDown" class="form-select" aria-label="Choose Hospital">
+        <select  id="hospitalDropDown" class="form-select" aria-label="Choose Hospital">
             <option selected>Choose Hospital</option>
-            <option value="1">abc</option>
-            <option value="2">def</option>
-            <option value="3">ghi</option>
+            <option th:each="referral : ${referrals}" th:text="${referral.getHospital()}" th:value="${referral.getCode()}"></option>
         </select>
         <button type="button" class="btn btn-primary">Generate Code</button>
     </div>

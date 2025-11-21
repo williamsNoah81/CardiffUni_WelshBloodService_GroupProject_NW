@@ -2,6 +2,8 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
 
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public class ReferralRepositoryImpl implements ReferralRepository {
     public void save(Referral referral) {
@@ -10,6 +12,11 @@ public class ReferralRepositoryImpl implements ReferralRepository {
 
     public Referral getReferral(String hospital) {
         return null;
+    }
+
+    public List<Referral> getAllReferrals() {
+        return List.of(new  Referral("Hospital A"),
+                new Referral("Hospital B"));
     }
 
     public Boolean isUnique(String code) {
