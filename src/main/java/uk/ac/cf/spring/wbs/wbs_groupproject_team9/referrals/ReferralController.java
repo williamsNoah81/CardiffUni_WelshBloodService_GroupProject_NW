@@ -2,9 +2,12 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class ReferralController {
@@ -14,16 +17,28 @@ public class ReferralController {
     public ReferralController(ReferralService referralService) {this.referralService = referralService;}
 
     @GetMapping({"/lab/referral"})
-    public ModelAndView referralPageLab() {
+    public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)Optional<String> thisHospital) {
         ModelAndView mav = new ModelAndView("referrals/ReferralLab");
-        Referral ref = new Referral("h","a");
-        String code = referralService.generateCode(ref);
+        String code;
+        if(thisHospital.isPresent()) {
+            code = referralService.getReferral(thisHospital.toString()).getCode();
+        } else {
+            code = "";
+        }
+
         mav.addObject("code", code);
 
         List<Referral> referrals = referralService.getAllReferrals();
         mav.addObject("referrals", referrals);
         return mav;
     }
+
+    @PostMapping({"lab/referral"})
+    public ModelAndView generateCodeForHospital (){
+        ModelAndView mav = new ModelAndView("referrals/ReferralLab");
+        return  mav;
+    }
+
 
     @GetMapping({"hospital/referral"})
     public ModelAndView referralPageHospital() {

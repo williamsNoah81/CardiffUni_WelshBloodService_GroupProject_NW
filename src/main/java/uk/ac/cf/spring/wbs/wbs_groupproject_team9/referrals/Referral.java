@@ -14,5 +14,6 @@ public class Referral {
 
 public  Referral(String Hospital) {
     this.Hospital = Hospital;
+    this.Code = " ";
 }
 }
