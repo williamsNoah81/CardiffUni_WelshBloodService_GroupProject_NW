@@ -24,12 +24,12 @@ function addQuestion() {
             <input type="text" class="question-input" placeholder="Enter question">
             </div>
     <div class="answers-container"></div>
-    <button type="button" class="add-answer-btn">Add Answer</button>
+    <button type="button" class="add-answer">Add Answer</button>
     `;
 
     questionContainer.appendChild(card);
 
-    const addAnswerBtn = card.querySelector('.add-answer-btn');
+    const addAnswerBtn = card.querySelector('.add-answer');
     const answersContainer = card.querySelector('.answers-container');
 
     // Always atleast 2 answers
@@ -56,7 +56,7 @@ function addAnswerRow(answersContainer) {
     <input type="radio" disabled>
     <input type="text" class="answer-input" placeholder="Answer option">
     </div>
-    <div class="branching-logic">
+    <div>
     <span>Go to:</span>
     <select class="branch-select"></select>
     </div>
