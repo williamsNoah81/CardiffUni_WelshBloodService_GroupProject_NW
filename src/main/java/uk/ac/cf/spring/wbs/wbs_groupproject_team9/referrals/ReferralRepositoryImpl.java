@@ -6,6 +6,10 @@ import java.util.List;
 
 @Repository
 public class ReferralRepositoryImpl implements ReferralRepository {
+
+    private JdbcTemplate jdbc;
+    private RowMapper<Referral> rowMapper;
+
     public void save(Referral referral) {
 
     }
