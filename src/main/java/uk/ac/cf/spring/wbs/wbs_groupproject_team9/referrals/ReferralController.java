@@ -2,6 +2,7 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
@@ -34,8 +35,11 @@ public class ReferralController {
     }
 
     @PostMapping({"lab/referral"})
-    public ModelAndView generateCodeForHospital (){
-        ModelAndView mav = new ModelAndView("redirect:/lab/referral?=");
+    public ModelAndView generateCodeForHospital (@ModelAttribute String hospitalName) {
+        Referral ref = referralService.getReferral(hospitalName);
+        referralService.generateCode(ref);
+
+        ModelAndView mav = new ModelAndView("redirect:/lab/referral?hospital=" + hospitalName);
         return  mav;
     }
 

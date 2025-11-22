@@ -11,12 +11,12 @@ public class ReferralRepositoryImpl implements ReferralRepository {
     }
 
     public Referral getReferral(String hospital) {
-        return null;
+        return (new  Referral("HospitalA"));
     }
 
     public List<Referral> getAllReferrals() {
-        return List.of(new  Referral("Hospital A"),
-                new Referral("Hospital B"));
+        return List.of(new  Referral("HospitalA"),
+                new Referral("HospitalB"));
     }
 
     public Boolean isUnique(String code) {
