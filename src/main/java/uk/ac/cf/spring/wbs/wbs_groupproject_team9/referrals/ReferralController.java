@@ -39,8 +39,7 @@ public class ReferralController {
         Referral ref = referralService.getReferral(hospitalName);
         referralService.generateCode(ref);
 
-        ModelAndView mav = new ModelAndView("redirect:/lab/referral?hospital=" + hospitalName);
-        return  mav;
+        return new ModelAndView("redirect:/lab/referral?hospital=" + hospitalName);
     }
 
 
