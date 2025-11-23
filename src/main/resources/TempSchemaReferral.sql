@@ -1,3 +1,4 @@
+drop table if exists hospitals;
 create table if not exists hospitals (
     id int PRIMARY KEY auto_increment,
     name varchar(150) NOT NULL,

@@ -18,8 +18,7 @@ public class ReferralServiceImpl implements ReferralService {
         referralRepository.save(referral);
     }
 
-    public Referral getReferral(String hospital) {
-        return referralRepository.getReferral(hospital);
+    public Referral getReferral(String hospital) { return referralRepository.getReferral(hospital);
     }
 
     public List<Referral> getAllReferrals() {
@@ -52,6 +51,7 @@ public class ReferralServiceImpl implements ReferralService {
             System.out.println(refCode);
         } while (!referralRepository.isUnique(refCode));
 
+//        save(referral);
         referral.setCode(refCode);
         return refCode;
     }

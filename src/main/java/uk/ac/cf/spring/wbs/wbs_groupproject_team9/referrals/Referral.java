@@ -12,8 +12,8 @@ public class Referral {
     private String Hospital;
     private String Code;
 
-public  Referral(String Hospital) {
+public Referral(String Hospital) {
     this.Hospital = Hospital;
-    this.Code = "abc";
+    this.Code = "";
 }
 }
