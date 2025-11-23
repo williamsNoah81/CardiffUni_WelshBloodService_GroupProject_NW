@@ -37,10 +37,15 @@ public class ReferralController {
     @PostMapping({"lab/referral"})
     public ModelAndView generateCodeForHospital (@ModelAttribute String hospitalName) {
         System.out.println("hospitalName: " + hospitalName);
-        Referral ref = referralService.getReferral(hospitalName);
-        referralService.generateCode(ref);
+        if(hospitalName.isEmpty()) {
+            return new ModelAndView("redirect:/lab/referral");
+        } else {
+            Referral ref = referralService.getReferral(hospitalName);
+            referralService.generateCode(ref);
 
-        return new ModelAndView("redirect:/lab/referral?hospital=" + hospitalName);
+            return new ModelAndView("redirect:/lab/referral?hospital=" + hospitalName);
+
+        }
     }
 
 

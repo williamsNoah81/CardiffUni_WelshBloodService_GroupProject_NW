@@ -7,18 +7,18 @@
 </head>
 <body>
 <div class="container">
-<form th:action="@{/lab/referral}" th:method="post" >
+<form action="/lab/referral" method="post">
     <div class="form-group">
         <label for="hospitalDropDown">Choose Hospital</label>
-        <select th:field="" id="hospitalDropDown" class="form-select" aria-label="Choose Hospital">
+        <select id="hospitalDropDown" class="form-select" aria-label="Choose Hospital">
             <option selected>Choose Hospital</option>
-            <option th:each="referral : ${referrals}" th:text="${referral.getHospital()}" th:value="${referral.getHospital()}"></option>
+            <option th:each="referral : ${referrals}" th:value="${referral.getHospital()}" th:text="${referral.getHospital()}"></option>
         </select>
         <button type="submit" class="btn btn-primary">Generate Code</button>
     </div>
 </form>
 
-<div class="card" style="width: 18rem;">
+<div class="card" style="width: 22rem;">
     <div class="card-body">
         <h5 class="card-title">The code is:</h5>
         <h6 th:text="${code}"  class="card-subtitle mb-2 text-muted"></h6>

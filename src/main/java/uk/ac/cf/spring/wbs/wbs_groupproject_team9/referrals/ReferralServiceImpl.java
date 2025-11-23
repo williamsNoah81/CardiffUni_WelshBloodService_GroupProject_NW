@@ -40,10 +40,10 @@ public class ReferralServiceImpl implements ReferralService {
                 if (rand.nextInt(0,3) == 0){
                     code.append(rand.nextInt(0,9));
                 } else if (rand.nextInt(0,3) == 1){
-                    int index = rand.nextInt(1,letters.length());
+                    int index = rand.nextInt(0,letters.length());
                     code.append(letters.charAt(index));
                 } else {
-                    int index = rand.nextInt(1,letters.length());
+                    int index = rand.nextInt(0,upperLetters.length());
                     code.append(upperLetters.charAt(index));
                 }
             }
