@@ -5,9 +5,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 @Repository
 public class ReferralRepositoryImpl implements ReferralRepository {
@@ -46,9 +44,9 @@ public class ReferralRepositoryImpl implements ReferralRepository {
     }
 
     public Boolean isUnique(String code) {
-        //temporarily returns true
-        String sql = "select count(1) from hospitals where reference_code = ?";
-        boolean result = jdbc.query(sql,rowMapper,code).isEmpty();
+        String sql = "select name, reference_code from hospitals where reference_code = ?";
+        int rows = jdbc.query(sql,rowMapper,code).size();
+        boolean result =  rows == 0;
         System.out.println(result);
         return result;
 //        return true;

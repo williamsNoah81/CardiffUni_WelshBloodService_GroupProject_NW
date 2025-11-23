@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Controller
@@ -18,15 +19,16 @@ public class ReferralController {
     public ReferralController(ReferralService referralService) {this.referralService = referralService;}
 
     @GetMapping({"/lab/referral"})
-    public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)Optional<String> thisHospital) {
+    public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
         ModelAndView mav = new ModelAndView("referrals/ReferralLab");
         String code;
-        if(thisHospital.isPresent()) {
-            code = referralService.getReferral(thisHospital.toString()).getCode();
+        System.out.println("hospital: " + thisHospital);
+        if(thisHospital != null) {
+            code = referralService.getReferral(thisHospital).getCode();
         } else {
             code = "";
         }
-
+        System.out.println(code);
         mav.addObject("code", code);
 
         List<Referral> referrals = referralService.getAllReferrals();
@@ -38,7 +40,9 @@ public class ReferralController {
     public ModelAndView generateCodeForHospital (@ModelAttribute String hospitalName) {
         System.out.println("hospitalName: " + hospitalName);
         if(hospitalName.isEmpty()) {
-            return new ModelAndView("redirect:/lab/referral");
+            Referral ref = referralService.getReferral("Hospital A");
+            referralService.generateCode(ref);
+            return new ModelAndView("redirect:/lab/referral?hospital=Hospital A");
         } else {
             Referral ref = referralService.getReferral(hospitalName);
             referralService.generateCode(ref);
