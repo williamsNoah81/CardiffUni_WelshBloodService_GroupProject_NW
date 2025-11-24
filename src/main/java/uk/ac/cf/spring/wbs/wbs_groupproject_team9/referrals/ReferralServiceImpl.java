@@ -1,0 +1,58 @@
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
+
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Random;
+
+@Service
+public class ReferralServiceImpl implements ReferralService {
+
+    private final ReferralRepository referralRepository;
+
+    public ReferralServiceImpl(ReferralRepository referralRepository) {
+        this.referralRepository = referralRepository;
+    }
+
+    public void save(Referral referral) {
+        referralRepository.save(referral);
+    }
+
+    public Referral getReferral(String hospital) { return referralRepository.getReferral(hospital);
+    }
+
+    public List<Referral> getAllReferrals() {
+        return referralRepository.getAllReferrals();
+    }
+
+    public String generateCode(Referral referral) {
+        StringBuilder code = new StringBuilder();
+        Random rand = new Random();
+        String letters = "abcdefghijklmnopqrstuvwxyz";
+        String upperLetters = letters.toUpperCase();
+        String refCode = "";
+
+        //will repeat until code is unique
+        do {
+            //creates a random code of six length
+            //randomly chooses a number, lowercase or uppercase letter to add to the code
+            for (int i = 0; i < 6; i++){
+                if (rand.nextInt(0,3) == 0){
+                    code.append(rand.nextInt(0,9));
+                } else if (rand.nextInt(0,3) == 1){
+                    int index = rand.nextInt(0,letters.length());
+                    code.append(letters.charAt(index));
+                } else {
+                    int index = rand.nextInt(0,upperLetters.length());
+                    code.append(upperLetters.charAt(index));
+                }
+            }
+            refCode = code.toString();
+        } while (!referralRepository.isUnique(refCode));
+
+        referral.setCode(refCode);
+        save(referral);
+        return refCode;
+    }
+
+}
