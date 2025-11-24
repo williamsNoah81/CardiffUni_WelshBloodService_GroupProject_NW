@@ -2,25 +2,59 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Form</title>
+    <title>Questionnaire Editor</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="brand-header">
-    <h1 class="page-heading"> Questionnaire editor</h1>
-</div>
-    <div class="form-container">
-        <header class="toolbar">
-            <input class="form-title" id="form-title" type="text" placeholder="Title" />
-            <!-- Top bar with add button -->
-            <button class="add-question" id="add-question">+ Add Question</button>
+    <div class="brand-header">
+        <h1 class="page-heading"> Questionnaire editor</h1>
+    </div>
+
+    <!-- Container for all the quiz settings -->
+    <div class="container">
+        <header class="questionnaire-settings-header">
+            <label class="section-heading">Questionnaire Settings</label>
+        </header>
+        <div class="questionnaire-settings-row">
+                <div class="select-category">
+                    <label class="category-label"> Category</label>
+                    <select class="category-dropdown">
+                        <option>ABO</option>
+                        <option>Rh</option>
+                        <option>Antibody ID</option>
+                        <option>Autoantibody ID</option>
+                        <option>Crossmatch</option>
+                    </select>
+            </div>
+
+            <div class="select-title">
+                <label class="title-label"> Title</label>
+                <input class="form-title-input" type="text" Value="Quiz title">
+            </div>
+        </div>
+
+
+        <div class="statement-section">
+            <label class="opening-statement-label">Opening statements</label>
+            <textarea class="opening-statement-textarea"></textarea>
+        </div>
+    </div>
+
+    <!-- Container for all the questions -->
+    <div class="container">
+        <header class="questionnaire-settings-header">
+            <label class="section-heading">Questions</label>
         </header>
 
         <!-- Where the questions get added -->
         <main id="question-container"></main>
-        <button class="save-form" id="save-form">Save Questionnaire</button>
-    </div>
-<script src="script.js"></script>
 
+        <div class="actions-row">
+            <button class="add-question" id="add-question">+ Add Question</button>
+            <button class="save-form" id="save-form">Save Questionnaire</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

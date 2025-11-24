@@ -7,7 +7,6 @@ body {
     color: white;
     text-align: center;
     padding: 60px 20px 100px 20px;
-
     border-bottom-left-radius: 50% 20%;
     border-bottom-right-radius: 50% 20%;
     margin-bottom: -50px;
@@ -20,7 +19,7 @@ body {
     padding-top: 20px;
 }
 
-.form-container {
+.container {
     position: relative;
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     background: white;
@@ -31,30 +30,80 @@ body {
     padding: 15px 15px 15px 15px;
 }
 
-.toolbar {
+.questionnaire-settings-header{
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.section-heading {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.questionnaire-settings-row {
     display: flex;
-    gap: 40%;
-    justify-content: center;
-    margin-bottom: 15px;
+    gap: 20px;
+    margin-bottom: 20px;
 }
 
-.form-title{
-    font-size: 24px;
-    font-weight: 500;
-    border: none;
-    background: transparent;
-    padding: 6px 0;
-    outline: none;
+.select-category{
+    flex: 1;
+}
+
+.category-label, .title-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.select-title {
+    flex: 2;
+}
+
+.category-dropdown, .form-title-input {
     width: 100%;
-    color:#555;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    border: 1px solid #ccc;
 }
 
-.form-title:hover{
-    background: #f3f3f3;
+.category-dropdown:focus,
+.form-title-input:focus {
+    border-color: #FF2E2E;
+    box-shadow: 0 0 0 3px rgba(255, 46, 46, 0.1);
 }
 
-.form-title:focus{
-    border-bottom: 2px solid #cd1312;
+.statement-section {
+    margin-top: 10px;
+}
+
+.opening-statement-label{
+    display:block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.opening-statement-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 100px;
+    max-height: 160px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: vertical;
+    outline: none;
+}
+
+.opening-statement-textarea:focus {
+    border-color: #FF2E2E;
+    box-shadow: 0 0 0 3px rgba(255, 46, 46, 0.1);
 }
 
 .add-question{
@@ -87,7 +136,7 @@ body {
     background: #FF2E2E;
     cursor: pointer;
     transition: 0.15s ease;
-    margin-left: 10px;
+    margin-left: 0px;
 }
 
 .save-form:hover{
@@ -265,4 +314,11 @@ body {
 
 .delete-answer:hover{
     color: #cd1312;
+}
+
+.actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
 }
