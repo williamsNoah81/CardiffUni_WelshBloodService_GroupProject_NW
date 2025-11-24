@@ -41,14 +41,14 @@ public class ReferralController {
     public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral) {
         String hospitalName = referral.getHospital();
         System.out.println("hospitalName: " + hospitalName);
-        if(hospitalName == null) {
+        if(hospitalName == null || hospitalName.equals("Choose")) {
             return new ModelAndView("redirect:/lab/referral");
         } else {
             Referral ref = referralService.getReferral(hospitalName);
-            referralService.generateCode(ref);
-
+            if (ref.getCode() == null) {
+                referralService.generateCode(ref);
+            }
             return new ModelAndView("redirect:/lab/referral?hospital=" + hospitalName);
-
         }
     }
 
