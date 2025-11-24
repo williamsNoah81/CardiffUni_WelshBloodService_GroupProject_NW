@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WBS - Labs Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --brand-red: #EF3A3A;
+            --brand-dark-red: #d12c2c;
+            --bg-light: #f4f6f8;
+            --text-dark: #2c3e50;
+            --card-hover-shadow: 0 15px 30px rgba(239, 58, 58, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .custom-header {
+            background-color: var(--brand-red);
+            padding-top: 1.5rem;
+            padding-bottom: 3rem;
+            border-bottom-left-radius: 50% 30px;
+            border-bottom-right-radius: 50% 30px;
+            position: relative;
+            width: 100%;
+        }
+
+        .navbar-pill {
+            background: white;
+            border-radius: 50px;
+            padding: 0.6rem 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            color: #333;
+            font-weight: 700;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: #cc0000;
+            margin-right: 12px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: #f8f9fa;
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background-color: var(--brand-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+
+        .page-header-text {
+            color: white;
+            text-align: center;
+            margin-top: 2rem;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem 1rem 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #888;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--brand-red);
+            padding-left: 12px;
+        }
+
+        .action-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--brand-red);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .action-card:hover::before {
+            opacity: 1;
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background-color: #FFF5F5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+            color: var(--brand-red);
+        }
+
+        .action-card:hover .icon-wrapper {
+            background-color: var(--brand-red);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .icon-wrapper i {
+            font-size: 2rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #222;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .row {
+            --bs-gutter-x: 1.5rem;
+            --bs-gutter-y: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="custom-header">
+    <div class="container-fluid px-3 px-md-5">
+        <div class="navbar-pill">
+            <div class="logo-area">
+                <i class="fas fa-heart logo-icon"></i>
+                <div>
+                    <div>Gwasanaeth Gwaed Cymru</div>
+                    <div>Welsh Blood Service</div>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <span class="d-none d-sm-inline">Labs Administrator</span>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-header-text">
+            <h2>Laboratory Portal</h2>
+            <p class="mb-0 opacity-75">Manage referrals, hospitals, and system data</p>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+
+    <div class="section-label">Hospital Management</div>
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="action-card" onclick="console.log('Create Hospital')">
+                <div class="icon-wrapper">
+                    <i class="fas fa-hospital-user"></i>
+                </div>
+                <h3 class="card-title">Create New Hospital</h3>
+                <p class="card-desc">Register a new hospital facility into the network to allow them to submit referrals.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="action-card" onclick="console.log('View Referrals')">
+                <div class="icon-wrapper">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3 class="card-title">View Hospital Referrals</h3>
+                <p class="card-desc">Browse incoming referrals from all hospitals and manage their status.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-label">Data & Insights</div>
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="action-card" onclick="console.log('Analytics')">
+                <div class="icon-wrapper">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3 class="card-title">Referral Trends & Analytics</h3>
+                <p class="card-desc">Visualise data regarding complex samples, turnaround times, and hospital submission rates.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-label">System Configuration</div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="action-card" onclick="console.log('Create Questionnaire')">
+                <div class="icon-wrapper">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <h3 class="card-title">Create Questionnaire</h3>
+                <p class="card-desc">Build new decision trees or educational forms for hospital users.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="action-card" onclick="console.log('Edit Questionnaire')">
+                <div class="icon-wrapper">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3 class="card-title">Edit Questionnaire</h3>
+                <p class="card-desc">Update existing questionnaires, modify logic, or archive old forms.</p>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
