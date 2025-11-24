@@ -11,16 +11,4 @@ public class LoginController {
     public String showLoginForm() {
         return "login/login";
     }
-
-    @GetMapping("/labHome")
-    @ResponseBody
-    public String labHome() {
-        return "/labHome";
-    }
-
-    @GetMapping("/hospitalHome")
-    @ResponseBody
-    public String hospitalHome() {
-        return "/hospitalHome";
-    }
 }
