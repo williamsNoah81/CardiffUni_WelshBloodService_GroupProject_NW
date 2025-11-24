@@ -3,7 +3,7 @@ create database if not exists wbs_schema;
 use wbs_schema;
 
 create table if not exists roles (
-     id UUID PRIMARY KEY,
+     id int PRIMARY KEY,
      name VARCHAR(50) NOT NULL
 );
 
@@ -30,9 +30,18 @@ create table if not exists users (
          foreign key (reference_code) references hospitals(reference_code)
 );
 
+create table if not exists categories (
+    id UUID PRIMARY KEY,
+    name varchar(150) NOT NULL
+);
+
 create table if not exists questionnaire (
      id UUID PRIMARY KEY,
-     name varchar(150) NOT NULL
+     category_id UUID NOT NULL,
+     name varchar(150) NOT NULL,
+
+     constraint fk_categoryId
+     foreign key (category_id) references categories(id)
 );
 
 create table if not exists questions (
