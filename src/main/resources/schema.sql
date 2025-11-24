@@ -1,6 +1,3 @@
-drop database if exists wbs_schema;
-create database if not exists wbs_schema;
-use wbs_schema;
 
 create table if not exists roles (
      id UUID PRIMARY KEY,
