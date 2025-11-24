@@ -33,14 +33,11 @@ public class ReferralRepositoryImpl implements ReferralRepository {
     public Referral getReferral(String hospital) {
         String sql = "select * from hospitals where name = ?";
         return jdbc.queryForObject(sql, rowMapper, hospital);
-//        return new Referral("hospital", "abcdef");
     }
 
     public List<Referral> getAllReferrals() {
         String sql = "select name, reference_code from hospitals";
         return jdbc.query(sql, rowMapper);
-//        return List.of(new Referral("Hospital A"),
-//                new Referral("Hospital B"));
     }
 
     public Boolean isUnique(String code) {
@@ -49,6 +46,5 @@ public class ReferralRepositoryImpl implements ReferralRepository {
         boolean result =  rows == 0;
         System.out.println(result);
         return result;
-//        return true;
     }
 }
