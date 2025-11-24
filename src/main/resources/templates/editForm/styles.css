@@ -2,8 +2,27 @@ body {
     margin: 0;
     background: #f3f3f3;
 }
+.brand-header{
+    background: linear-gradient(160deg, #FF2E2E 55%, #8B0000 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px 100px 20px;
+
+    border-bottom-left-radius: 50% 20%;
+    border-bottom-right-radius: 50% 20%;
+    margin-bottom: -50px;
+}
+
+.page-heading {
+    font-size:48px;
+    font-weight: 700;
+    margin: 0;
+    padding-top: 20px;
+}
 
 .form-container {
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     background: white;
     border-radius: 15px;
     border: 1px solid #ddd;
@@ -35,7 +54,7 @@ body {
 }
 
 .form-title:focus{
-    border-bottom: 2px solid #007bff;
+    border-bottom: 2px solid #cd1312;
 }
 
 .add-question{
@@ -44,19 +63,35 @@ body {
     border: none;
     color: white;
     border-radius: 6px;
-    background: #007bff;
+    background: #FF2E2E;
     cursor: pointer;
     transition: 0.15s ease;
 }
 
 .add-question:hover{
-    background: #005fcc;
+    background: #cd1312;
 }
 
 .add-question:active {
-    background: #004fa8;
-    border-color: #004fa8;
+    background: #FF2E2E;
+    border-color: #FF2E2E;
     transform: scale(0.97);
+}
+
+.save-form {
+    font-size: 14px;
+    padding: 8px 12px;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    background: #FF2E2E;
+    cursor: pointer;
+    transition: 0.15s ease;
+    margin-left: 10px;
+}
+
+.save-form:hover{
+    background: #cd1312;
 }
 
 .question-card{
@@ -73,7 +108,7 @@ body {
 
 .question-card:focus-within {
     background: #f3f3f3;
-    border-color: #005fcc;
+    border-color: #FF2E2E;
 
 }
 
@@ -99,20 +134,20 @@ body {
 }
 
 .question-input:focus{
-    border-bottom: 2px solid #007bff;
+    border-bottom: 2px solid #FF2E2E;
 }
 
 .delete-question{
     background: none;
     border: none;
-    color: red;
+    color: #FF2E2E;
     font-size: 22px;
     cursor: pointer;
     padding: 2px 6px;
 }
 
 .delete-question:hover{
-    color: darkred;
+    color: #cd1312;
 }
 
 .info-row{
@@ -127,7 +162,7 @@ body {
     font-size: 12px;
     border: none;
     background: transparent;
-    color: #007bff;
+    color: #FF2E2E;
     cursor: pointer;
 }
 
@@ -153,7 +188,7 @@ body {
 }
 
 .question-info:focus {
-    border-color: #007bff;
+    border-color: #FF2E2E;
     outline: none;
     background: #fff;
 }
@@ -184,8 +219,8 @@ body {
 }
 
 .answer-input:focus{
-    border-color: #007bff;
-    box-shadow: 0 0 0 2px rgba(0,123,255,.2);
+    border-color: #FF2E2E;
+    box-shadow: 0 0 0 2px #FF2E2E;
 }
 
 .branch-select{
@@ -200,8 +235,8 @@ body {
 }
 
 .branch-select:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 0 2px rgba(0,123,255,.2);
+    border-color: #FF2E2E;
+    box-shadow: 0 0 0 2px #FF2E2E;
 }
 
 .add-answer{
@@ -210,24 +245,24 @@ body {
     border: none;
     color: white;
     border-radius: 6px;
-    background: #007bff;
+    background: #FF2E2E;
     cursor: pointer;
     transition: 0.15s ease;
 }
 
 .add-answer:hover{
-    background: #005fcc;
+    background: #cd1312;
 }
 
 .delete-answer{
     background: none;
     border: none;
-    color: red;
+    color: #FF2E2E;
     font-size: 22px;
     cursor: pointer;
     padding: 2px 6px;
 }
 
 .delete-answer:hover{
-    color: darkred;
+    color: #cd1312;
 }
