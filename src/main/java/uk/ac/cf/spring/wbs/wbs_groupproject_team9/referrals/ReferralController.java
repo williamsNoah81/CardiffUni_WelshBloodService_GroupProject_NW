@@ -33,16 +33,16 @@ public class ReferralController {
 
         List<Referral> referrals = referralService.getAllReferrals();
         mav.addObject("referrals", referrals);
+        mav.addObject("thisRef", new Referral());
         return mav;
     }
 
     @PostMapping({"lab/referral"})
-    public ModelAndView generateCodeForHospital (@ModelAttribute String hospitalName) {
+    public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral) {
+        String hospitalName = referral.getHospital();
         System.out.println("hospitalName: " + hospitalName);
-        if(hospitalName.isEmpty()) {
-            Referral ref = referralService.getReferral("Hospital A");
-            referralService.generateCode(ref);
-            return new ModelAndView("redirect:/lab/referral?hospital=Hospital A");
+        if(hospitalName == null) {
+            return new ModelAndView("redirect:/lab/referral");
         } else {
             Referral ref = referralService.getReferral(hospitalName);
             referralService.generateCode(ref);

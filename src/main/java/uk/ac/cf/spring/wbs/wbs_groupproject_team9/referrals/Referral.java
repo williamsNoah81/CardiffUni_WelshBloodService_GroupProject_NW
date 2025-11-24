@@ -16,4 +16,10 @@ public Referral(String Hospital) {
     this.Hospital = Hospital;
     this.Code = "";
 }
+
+public Referral() {
+    this.Hospital = "";
+    this.Code = "";
+}
+
 }

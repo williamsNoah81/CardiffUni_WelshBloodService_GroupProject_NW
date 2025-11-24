@@ -7,11 +7,11 @@
 </head>
 <body>
 <div class="container">
-<form action="/lab/referral" method="post">
+<form th:action="@{/lab/referral}" method="post" th:object="${thisRef}">
     <div class="form-group">
         <label for="hospitalDropDown">Choose Hospital</label>
-        <select id="hospitalDropDown" class="form-select" aria-label="Choose Hospital">
-            <option selected>Choose Hospital</option>
+        <select th:field="*{hospital}" id="hospitalDropDown" class="form-select" aria-label="Choose Hospital">
+            <option selected value="">Choose Hospital</option>
             <option th:each="referral : ${referrals}" th:value="${referral.getHospital()}" th:text="${referral.getHospital()}"></option>
         </select>
         <button type="submit" class="btn btn-primary">Generate Code</button>

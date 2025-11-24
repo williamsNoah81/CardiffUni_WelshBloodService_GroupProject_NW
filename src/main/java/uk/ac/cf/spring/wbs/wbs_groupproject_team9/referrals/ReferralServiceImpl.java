@@ -48,7 +48,6 @@ public class ReferralServiceImpl implements ReferralService {
                 }
             }
             refCode = code.toString();
-            System.out.println(refCode);
         } while (!referralRepository.isUnique(refCode));
 
         referral.setCode(refCode);
