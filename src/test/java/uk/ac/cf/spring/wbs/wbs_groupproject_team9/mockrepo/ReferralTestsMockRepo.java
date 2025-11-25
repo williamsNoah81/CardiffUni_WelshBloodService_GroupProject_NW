@@ -49,4 +49,24 @@ public class ReferralTestsMockRepo {
         assertTrue(content.contains("h</option>"));
     }
 
+    @Test
+    @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
+    public void shouldGetMultipleHospitals() throws Exception {
+
+        List <Referral> refs = List.of(new Referral("h"),  new Referral("a")) ;
+
+        given(refRepository.getAllReferrals()).willReturn(refs);
+
+        MvcResult result = mvc
+                .perform(get("/lab/referral"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String content = result.getResponse().getContentAsString();
+
+        assertTrue(content.contains("h</option>"));
+        assertTrue(content.contains("a</option>"));
+    }
+
 }
