@@ -31,7 +31,7 @@ public class ReferralTestsMockRepo {
     private ReferralRepository refRepository;
 
     @Test
-    @WithMockUser
+    @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGetOneHospital() throws Exception {
 
         Referral ref = new Referral("h");
