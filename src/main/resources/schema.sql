@@ -1,6 +1,3 @@
-drop database if exists wbs_schema;
-create database if not exists wbs_schema;
-use wbs_schema;
 
 create table if not exists roles (
      id int PRIMARY KEY,
@@ -113,4 +110,8 @@ create table answer_logs (
      constraint fk_answerlogs_answer
          foreign key (answer_id) references answers(id)
 );
+
+-- First, insert the roles if they don't exist
+INSERT INTO roles (id, name) VALUES (1, 'LAB_WORKER');
+INSERT INTO roles (id, name) VALUES (2, 'HOSPITAL_USER');
 
