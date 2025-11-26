@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Questionnaire Editor</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" th:href="@{/editForm/styles.css}">
 </head>
 <body>
     <div class="brand-header">
@@ -18,12 +18,11 @@
         <div class="questionnaire-settings-row">
                 <div class="select-category">
                     <label class="category-label"> Category</label>
-                    <select class="category-dropdown">
-                        <option>ABO</option>
-                        <option>Rh</option>
-                        <option>Antibody ID</option>
-                        <option>Autoantibody ID</option>
-                        <option>Crossmatch</option>
+                    <select class="category-dropdown" id="category-select">
+                        <option th:each="category : ${categories}"
+                        th:value="${category.name}"
+                        th:text="${category.name}">
+                        </option>
                     </select>
             </div>
 
@@ -36,7 +35,7 @@
 
         <div class="statement-section">
             <label class="opening-statement-label">Opening statements</label>
-            <textarea class="opening-statement-textarea"></textarea>
+            <textarea class="opening-statement-textarea" id="openingStatement"></textarea>
         </div>
     </div>
 
@@ -55,6 +54,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script th:src="@{/editForm/script.js}"></script>
 </body>
 </html>

@@ -1,0 +1,34 @@
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.util.List;
+import java.util.UUID;
+
+// Represents a question in the db
+@Entity
+@Table(name = "questions")
+@Data
+public class Question {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column(name = "question", columnDefinition = "TEXT")
+    private String questionText;
+
+    @Column(name = "additional_info", columnDefinition ="TEXT")
+    private String questionInfo;
+
+    // The questionnaire this question is from
+    @ManyToOne
+    @JoinColumn(name = "questionnaire_id")
+    @JsonIgnore
+    private Questionnaire questionnaire;
+
+    // The answers for the question
+    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL)
+    private List<Answer> answers;
+}
