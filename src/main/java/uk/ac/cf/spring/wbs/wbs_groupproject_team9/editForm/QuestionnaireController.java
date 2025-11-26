@@ -24,4 +24,16 @@ public class QuestionnaireController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    // Endpoint to save changes made to questionnaire
+    @PostMapping("/save")
+    public ResponseEntity<String> saveQuestionnaire(@RequestBody QuestionnaireDTO questionnaireDTO) {
+        try {
+            questionnaireService.saveQuestionnaire(questionnaireDTO);
+            return ResponseEntity.ok("Saved successfully");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.badRequest().body("Error saving: " + e.getMessage());
+        }
+    }
 }

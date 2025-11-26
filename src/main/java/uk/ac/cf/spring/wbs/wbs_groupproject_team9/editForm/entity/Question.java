@@ -29,6 +29,6 @@ public class Question {
     private Questionnaire questionnaire;
 
     // The answers for the question
-    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Answer> answers;
 }

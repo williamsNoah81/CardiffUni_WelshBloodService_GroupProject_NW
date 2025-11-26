@@ -4,6 +4,7 @@ class QuestionnaireBuilder {
         this.questionContainer = document.getElementById('question-container');
         this.addQuestionButton = document.getElementById('add-question');
         this.startStatementInput = document.getElementById('openingStatement');
+        this.saveFormButton = document.getElementById('save-form');
 
         // Load questionnaire data
         this.categoryDropdown = document.querySelector('.category-dropdown');
@@ -47,6 +48,11 @@ class QuestionnaireBuilder {
         } else {
             this.addQuestion();
         }
+
+        // Track when the save form button is clicked
+        this.saveFormButton.addEventListener('click', (e) => {
+            this.saveQuestionnaire();
+        })
     }
 
     // Making sure there is atleast 2 answers
@@ -359,6 +365,63 @@ class QuestionnaireBuilder {
         });
         this.updateQuestionNumbers();
         this.updateAllBranchDropdowns();
+    }
+
+    saveQuestionnaire() {
+        //Build teh questionnaire object
+        const questionnaireDTO = {
+            name: this.formTitleInput.value,
+            categoryName: this.categoryDropdown.value,
+            startStatement: this.startStatementInput.value,
+            questions: []
+        };
+
+        // Loop through each question
+        const questionCards = this.questionContainer.querySelectorAll('.question-card');
+        questionCards.forEach((card) => {
+            const qDto = {
+                id: card.dataset.serverUuid || null,
+                questionText: card.querySelector('.question-input').value,
+                questionInfo: card.querySelector('.question-info').value,
+                answers: []
+            };
+
+            // Loop through each answer
+            const answerRows = card.querySelectorAll('.answers-row');
+            answerRows.forEach((row) => {
+                const select = row.querySelector(".branch-select");
+                const answerDto = {
+                    id: row.dataset.serverUuid || null,
+                    answerText: row.querySelector('.answer-input').value,
+                    nextQuestionRef: select.value
+                };
+                qDto.answers.push(answerDto);
+            });
+
+            // Add question to the list
+            questionnaireDTO.questions.push(qDto);
+        });
+
+        // Send the questionnaire to the server
+        fetch('/api/questionnaire/save', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                // Add CSRF token
+                'X-CSRF-TOKEN': document.cookie.replace(/(?:(?:^|.*;\s*)XSRF-TOKEN\s*\=\s*([^;]*).*$)|^.*$/, '$1')
+            },
+            body: JSON.stringify(questionnaireDTO)
+        })
+            .then(response => {
+                if(response.ok) {
+                    alert("Questionnaire saved successfully!");
+                    // Reload so new UUIDs
+                    this.loadQuestionnaire(this.categoryDropdown.value);
+                } else {
+                    alert("Error saving questionnaire.");
+                }
+            })
+            .catch(error => console.error('Error:', error));
     }
 }
 

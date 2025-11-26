@@ -21,11 +21,11 @@ public class Questionnaire {
     @JoinColumn(name = "category_id")
     private Category category;
 
-
     @Column(name = "start_statement")
     private String startStatement;
 
     // Questions in the questionnaire
-    @OneToMany(mappedBy = "questionnaire", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "questionnaire", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderColumn(name = "question_order")
     private List<Question> questions;
 }

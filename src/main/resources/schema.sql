@@ -47,6 +47,7 @@ create table if not exists questions (
      question text NOT NULL,
      questionnaire_id UUID NOT NULL,
      additional_info TEXT,
+     question_order INT,
      constraint fk_question_quiz
          foreign key (questionnaire_id) references questionnaire(id)
 );
