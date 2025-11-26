@@ -3,6 +3,8 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.util.List;
 import java.util.UUID;
@@ -26,6 +28,8 @@ public class Question {
     @ManyToOne
     @JoinColumn(name = "questionnaire_id")
     @JsonIgnore
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Questionnaire questionnaire;
 
     // The answers for the question
