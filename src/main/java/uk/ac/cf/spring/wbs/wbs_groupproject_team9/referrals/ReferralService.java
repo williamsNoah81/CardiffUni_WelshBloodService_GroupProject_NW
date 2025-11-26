@@ -7,5 +7,6 @@ public interface ReferralService {
     void save(Referral referral);
     Referral getReferral(String hospital);
     List<Referral> getAllReferrals();
-    String generateCode(Referral referral);
+    void saveCode(Referral referral);
+    String generateCode();
 }

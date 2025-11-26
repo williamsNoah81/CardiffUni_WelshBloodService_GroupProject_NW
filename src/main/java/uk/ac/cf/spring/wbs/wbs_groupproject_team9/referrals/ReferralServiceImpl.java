@@ -25,7 +25,13 @@ public class ReferralServiceImpl implements ReferralService {
         return referralRepository.getAllReferrals();
     }
 
-    public String generateCode(Referral referral) {
+    public void saveCode(Referral referral) {
+        String refCode = generateCode();
+        referral.setCode(refCode);
+        save(referral);
+    }
+
+    public String generateCode (){
         StringBuilder code = new StringBuilder();
         Random rand = new Random();
         String letters = "abcdefghijklmnopqrstuvwxyz";
@@ -49,10 +55,8 @@ public class ReferralServiceImpl implements ReferralService {
             }
             refCode = code.toString();
         } while (!referralRepository.isUnique(refCode));
-
-        referral.setCode(refCode);
-        save(referral);
         return refCode;
     }
+
 
 }

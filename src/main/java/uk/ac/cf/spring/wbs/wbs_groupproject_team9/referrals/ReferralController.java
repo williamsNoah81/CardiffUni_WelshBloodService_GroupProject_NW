@@ -46,15 +46,16 @@ public class ReferralController {
         } else {
             Referral ref = referralService.getReferral(hospitalName);
             if (ref.getCode() == null) {
-                referralService.generateCode(ref);
+                referralService.saveCode(ref);
             }
             return new ModelAndView("redirect:/lab/referral?hospital=" + hospitalName);
         }
     }
 
 
-    @GetMapping({"hospital/referral"})
-    public ModelAndView referralPageHospital() {
-        return new ModelAndView("referrals/ReferralHospital");
-    }
+//    @GetMapping({"hospital/referral"})
+//    public ModelAndView referralPageHospital() {
+//        return new ModelAndView("referrals/ReferralHospital");
+//    }
+
 }
