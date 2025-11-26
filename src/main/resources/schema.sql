@@ -109,3 +109,7 @@ create table answer_logs (
          foreign key (answer_id) references answers(id)
 );
 
+-- First, insert the roles if they don't exist
+INSERT INTO roles (id, name) VALUES (1, 'LAB_WORKER');
+INSERT INTO roles (id, name) VALUES (2, 'HOSPITAL_USER');
+

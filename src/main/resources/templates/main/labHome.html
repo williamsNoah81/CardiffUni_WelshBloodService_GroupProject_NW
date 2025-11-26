@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WBS - Labs Dashboard</title>
 
+    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -25,28 +28,47 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden; /* Prevent horizontal scrollbar from the curve width */
         }
 
+        /* --- Branded Header with Exact Curve --- */
         .custom-header {
             background-color: var(--brand-red);
-            padding-top: 1.5rem;
-            padding-bottom: 3rem;
-            border-bottom-left-radius: 50% 30px;
-            border-bottom-right-radius: 50% 30px;
+            padding-top: 2rem;
+            /* Increased padding bottom to accommodate the deeper curve */
+            padding-bottom: 5rem;
             position: relative;
             width: 100%;
+            z-index: 10;
+        }
+
+        /* This ::after pseudo-element creates the perfect "convex" curve
+           that matches the image. It sits at the bottom of the header.
+        */
+        .custom-header::after {
+            content: "";
+            position: absolute;
+            bottom: -40px; /* Controls how deep the curve hangs */
+            left: -5%; /* Extend beyond viewport to smooth edges */
+            width: 110%;
+            height: 100px;
+            background-color: var(--brand-red);
+            border-radius: 50%;
+            z-index: -1; /* Behind the content but part of the header block */
         }
 
         .navbar-pill {
             background: white;
             border-radius: 50px;
-            padding: 0.6rem 2rem;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
+            position: relative;
+            z-index: 2;
         }
 
         .logo-area {
@@ -69,9 +91,11 @@
             align-items: center;
             font-size: 0.9rem;
             font-weight: 600;
+            color: #333;
             background: #f8f9fa;
-            padding: 5px 15px;
+            padding: 6px 16px;
             border-radius: 30px;
+            border: 1px solid #eee;
         }
 
         .user-avatar {
@@ -90,34 +114,47 @@
         .page-header-text {
             color: white;
             text-align: center;
-            margin-top: 2rem;
+            margin-top: 2.5rem;
             font-weight: 600;
+            position: relative;
+            z-index: 2;
         }
 
+        .page-header-text h2 {
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+        /* --- Main Content Area --- */
         .main-content {
             flex: 1;
-            padding: 2rem 1rem 4rem 1rem;
+            /* Padding top ensures we clear the hanging curve */
+            padding: 4rem 1rem 4rem 1rem;
             max-width: 1200px;
             margin: 0 auto;
             width: 100%;
+            position: relative;
+            z-index: 5;
         }
 
+        /* --- Section Labels --- */
         .section-label {
             font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 1.2px;
             color: #888;
             font-weight: 700;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             margin-top: 1rem;
             border-left: 4px solid var(--brand-red);
             padding-left: 12px;
         }
 
+        /* --- Cards --- */
         .action-card {
             background: white;
             border: none;
-            border-radius: 16px;
+            border-radius: 20px;
             padding: 2.5rem 2rem;
             height: 100%;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -132,23 +169,24 @@
         }
 
         .action-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
             box-shadow: var(--card-hover-shadow);
         }
+
+        /* Red top accent bar on hover */
         .action-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 4px;
+            height: 0px;
             background: var(--brand-red);
-            opacity: 0;
-            transition: opacity 0.3s;
+            transition: height 0.3s ease;
         }
 
         .action-card:hover::before {
-            opacity: 1;
+            height: 6px;
         }
 
         .icon-wrapper {
@@ -176,28 +214,31 @@
 
         .card-title {
             font-weight: 700;
-            font-size: 1.2rem;
-            margin-bottom: 0.8rem;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
             color: #222;
         }
 
         .card-desc {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: #666;
             line-height: 1.5;
             margin-bottom: 0;
         }
 
+        /* Fix grid gutters */
         .row {
-            --bs-gutter-x: 1.5rem;
-            --bs-gutter-y: 1.5rem;
+            --bs-gutter-x: 2rem;
+            --bs-gutter-y: 2rem;
         }
     </style>
 </head>
 <body>
 
+<!-- Header Section -->
 <header class="custom-header">
     <div class="container-fluid px-3 px-md-5">
+        <!-- Pill Navbar -->
         <div class="navbar-pill">
             <div class="logo-area">
                 <i class="fas fa-heart logo-icon"></i>
@@ -215,18 +256,21 @@
             </div>
         </div>
 
+        <!-- Page Title -->
         <div class="page-header-text">
-            <h2>Laboratory Portal</h2>
-            <p class="mb-0 opacity-75">Manage referrals, hospitals, and system data</p>
+            <h2>Laboratory Dashboard</h2>
+            <p class="mb-0 opacity-90">Manage referrals, hospitals, and system data</p>
         </div>
     </div>
 </header>
 
+<!-- Main Dashboard Grid -->
 <main class="main-content">
 
+    <!-- Hospital Management -->
     <div class="section-label">Hospital Management</div>
     <div class="row mb-5">
-        <div class="col-md-6">
+        <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
             <div class="action-card" onclick="console.log('Create Hospital')">
                 <div class="icon-wrapper">
                     <i class="fas fa-hospital-user"></i>
@@ -235,17 +279,27 @@
                 <p class="card-desc">Register a new hospital facility into the network to allow them to submit referrals.</p>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
             <div class="action-card" onclick="console.log('View Referrals')">
                 <div class="icon-wrapper">
-                    <i class="fas fa-clipboard-list"></i>
+                    <i class="fas fa-clipboard-check"></i>
                 </div>
                 <h3 class="card-title">View Hospital Referrals</h3>
-                <p class="card-desc">Browse incoming referrals from all hospitals and manage their status.</p>
+                <p class="card-desc">Browse incoming referrals from all hospitals, track status, and review results.</p>
             </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <a class="action-card text-decoration-none text-reset" th:href="@{/lab/hospitalDirectory}" onclick="console.log('View All Hospitals')">
+                <div class="icon-wrapper">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <h3 class="card-title">Hospital Directory</h3>
+                <p class="card-desc">Access the full list of registered hospitals, manage facility details, and view status.</p>
+            </a>
         </div>
     </div>
 
+    <!-- Analytics -->
     <div class="section-label">Data & Insights</div>
     <div class="row mb-5">
         <div class="col-12">
@@ -259,6 +313,7 @@
         </div>
     </div>
 
+    <!-- Questionnaire Tools -->
     <div class="section-label">System Configuration</div>
     <div class="row">
         <div class="col-md-6">
@@ -276,12 +331,13 @@
                     <i class="fas fa-edit"></i>
                 </div>
                 <h3 class="card-title">Edit Questionnaire</h3>
-                <p class="card-desc">Update existing questionnaires, modify logic, or archive old forms.</p>
+                <p class="card-desc">Update existing questionnaires, modify logic paths, or archive old forms.</p>
             </div>
         </div>
     </div>
 
 </main>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

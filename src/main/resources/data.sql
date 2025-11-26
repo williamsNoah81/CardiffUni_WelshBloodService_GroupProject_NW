@@ -1,13 +1,8 @@
-DELETE FROM users;
-DELETE FROM roles;
-DELETE FROM hospitals;
+insert into hospitals (id, name, reference_code)
+values (UUID(), 'Hospital 1', 'A5u8GB');
 
+insert into hospitals (id, name, reference_code)
+values (uuid(), 'Hospital 2', 'AB255j');
 
-INSERT INTO roles (id, name)
-VALUES ('11111111-1111-1111-1111-111111111111', 'LAB_WORKER');
-
-INSERT INTO roles (id, name)
-VALUES ('22222222-2222-2222-2222-222222222222', 'HOSPITAL_USER');
-
-INSERT INTO hospitals (id, name, email, reference_code)
-VALUES ('33333333-3333-3333-3333-333333333333', 'University Hospital', 'admin@wales.nhs', 'HEATH01');
+insert into hospitals (id, name, reference_code)
+values (uuid(), 'Hospital 3', '55nfJ9');
