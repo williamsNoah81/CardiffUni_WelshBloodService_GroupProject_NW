@@ -368,60 +368,134 @@ class QuestionnaireBuilder {
     }
 
     saveQuestionnaire() {
+
+        // Validate title
+        const title = this.formTitleInput.value.trim();
+        if (!title || title.length < 3) {
+            alert("The title must be at least 3 characters long.");
+            this.formTitleInput.focus();
+            return;
+        }
+
+        // Validate the category
+        if (!this.categoryDropdown.value) {
+            alert(" Please select a category");
+            this.categoryDropdown.focus();
+            return;
+        }
+
         //Build teh questionnaire object
         const questionnaireDTO = {
-            name: this.formTitleInput.value,
+            name: title,
             categoryName: this.categoryDropdown.value,
             startStatement: this.startStatementInput.value,
             questions: []
         };
 
-        // Loop through each question
         const questionCards = this.questionContainer.querySelectorAll('.question-card');
-        questionCards.forEach((card) => {
+        // Validate that there is more than one question card
+        if (questionCards.length === 0) {
+            alert(" There must be at least one question");
+            return;
+        }
+
+        // For storing any error messages
+        let validationError = null;
+
+        // Iterate throigh each question card for validation
+        for (let i = 0; i < questionCards.length; i++) {
+            const card = questionCards[i];
+            const qInput = card.querySelector('.question-input');
+            const qText = qInput.value.trim();
+            const qNumber = i + 1;
+
+            // Validate Question Text
+            if (!qText) {
+                // Question text cant be empty
+                validationError = `Question ${qNumber} cannot be empty.`;
+                qInput.focus();
+                break;
+            }
+
+            // Build the question DTO for the car
             const qDto = {
                 id: card.dataset.serverUuid || null,
-                questionText: card.querySelector('.question-input').value,
-                questionInfo: card.querySelector('.question-info').value,
+                questionText: qText,
+                questionInfo: card.querySelector('.question-info').value.trim(),
                 answers: []
             };
 
-            // Loop through each answer
+            // Validate Answers
             const answerRows = card.querySelectorAll('.answers-row');
-            answerRows.forEach((row) => {
+
+            // Each answer question must have atleast 2 answers
+            if (answerRows.length < 2) {
+                validationError = `Question ${qNumber} must have at least 2 answers.`;
+                break;
+            }
+
+            // Check each answer row for this question
+            for (let j = 0; j < answerRows.length; j++) {
+                const row = answerRows[j];
+                const aInput = row.querySelector('.answer-input');
+                const aText = aInput.value.trim();
+
+                //Answer text cant be empty
+                if (!aText) {
+                    validationError = `An answer in Question ${qNumber} is empty.`;
+                    aInput.focus();
+                    break;
+                }
+
+                // Build DTO for the answer
                 const select = row.querySelector(".branch-select");
                 const answerDto = {
                     id: row.dataset.serverUuid || null,
-                    answerText: row.querySelector('.answer-input').value,
+                    answerText: aText,
                     nextQuestionRef: select.value
                 };
+
+                // Add answer to this question
                 qDto.answers.push(answerDto);
-            });
+            }
 
-            // Add question to the list
+            // Any errors we find, stop
+            if (validationError) break;
             questionnaireDTO.questions.push(qDto);
-        });
+        }
 
-        // Send the questionnaire to the server
+        // If frontend validation failed, stop here
+        if (validationError) {
+            alert(validationError);
+            return;
+        }
+
+        // Frontend to Backend validation
         fetch('/api/questionnaire/save', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                // Add CSRF token
                 'X-CSRF-TOKEN': document.cookie.replace(/(?:(?:^|.*;\s*)XSRF-TOKEN\s*\=\s*([^;]*).*$)|^.*$/, '$1')
             },
             body: JSON.stringify(questionnaireDTO)
         })
-            .then(response => {
-                if(response.ok) {
+            .then(async response => {
+                if (response.ok) {
                     alert("Questionnaire saved successfully!");
-                    // Reload so new UUIDs
+                    // Reload to show updated data
                     this.loadQuestionnaire(this.categoryDropdown.value);
                 } else {
-                    alert("Error saving questionnaire.");
+                    // Show any validation errors
+                    const errorData = await response.json();
+                    const msg = errorData.error || JSON.stringify(errorData);
+                    alert("Server Error: " + msg);
                 }
             })
-            .catch(error => console.error('Error:', error));
+            .catch(error => {
+                // If the request fails
+                console.error('Error:', error);
+                alert("Network error occurred.");
+            });
     }
 }
 

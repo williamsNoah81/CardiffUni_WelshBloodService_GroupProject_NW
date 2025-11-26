@@ -1,5 +1,6 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm;
 
+import jakarta.validation.Valid;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.dto.QuestionnaireDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +28,7 @@ public class QuestionnaireController {
 
     // Endpoint to save changes made to questionnaire
     @PostMapping("/save")
-    public ResponseEntity<String> saveQuestionnaire(@RequestBody QuestionnaireDTO questionnaireDTO) {
+    public ResponseEntity<String> saveQuestionnaire(@Valid @RequestBody QuestionnaireDTO questionnaireDTO) {
         try {
             questionnaireService.saveQuestionnaire(questionnaireDTO);
             return ResponseEntity.ok("Saved successfully");
