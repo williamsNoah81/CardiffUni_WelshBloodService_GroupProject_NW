@@ -1,30 +1,29 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.mockservice.referrals;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.mockservice;
 
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals.Referral;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals.ReferralService;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.springframework.test.web.servlet.setup.SharedHttpSessionConfigurer.sharedHttpSession;
 
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class ReferralTests {
+public class ReferralTestsMockService {
 
     @Autowired
     private MockMvc mvc;
@@ -33,14 +32,12 @@ public class ReferralTests {
     private ReferralService referralService;
 
 //    @Test
+//    @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
 //    public void shouldGenerateCode() throws Exception {
-//        // Given Hospital A has no referral code
-//        MvcResult mvcResult = mvc.perform(get("/lab/referral"))
-//                .andDo(print())
-//                .andExpect(status().isOk())
-//                .andReturn();
 //
-//        // when generate code is pressed
+//        // this test fails, might need dummy data before further tests
+//        given(referralService.generateCode()).willReturn("abcdef");
+//
 //        MvcResult when = mvc
 //                .perform(post("/lab/referral")
 //                        .param("hospital", "Hospital A"))
@@ -48,18 +45,15 @@ public class ReferralTests {
 //                .andExpect(status().is3xxRedirection())
 //                .andReturn();
 //
-//        // then a code should be shown
-//        MvcResult then = mvc
+//
+//        MvcResult result = mvc
 //                .perform(get("/lab/referral"))
 //                .andDo(print())
 //                .andExpect(status().isOk())
 //                .andReturn();
 //
-//        String content = then.getResponse().getContentAsString();
+//        String content = result.getResponse().getContentAsString();
 //
-//
-//     content.getChars("<h6 class=\"card-subtitle mb-2 text-muted\">","</h6>",)
-//        assertTrue(content.contains("[a-zA-Z0-9]{6}")
-//        );
+//        assertTrue(content.contains("<h6 class=\"card-subtitle mb-2 text-muted\">abcdef</h6>"));
 //    }
 }
