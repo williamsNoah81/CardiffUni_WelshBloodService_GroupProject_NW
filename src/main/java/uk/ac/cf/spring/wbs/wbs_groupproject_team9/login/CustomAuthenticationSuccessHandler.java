@@ -19,13 +19,13 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
         if ("LAB".equals(selectedRole)) {
             if (authorities.contains("ROLE_LAB_WORKER")) {
-                response.sendRedirect("/home/Lab");
+                response.sendRedirect("/home/lab");
             } else {
                 response.sendRedirect("/login?error=role_mismatch");
             }
         } else if ("HOSPITAL".equals(selectedRole)) {
             if (authorities.contains("ROLE_HOSPITAL_USER")) {
-                response.sendRedirect("/home/Hospital");
+                response.sendRedirect("/home/hospital");
             } else {
                 response.sendRedirect("/login?error=role_mismatch");
             }
