@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welsh Blood Service Replica</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --brand-red: #EF3A3A;
+            --brand-dark-red: #d12c2c;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+
+        .custom-header {
+            background-color: var(--brand-red);
+            padding-top: 2rem;
+            padding-bottom: 6rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .custom-header::after {
+            content: "";
+            position: absolute;
+            bottom: -60px;
+            left: -10%;
+            width: 120%;
+            height: 120px;
+            background-color: white;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .navbar-pill {
+            background: white;
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            color: #333;
+            font-weight: 700;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: #cc0000;
+            margin-right: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            margin-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-red);
+        }
+
+        .quiz-section {
+            background-color: white;
+            text-align: center;
+            padding: 4rem 1rem 6rem 1rem;
+            position: relative;
+            z-index: 2;
+
+
+            border-bottom-left-radius: 50% 30px;
+            border-bottom-right-radius: 50% 30px;
+            margin-bottom: -30px;
+        }
+
+        .quiz-title {
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #000;
+        }
+
+        .custom-btn-red {
+            background-color: var(--brand-red);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0 10px;
+            box-shadow: 0 4px 10px rgba(239, 58, 58, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            min-width: 200px;
+        }
+
+        .custom-btn-red:hover {
+            background-color: var(--brand-dark-red);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .split-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 600px;
+            display: flex;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .image-side {
+            flex: 1;
+            background-image: url('https://imgs.search.brave.com/2-bKRZSpL8ihy927jSx-TJS6OZfFQN1coH7qSWdSQ4Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/aGNhaGVhbHRoY2Fy/ZS5jby51ay9fbmV4/dC9pbWFnZT91cmw9/aHR0cHM6Ly9oY2ls/LXAtMDAxLnNpdGVj/b3JlY29udGVudGh1/Yi5jbG91ZC9hcGkv/cHVibGljL2NvbnRl/bnQvYWNmYTRlOTU2/N2RjNDgyMmFlNzY2/NTM1NjBmOTgwMGM_/dj1mZDk2YTc5ZCZ3/PTM4NDAmcT03NQ');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .red-side {
+            flex: 1;
+            background-color: #FF2E2E;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+
+        .red-side::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -100px;
+            width: 101px;
+            background-color: #FF2E2E;
+            clip-path: polygon(100% 0, 0% 100%, 100% 100%);
+        }
+
+        .info-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+            max-width: 500px;
+            margin-bottom: 2rem;
+            z-index: 2;
+        }
+
+        .btn-white {
+            background-color: white;
+            color: #000;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 700;
+            border: none;
+            z-index: 2;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-white:hover {
+            background-color: #f0f0f0;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-pill {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+            .nav-links {
+                margin-top: 1rem;
+            }
+            .nav-links a {
+                display: block;
+                margin: 5px 0;
+            }
+            .custom-btn-red {
+                margin: 10px 0;
+                width: 100%;
+            }
+
+            .split-wrapper {
+                flex-direction: column;
+            }
+            .image-side {
+                min-height: 300px;
+            }
+            .red-side::before {
+                display: none;
+            }
+            .red-side {
+                clip-path: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Red Header with Curve -->
+<header class="custom-header">
+    <div class="container">
+        <div class="navbar-pill">
+            <!-- Logo Section -->
+            <div class="logo-area">
+                <i class="fas fa-heart logo-icon"></i>
+                <div>
+                    <div>Gwasanaeth Gwaed Cymru</div>
+                    <div>Welsh Blood Service</div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="nav-links">
+                <a href="#">Past Referrals</a>
+                <a href="#">Past Educational Referrals</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Quiz / CTA Section -->
+<section class="quiz-section">
+    <div class="container">
+        <h2 class="quiz-title">Take our Quiz to find out if you have a complex referral!</h2>
+        <div class="d-flex justify-content-center flex-wrap">
+            <button class="custom-btn-red">Educational</button>
+            <button class="custom-btn-red">For Referrals</button>
+        </div>
+    </div>
+</section>
+
+<!-- Bottom Split Section -->
+<div class="split-wrapper">
+    <!-- Left: Image -->
+    <div class="image-side"></div>
+
+    <!-- Right: Red Info Box -->
+    <div class="red-side">
+        <p class="info-text">
+            If you are wanting to understand more about what makes blood samples complex click the button and learn.
+        </p>
+        <a href="#" class="btn-white">Educational Reading</a>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

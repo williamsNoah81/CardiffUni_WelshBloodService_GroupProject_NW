@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WBS - Hospital Directory</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --brand-red: #EF3A3A;
+            --brand-dark-red: #d12c2c;
+            --bg-light: #f4f6f8;
+            --text-dark: #2c3e50;
+            --card-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- Reuse Exact Header Design --- */
+        .custom-header {
+            background-color: var(--brand-red);
+            padding-top: 2rem;
+            padding-bottom: 5rem;
+            position: relative;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .custom-header::after {
+            content: "";
+            position: absolute;
+            bottom: -40px;
+            left: -5%;
+            width: 110%;
+            height: 100px;
+            background-color: var(--brand-red);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .navbar-pill {
+            background: white;
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            color: #333;
+            font-weight: 700;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: #cc0000;
+            margin-right: 12px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            background: #f8f9fa;
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 1px solid #eee;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background-color: var(--brand-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-left: 10px;
+            font-size: 0.9rem;
+        }
+
+        .page-header-text {
+            color: white;
+            text-align: center;
+            margin-top: 2.5rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Directory Content --- */
+        .main-content {
+            flex: 1;
+            padding: 4rem 1rem 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 5;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            border: none;
+        }
+
+        /* Search & Filter Bar */
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            border-radius: 50px;
+            padding-left: 45px;
+            border: 1px solid #e0e0e0;
+            height: 45px;
+            box-shadow: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--brand-red);
+            box-shadow: 0 0 0 3px rgba(239, 58, 58, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        .btn-add-hospital {
+            background-color: var(--brand-red);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add-hospital:hover {
+            background-color: var(--brand-dark-red);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Custom Table Styling */
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px; /* Space between rows */
+        }
+
+        .custom-table thead th {
+            border: none;
+            color: #888;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            padding: 0 1.5rem 1rem 1.5rem;
+        }
+
+        .custom-table tbody tr {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .custom-table tbody tr td {
+            padding: 1.2rem 1.5rem;
+            vertical-align: middle;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .custom-table tbody tr td:first-child {
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            border-left: 1px solid #f0f0f0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .custom-table tbody tr td:last-child {
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            border-right: 1px solid #f0f0f0;
+        }
+
+        .referral-code-badge {
+            background-color: #FFF5F5;
+            color: var(--brand-red);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px dashed rgba(239, 58, 58, 0.3);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background-color: #e6fcf5;
+            color: #0ca678;
+        }
+
+        .status-inactive {
+            background-color: #fff5f5;
+            color: #e03131;
+        }
+
+        .action-btn {
+            color: #999;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background-color: #f0f0f0;
+            color: var(--brand-red);
+        }
+
+        /* Back Button */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: white;
+            opacity: 0.8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            transition: opacity 0.2s;
+        }
+        .back-link:hover {
+            opacity: 1;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header Section -->
+<header class="custom-header">
+    <div class="container-fluid px-3 px-md-5">
+        <!-- Pill Navbar -->
+        <div class="navbar-pill">
+            <div class="logo-area">
+                <i class="fas fa-heart logo-icon"></i>
+                <div>
+                    <div>Gwasanaeth Gwaed Cymru</div>
+                    <div>Welsh Blood Service</div>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <span class="d-none d-sm-inline" >Labs Administrator</span>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Title Area -->
+        <div class="container mt-4 mb-2" style="position: relative; z-index: 2;">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <a href="#" class="back-link"><i class="fas fa-arrow-left me-2"></i> Back to Dashboard</a>
+                    <div class="text-center page-header-text mt-0">
+                        <h2>Hospital Directory</h2>
+                        <p class="mb-0 opacity-90">Manage registered hospitals and referral codes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <!-- Controls Bar -->
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <form action="#"  method="get">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" name="query" class="form-control search-input" placeholder="Search by hospital name, region or code...">
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#"  class="btn-add-hospital">
+                    <i class="fas fa-plus"></i> Add New Hospital
+                </a>
+            </div>
+        </div>
+
+        <!-- Hospital List Card -->
+        <div class="content-card">
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                    <tr>
+                        <th>Hospital Name</th>
+                        <th>Referral Code</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="hospital : ${hospitals}">
+
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded p-2 me-3 text-secondary">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                                <div>
+                                    <div th:text="${hospital.name}">Hospital Name</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                <span class="referral-code-badge" th:text="${hospital.code}">
+                    CODE
+                </span>
+                        </td>
+
+                        <td class="text-end">
+                           <a
+                               class="action-btn" title="Edit">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                          <a
+                               class="action-btn text-danger" title="Delete">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination (Mockup) -->
+            <div class="d-flex justify-content-between align-items-center mt-4 border-top pt-3">
+                <div class="text-muted small">Showing 1-3 of 12 hospitals</div>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                        <li class="page-item active bg-danger border-danger"><a class="page-link bg-danger border-danger" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link text-danger" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link text-danger" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link text-danger" href="#">Next</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
