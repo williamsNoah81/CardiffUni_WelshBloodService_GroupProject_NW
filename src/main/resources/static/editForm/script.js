@@ -36,10 +36,27 @@ class QuestionnaireBuilder {
             }
         });
 
-        // When a category is picked from the dropdown, load the questions
+        // When a category is picked from the dropdown, load the questions, or emty form for new category
         this.categoryDropdown.addEventListener('change', (e) => {
-            const categoryName = e.target.value;
-            this.loadQuestionnaire(categoryName);
+            const value = e.target.value;
+            const newCategoryInput = document.getElementById('new-category-input');
+
+            if (value === 'newCategory') {
+                // Show input, hide dropdown
+                this.categoryDropdown.style.display = 'none';
+                newCategoryInput.style.display = 'block';
+                newCategoryInput.focus();
+
+                // Clear form and add one empty question
+                this.formTitleInput.value = "";
+                this.startStatementInput.value = "";
+                this.questionContainer.innerHTML = '';
+                this.addQuestion();
+            } else {
+                // If its a existing category
+                newCategoryInput.style.display = 'none';
+                this.loadQuestionnaire(value);
+            }
         });
 
         // Start with atleast one question
@@ -369,6 +386,27 @@ class QuestionnaireBuilder {
 
     saveQuestionnaire() {
 
+        // Get the category
+        let selectedCategory = this.categoryDropdown.value;
+        const newCategoryInput = document.getElementById('new-category-input');
+
+        //If its a new category, save it
+        if (selectedCategory === 'newCategory') {
+            selectedCategory = newCategoryInput.value.trim();
+            //If the name is empty
+            if (!selectedCategory) {
+                alert("Please enter a name for the new category.");
+                newCategoryInput.focus();
+                return;
+            }
+            //If theres no category selected
+        } else if (!selectedCategory) {
+            alert("Please select a category");
+            this.categoryDropdown.focus();
+            return;
+        }
+
+
         // Validate title
         const title = this.formTitleInput.value.trim();
         if (!title || title.length < 3) {
@@ -377,17 +415,10 @@ class QuestionnaireBuilder {
             return;
         }
 
-        // Validate the category
-        if (!this.categoryDropdown.value) {
-            alert(" Please select a category");
-            this.categoryDropdown.focus();
-            return;
-        }
-
         //Build teh questionnaire object
         const questionnaireDTO = {
             name: title,
-            categoryName: this.categoryDropdown.value,
+            categoryName: selectedCategory,
             startStatement: this.startStatementInput.value,
             questions: []
         };

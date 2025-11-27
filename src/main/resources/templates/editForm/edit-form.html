@@ -19,16 +19,21 @@
                 <div class="select-category">
                     <label class="category-label"> Category</label>
                     <select class="category-dropdown" id="category-select">
+                        <option value="" disabled selected>Select a Category...</option>
+                        <option value="newCategory">+ Create New Category</option>
                         <option th:each="category : ${categories}"
-                        th:value="${category.name}"
-                        th:text="${category.name}">
+                            th:value="${category.name}"
+                            th:text="${category.name}">
                         </option>
                     </select>
+
+                    <input type="text" id="new-category-input" class="category-dropdown new-category-input"
+                           placeholder="Enter new category name">
             </div>
 
             <div class="select-title">
                 <label class="title-label"> Title</label>
-                <input class="form-title-input" type="text" Value="Quiz title">
+                <input class="form-title-input" type="text">
             </div>
         </div>
 

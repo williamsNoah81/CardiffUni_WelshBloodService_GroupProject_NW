@@ -89,7 +89,11 @@ public class QuestionnaireService {
 
         // Link category to questionnaire
         Category category = categoryRepository.findByName(dto.getCategoryName())
-                .orElseThrow(() -> new RuntimeException("Category not found: " + dto.getCategoryName()));
+                .orElseGet(() -> {
+                    Category newCat = new Category();
+                    newCat.setName(dto.getCategoryName());
+                    return categoryRepository.save(newCat);
+                });
         questionnaire.setCategory(category);
 
         // Reset questions so old ones are deleted
