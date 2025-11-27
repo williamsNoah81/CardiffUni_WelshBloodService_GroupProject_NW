@@ -1,441 +1,233 @@
 <!DOCTYPE html>
-<html style="font-size: 16px;" lang="en">
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta charset="utf-8">
-  <meta name="keywords" content="Medical test">
-  <meta name="description" content="">
-  <title>Test</title>
-
-  <!-- Nicepage styles -->
-  <link rel="stylesheet" href="resourses/css/nicepage.css" media="screen">
-  <link rel="stylesheet" href="resourses/css/test.css" media="screen">
-
-  <script class="u-script" type="text/javascript" src="resourses/js/jquery.js" defer></script>
-  <script class="u-script" type="text/javascript" src="resourses/js/nicepage.js" defer></script>
-
-  <meta name="generator" content="Nicepage 8.0.6, nicepage.com">
-  <link id="u-page-google-font" rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?display=swap&amp;family=Roboto:wght@300;400;500;700;900&amp;family=Open+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@400;500;600;700;800;900">
-  <meta name="theme-color" content="#478ac9">
-  <meta property="og:title" content="test">
-  <meta property="og:type" content="website">
-  <meta data-intl-tel-input-cdn-path="intlTelInput/">
-
-  <!-- Question block & radio styles -->
-  <style>
-    .question-card {
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 16px;
-      padding: 24px 28px;
-      max-width: 650px;
-      margin: 20px auto 0 auto; /* move a bit closer to subtitle */
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-      text-align: left;
-    }
-
-    .question-title {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      color: #333;
-    }
-
-    .answer-options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .answer-option {
-      display: inline-flex;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-      font-size: 1rem;
-      color: #333;
-    }
-
-    .answer-option input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .custom-radio {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid #555;
-      display: inline-block;
-      margin-right: 8px;
-      box-sizing: border-box;
-      position: relative;
-    }
-
-    .answer-option input[type="radio"]:checked + .custom-radio::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #111;
-    }
-
-    .nav-buttons {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 8px;
-    }
-
-    .nav-buttons .u-btn {
-      min-width: 120px;
-    }
-
-    .test-status {
-      margin-top: 16px;
-      font-size: 0.9rem;
-      color: #333;
-    }
-  </style>
-</head>
-
-<body data-path-to-root="./"
-      data-include-products="false"
-      class="u-body u-clearfix u-xl-mode"
-      data-lang="en">
-
-<!-- ===== Header (same as index) ===== -->
-<header class="u-clearfix u-header u-header" id="header">
-  <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
-    <a href="#" class="u-image u-logo u-image-1">
-      <img src="resourses/images/default-logo.png" class="u-logo-image u-logo-image-1" alt="Logo">
-    </a>
-
-    <nav class="u-menu u-menu-one-level u-offcanvas u-menu-1" role="navigation" aria-label="Menu navigation">
-      <div class="menu-collapse" style="font-size: 1rem; letter-spacing: 0px;">
-        <a class="u-button-style u-custom-left-right-menu-spacing u-custom-padding-bottom u-custom-top-bottom-menu-spacing u-hamburger-link u-nav-link u-text-active-palette-1-base u-text-hover-palette-2-base"
-           href="#" tabindex="-1" aria-label="Open menu" aria-controls="6777">
-          <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#menu-hamburger"></use></svg>
-          <svg class="u-svg-content" version="1.1" id="menu-hamburger" viewBox="0 0 16 16"
-               xmlns="http://www.w3.org/2000/svg">
-            <g>
-              <rect y="1" width="16" height="2"></rect>
-              <rect y="7" width="16" height="2"></rect>
-              <rect y="13" width="16" height="2"></rect>
-            </g>
-          </svg>
-        </a>
-      </div>
-      <div class="u-nav-container"></div>
-      <div class="u-nav-container-collapse" id="6777" role="region" aria-label="Menu panel">
-        <div class="u-black u-container-style u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
-          <div class="u-inner-container-layout u-sidenav-overflow">
-            <div class="u-menu-close" tabindex="-1" aria-label="Close menu"></div>
-            <ul class="u-align-center u-nav u-popupmenu-items u-unstyled u-nav-1">
-              <li class="u-nav-item">
-                <a class="u-button-style u-nav-link" href="./">Home</a>
-              </li>
-              <li class="u-nav-item">
-                <a class="u-button-style u-nav-link" href="test.html">Test</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="u-black u-menu-overlay u-opacity u-opacity-70"></div>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<!-- ===== Main section ===== -->
-<section class="u-align-center u-clearfix u-container-align-center u-image u-section-1"
-         id="sec-test"
-         data-image-width="1980"
-         data-image-height="1214">
-  <div class="u-clearfix u-sheet u-valign-middle-lg u-valign-middle-md u-valign-middle-sm u-valign-middle-xs u-sheet-1">
-
-    <div class="u-align-center u-container-align-center u-container-style u-group u-group-1">
-      <div class="u-container-layout u-valign-middle-lg u-valign-middle-md u-valign-middle-sm">
-        <h2 class="u-custom-font u-font-playfair-display u-text u-text-default u-text-1">
-          Medical test
-        </h2>
-        <div class="u-border-1 u-border-grey-dark-1 u-line u-line-horizontal u-line-1"></div>
-        <p class="u-text u-text-default u-text-2">
-          Please answer the following questions carefully.
-        </p>
-      </div>
-    </div>
-
-    <!-- Question card -->
-    <div class="question-card">
-      <div id="questionText" class="question-title">
-        Loading question...
-      </div>
-
-      <!-- Dynamic options here -->
-      <div id="answerOptions" class="answer-options"></div>
-
-      <!-- Back / Continue -->
-      <div class="nav-buttons">
-        <button type="button"
-                class="u-active-grey-5 u-border-1 u-border-grey-75 u-btn u-btn-round u-button-style u-grey-10 u-hover-grey-25 u-radius-50"
-                id="btnBack">
-          Back
-        </button>
-
-        <button type="button"
-                class="u-active-palette-3-base u-border-1 u-border-palette-3-base u-btn u-btn-round u-button-style u-hover-palette-3-base u-palette-3-base u-radius-50 u-text-active-white u-text-hover-white"
-                id="btnContinue">
-          Continue
-        </button>
-      </div>
-
-      <div id="testStatus" class="test-status"></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===== Footer ===== -->
-<footer class="u-align-center u-clearfix u-container-align-center u-footer u-grey-80 u-footer" id="footer">
-  <div class="u-clearfix u-sheet u-sheet-1">
-    <p class="u-small-text u-text u-text-variant u-text-1">
-      An&nbsp;apple&nbsp;a day keeps the doctor away.
-    </p>
-  </div>
-</footer>
-
-<section class="u-backlink u-clearfix u-grey-80"></section>
-
-<!-- ===== JS: dynamic options + calling Spring Boot APIs ===== -->
-<script>
-  let currentQuestion = null;
-  let currentOptions = [];
-  let selectedOptionId = null;
-
-  const questionTextEl = document.getElementById('questionText');
-  const optionsContainer = document.getElementById('answerOptions');
-  const statusEl = document.getElementById('testStatus');
-  const btnBack = document.getElementById('btnBack');
-  const btnContinue = document.getElementById('btnContinue');
-
-  function setStatus(message) {
-    if (!statusEl) return;
-    statusEl.textContent = message || '';
-  }
-
-  function getQuestionId(q) {
-    if (!q) return null;
-    return q.id || q.question_id || null;
-  }
-
-  function getQuestionText(q) {
-    if (!q) return '';
-    return q.question_text || q.question || q.text || '';
-  }
-
-  function getOptionId(opt) {
-    if (!opt) return null;
-    return opt.optionId || opt.option_id || opt.id || null;
-  }
-
-  function getOptionText(opt) {
-    if (!opt) return '';
-    return opt.optionText || opt.answers_text || opt.text || opt.label || '';
-  }
-
-  function getSelectedOptionIdFromResponse(data) {
-    if (!data) return null;
-    return data.selectedOptionId || data.userOptionId || data.optionId || null;
-  }
-
-  function clearSelection() {
-    selectedOptionId = null;
-  }
-
-  function renderOptions(options, selectedId) {
-    currentOptions = options || [];
-    clearSelection();
-    while (optionsContainer.firstChild) {
-      optionsContainer.removeChild(optionsContainer.firstChild);
-    }
-    if (!currentOptions.length) {
-      const p = document.createElement('p');
-      p.textContent = 'No options available for this question.';
-      optionsContainer.appendChild(p);
-      return;
-    }
-
-    currentOptions.forEach(function (opt, index) {
-      const optId = getOptionId(opt);
-      const optText = getOptionText(opt);
-
-      const label = document.createElement('label');
-      label.className = 'answer-option';
-
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = 'answer';
-      input.value = optId != null ? String(optId) : String(index);
-
-      const custom = document.createElement('span');
-      custom.className = 'custom-radio';
-
-      const textSpan = document.createElement('span');
-      textSpan.textContent = optText;
-
-      input.addEventListener('change', function () {
-        if (input.checked) {
-          selectedOptionId = optId != null ? optId : index;
+    <meta charset="UTF-8">
+    <title>Questionnaire</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
         }
-      });
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        h1 {
+            margin-top: 0;
+        }
+        .options {
+            margin-top: 20px;
+        }
+        .option-item {
+            margin: 8px 0;
+        }
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            padding: 8px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #478ac9;
+            color: #ffffff;
+        }
+        .btn-secondary {
+            background: #cccccc;
+            color: #333333;
+        }
+        .message {
+            margin-top: 15px;
+            color: #c00;
+        }
+        img.question-image {
+            max-width: 100%;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
 
-      if (selectedId != null && optId != null && String(optId) === String(selectedId)) {
-        input.checked = true;
-        selectedOptionId = optId;
-      }
+<div class="container">
+    <h1>Questionnaire</h1>
+    <p>Please answer the following questions carefully.</p>
 
-      label.appendChild(input);
-      label.appendChild(custom);
-      label.appendChild(textSpan);
-      optionsContainer.appendChild(label);
-    });
-  }
+    <div id="question-text"></div>
+    <img id="question-image" class="question-image" style="display:none;" alt="Question image">
 
-  function loadCurrentQuestion() {
-    setStatus('Loading question...');
+    <div id="options" class="options"></div>
 
-    fetch('/api/test/current', {
-      method: 'GET',
-      credentials: 'include'
-    }).then(function (res) {
-      if (res.status === 401) {
-        setStatus('Please login first.');
-        // window.location.href = '/login.html';
-        return null;
-      }
-      if (!res.ok) {
-        setStatus('Failed to load question.');
-        return null;
-      }
-      return res.json();
-    }).then(function (data) {
-      if (!data) return;
+    <div class="buttons">
+        <button id="back-btn" class="btn-secondary">Back</button>
+        <div>
+            <button id="continue-btn" class="btn-primary">Continue</button>
+        </div>
+    </div>
 
-      if (data.completed) {
-        window.location.href = '/result.html';
-        return;
-      }
+    <div id="message" class="message"></div>
+</div>
 
-      currentQuestion = data.question;
-      questionTextEl.textContent = getQuestionText(currentQuestion) || 'No question text.';
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const questionnaireId = params.get('questionnaireId');
+    const sessionKey = params.get('sessionKey');
 
-      const options = data.options || [];
-      const selectedId = getSelectedOptionIdFromResponse(data);
+    const questionTextEl = document.getElementById('question-text');
+    const questionImageEl = document.getElementById('question-image');
+    const optionsEl = document.getElementById('options');
+    const messageEl = document.getElementById('message');
+    const backBtn = document.getElementById('back-btn');
+    const continueBtn = document.getElementById('continue-btn');
 
-      renderOptions(options, selectedId);
-      setStatus('');
-    }).catch(function (err) {
-      console.error(err);
-      setStatus('Error occurred while loading question.');
-    });
-  }
+    let currentQuestionId = null;
 
-  function submitAnswer() {
-    if (!currentQuestion) {
-      setStatus('No question loaded.');
-      return;
-    }
-    if (selectedOptionId == null) {
-      setStatus('Please select an option first.');
-      return;
-    }
+    function renderQuestion(resp) {
+        messageEl.textContent = '';
 
-    const qid = getQuestionId(currentQuestion);
-    if (!qid) {
-      setStatus('Invalid question id.');
-      return;
-    }
+        if (resp.completed) {
+            // Already completed -> go to result
+            const url = `result.html?questionnaireId=${encodeURIComponent(questionnaireId)}&sessionKey=${encodeURIComponent(sessionKey)}`;
+            window.location.href = url;
+            return;
+        }
 
-    setStatus('Submitting answer...');
+        const q = resp.question;
+        currentQuestionId = q.id;
 
-    fetch('/api/test/answer', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify({
-        questionId: qid,
-        optionId: selectedOptionId
-      })
-    }).then(function (res) {
-      if (res.status === 401) {
-        setStatus('Please login first.');
-        return null;
-      }
-      if (!res.ok) {
-        setStatus('Failed to submit answer.');
-        return null;
-      }
-      return res.json();
-    }).then(function (data) {
-      if (!data) return;
-      if (data.completed) {
-        window.location.href = '/result.html';
-        return;
-      }
-      loadCurrentQuestion();
-    }).catch(function (err) {
-      console.error(err);
-      setStatus('Error occurred while submitting answer.');
-    });
-  }
+        questionTextEl.textContent = q.text || '';
+        if (q.imageUrl) {
+            questionImageEl.src = q.imageUrl;
+            questionImageEl.style.display = 'block';
+        } else {
+            questionImageEl.style.display = 'none';
+        }
 
-  function goToPreviousQuestion() {
-    setStatus('Loading previous question...');
+        optionsEl.innerHTML = '';
 
-    fetch('/api/test/previous', {
-      method: 'GET',
-      credentials: 'include'
-    }).then(function (res) {
-      if (res.status === 401) {
-        setStatus('Please login first.');
-        return null;
-      }
-      if (!res.ok) {
-        return res.text().then(function (t) {
-          setStatus(t || 'No previous question.');
-          return null;
+        if (!resp.options || resp.options.length === 0) {
+            optionsEl.textContent = 'No options available.';
+            return;
+        }
+
+        resp.options.forEach(function (opt) {
+            const div = document.createElement('div');
+            div.className = 'option-item';
+
+            const id = 'opt-' + opt.id;
+
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = 'answer';
+            input.value = opt.id;
+            input.id = id;
+
+            if (resp.selectedOptionId && resp.selectedOptionId === opt.id) {
+                input.checked = true;
+            }
+
+            const label = document.createElement('label');
+            label.setAttribute('for', id);
+            label.textContent = opt.text;
+
+            div.appendChild(input);
+            div.appendChild(label);
+            optionsEl.appendChild(div);
         });
-      }
-      return res.json();
-    }).then(function (data) {
-      if (!data) return;
+    }
 
-      currentQuestion = data.question;
-      questionTextEl.textContent = getQuestionText(currentQuestion) || 'No question text.';
+    function loadCurrentQuestion() {
+        const url = `/api/test/current?questionnaireId=${encodeURIComponent(questionnaireId)}&sessionKey=${encodeURIComponent(sessionKey)}`;
+        fetch(url, { method: 'GET' })
+            .then(res => res.json())
+            .then(data => {
+                renderQuestion(data);
+            })
+            .catch(err => {
+                console.error(err);
+                messageEl.textContent = 'Failed to load question.';
+            });
+    }
 
-      const options = data.options || [];
-      const selectedId = getSelectedOptionIdFromResponse(data);
+    continueBtn.addEventListener('click', function () {
+        const checked = document.querySelector('input[name="answer"]:checked');
+        if (!checked) {
+            messageEl.textContent = 'Please select an answer first.';
+            return;
+        }
+        const answerId = checked.value;
 
-      renderOptions(options, selectedId);
-      setStatus('');
-    }).catch(function (err) {
-      console.error(err);
-      setStatus('Error occurred while loading previous question.');
+        const payload = {
+            questionnaireId: questionnaireId,
+            sessionKey: sessionKey,
+            questionId: currentQuestionId,
+            answerId: answerId
+        };
+
+        fetch('/api/test/answer', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.completed) {
+                    const url = `result.html?questionnaireId=${encodeURIComponent(questionnaireId)}&sessionKey=${encodeURIComponent(sessionKey)}`;
+                    window.location.href = url;
+                } else {
+                    renderQuestion({
+                        completed: false,
+                        question: data.nextQuestion,
+                        options: data.options,
+                        selectedOptionId: null
+                    });
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                messageEl.textContent = 'Failed to submit answer.';
+            });
     });
-  }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    if (btnContinue) btnContinue.addEventListener('click', submitAnswer);
-    if (btnBack) btnBack.addEventListener('click', goToPreviousQuestion);
-    loadCurrentQuestion();
-  });
+    backBtn.addEventListener('click', function () {
+        const url = `/api/test/previous?questionnaireId=${encodeURIComponent(questionnaireId)}&sessionKey=${encodeURIComponent(sessionKey)}`;
+        fetch(url, { method: 'GET' })
+            .then(res => res.json())
+            .then(data => {
+                if (!data.hasPrevious) {
+                    messageEl.textContent = 'No previous question.';
+                    return;
+                }
+                renderQuestion({
+                    completed: false,
+                    question: data.question,
+                    options: data.options,
+                    selectedOptionId: data.selectedOptionId
+                });
+            })
+            .catch(err => {
+                console.error(err);
+                messageEl.textContent = 'Failed to go back.';
+            });
+    });
+
+    // init
+    if (!questionnaireId || !sessionKey) {
+        messageEl.textContent = 'Missing questionnaireId or sessionKey in URL.';
+    } else {
+        loadCurrentQuestion();
+    }
 </script>
 
 </body>
