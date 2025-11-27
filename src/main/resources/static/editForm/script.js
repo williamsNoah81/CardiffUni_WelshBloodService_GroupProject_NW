@@ -123,7 +123,7 @@ class QuestionnaireBuilder {
                 <button type="button" class="delete-question">X</button>  
             </div>
             <div class="info-row">
-                <button type="button" class="toggle-info">Add info</button>
+                <button type="button" class="toggle-info">Show info</button>
                 <textarea class="question-info" placeholder="Enter info (optional)">${questionData.questionInfo || ""}</textarea>
             </div>
             <div class="answers-container"></div>

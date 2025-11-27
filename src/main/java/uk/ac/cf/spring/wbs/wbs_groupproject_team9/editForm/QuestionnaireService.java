@@ -58,6 +58,7 @@ public class QuestionnaireService {
                         QuestionDTO qDto = new QuestionDTO();
                         qDto.setId(q.getId());
                         qDto.setQuestionText(q.getQuestionText());
+                        qDto.setQuestionInfo(q.getQuestionInfo());
 
                 if (q.getAnswers() != null) {
                     List<AnswerDTO> answerDTOs = q.getAnswers().stream().map(a -> {
@@ -151,7 +152,7 @@ public class QuestionnaireService {
                     Answer aEntity = qEntity.getAnswers().get(j);
                     AnswerDTO aDto = qDto.getAnswers().get(j);
 
-                    String ref = aDto.getNextQuestionRef(); // Link value
+                    String ref = aDto.getNextQuestionRef();
 
                     if (ref != null && !ref.isEmpty()) {
                         if (ref.equals("next")) {
