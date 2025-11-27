@@ -51,7 +51,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(request -> request
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/login", "/signup", "/h2-console", "/styles/**", "/images/**").permitAll()
-                        .requestMatchers("/home/Lab/**").hasRole("LAB_WORKER")
+                        .requestMatchers("/home/Lab/**", "/edit-form", "/editForm/**", "/api/**").hasRole("LAB_WORKER")
                         .requestMatchers("/home/Hospital/**").hasRole("HOSPITAL_USER")
                         .anyRequest().authenticated()
                 )
