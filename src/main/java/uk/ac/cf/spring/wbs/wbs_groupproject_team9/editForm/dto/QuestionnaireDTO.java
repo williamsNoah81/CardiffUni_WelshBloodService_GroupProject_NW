@@ -11,6 +11,10 @@ import java.util.UUID;
 public class QuestionnaireDTO {
     private UUID id;
 
+    @NotBlank(message = "Category is required")
+    @Size (min= 3 , max = 100, message = "Category must be between 3 and 100 characters")
+    private String categoryName;
+
     @NotBlank(message = "Questionnaire title is required")
     @Size(min = 3, max = 100, message = " Title must be between 3 and 100 characters")
     private String name;
@@ -18,7 +22,6 @@ public class QuestionnaireDTO {
     @Size(max = 500, message = "Start statement cannot be more than 500 characters")
     private String startStatement;
 
-    private String categoryName;
 
     @NotEmpty(message = "A questionnaire must have at least one question")
     private List<QuestionDTO> questions;

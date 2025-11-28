@@ -35,7 +35,7 @@ public class QuestionnaireControllerTest {
     // Checks that a valid questionnaire is saved successfully
     @Test
     @WithMockUser(username = "labuser", roles = "LAB_WORKER")
-    public void shouldSaveQuestionnaireSuccessfully() throws Exception {
+    public void SaveQuestionnaireSuccessfully() throws Exception {
         // create a valid questionnaire
         QuestionnaireDTO form = new QuestionnaireDTO();
         form.setName("Integration Test Quiz");
@@ -64,7 +64,7 @@ public class QuestionnaireControllerTest {
     // Checks that if there is missing data, then a error is returned
     @Test
     @WithMockUser(username = "labuser", roles = "LAB_WORKER")
-    public void shouldReturnBadRequestForInvalidData() throws Exception {
+    public void FailForInvalidData() throws Exception {
         // create questionnaire with missing name
         QuestionnaireDTO form = new QuestionnaireDTO();
 
