@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.time.LocalDateTime;
 
 // Gets questionnaire data and turns into DTO
 @Service
@@ -119,6 +120,9 @@ public class QuestionnaireService {
 
         questionnaire.setName(dto.getName());
         questionnaire.setStartStatement(dto.getStartStatement());
+
+        // Set the latest update time
+        questionnaire.setLastUpdated(LocalDateTime.now());
 
         // Link category to questionnaire
         Category category = categoryRepository.findByName(dto.getCategoryName())

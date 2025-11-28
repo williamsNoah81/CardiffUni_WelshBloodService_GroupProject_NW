@@ -484,8 +484,11 @@ class QuestionnaireBuilder {
         let selectedCategory = this.categoryDropdown.value;
         const newCategoryInput = document.getElementById('new-category-input');
 
+        //Check if the category is new
+        const isNewCategory = (selectedCategory === 'newCategory');
+
         //If its a new category, save it
-        if (selectedCategory === 'newCategory') {
+        if (isNewCategory) {
             selectedCategory = newCategoryInput.value.trim();
             const existingOptions = Array.from(this.categoryDropdown.options);
             const exists = existingOptions.some(opt => opt.text.toLowerCase() === selectedCategory.toLowerCase());
@@ -509,7 +512,6 @@ class QuestionnaireBuilder {
             return;
         }
 
-
         // Validate title
         const title = this.formTitleInput.value.trim();
         if (!title || title.length < 3) {
@@ -521,7 +523,8 @@ class QuestionnaireBuilder {
         //Build teh questionnaire object
         const questionnaireDTO = {
             name: title,
-            categoryName: isNewCategory,
+            categoryName: selectedCategory,
+            newCategory: isNewCategory,
             startStatement: this.startStatementInput.value,
             questions: []
         };
@@ -631,6 +634,7 @@ class QuestionnaireBuilder {
                 alert("Network error occurred.");
             });
     }
+
 }
 
 // Run the builder when the page loads
