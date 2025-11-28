@@ -78,6 +78,33 @@ public class QuestionnaireService {
         return dto;
     }
 
+    // For deleting a questionnaire from the db
+    @Transactional
+    public void deleteQuestionnaireAndCategory(String categoryName) {
+        // Get the questionnaire for this category
+        Optional<Questionnaire> questionnaireOpt = questionnaireRepository.findByCategoryName(categoryName);
+
+        //  Get the category
+        Optional<Category> categoryOpt = categoryRepository.findByName(categoryName);
+
+        if (questionnaireOpt.isPresent()) {
+            Questionnaire questionnaire = questionnaireOpt.get();
+
+            // Remove the answers
+            if (questionnaire.getId() != null) {
+                questionnaireRepository.clearAnswerLinks(questionnaire.getId());
+            }
+
+            // Delete the questionnaire
+            questionnaireRepository.delete(questionnaire);
+        }
+
+        // Delete the Category
+        if (categoryOpt.isPresent()) {
+            categoryRepository.delete(categoryOpt.get());
+        }
+    }
+
     // For saving changes to a questionnaire
     @Transactional
     public void saveQuestionnaire(QuestionnaireDTO dto) {

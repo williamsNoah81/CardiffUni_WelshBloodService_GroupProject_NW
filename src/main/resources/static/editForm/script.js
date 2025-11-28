@@ -10,6 +10,13 @@ class QuestionnaireBuilder {
         this.categoryDropdown = document.querySelector('.category-dropdown');
         this.formTitleInput = document.querySelector('.form-title-input');
 
+        // Delete modal elements
+        this.deleteModal = document.getElementById('delete-modal');
+        this.deleteModalMessage = document.getElementById('delete-message');
+        this.confirmDeleteButton = document.getElementById('confirm-delete');
+        this.cancelDeleteButton = document.getElementById('cancel-delete');
+        this.pendingDeleteCategory = null;
+
         // Start everything
         this.init();
     }
@@ -70,6 +77,30 @@ class QuestionnaireBuilder {
         this.saveFormButton.addEventListener('click', (e) => {
             this.saveQuestionnaire();
         })
+
+        // When the delete questionnaire button is clicked, call the method
+        const deleteButton = document.getElementById('delete-form');
+        if (deleteButton) {
+            deleteButton.addEventListener('click', () => {
+                this.openDeleteModal();
+            });
+        }
+
+        // Hook up modal buttons
+        if (this.confirmDeleteButton) {
+            this.confirmDeleteButton.addEventListener('click', () => {
+                if (this.pendingDeleteCategory) {
+                    this.deleteQuestionnaire(this.pendingDeleteCategory);
+                }
+                this.hideDeleteModal();
+            });
+        }
+
+        if (this.cancelDeleteButton) {
+            this.cancelDeleteButton.addEventListener('click', () => {
+                this.hideDeleteModal();
+            });
+        }
     }
 
     // Making sure there is atleast 2 answers
@@ -382,6 +413,69 @@ class QuestionnaireBuilder {
         });
         this.updateQuestionNumbers();
         this.updateAllBranchDropdowns();
+    }
+
+    // Open the custom delete modal
+    openDeleteModal() {
+        const selectedCategory = this.categoryDropdown.value;
+
+        // Stop if no category is selected
+        if (!selectedCategory || selectedCategory === 'newCategory') {
+            alert("Please select an existing category to delete.");
+            this.categoryDropdown.focus();
+            return;
+        }
+
+        this.pendingDeleteCategory = selectedCategory;
+
+        if (this.deleteModalMessage) {
+            this.deleteModalMessage.textContent =
+                `You are about to delete the questionnaire for "${selectedCategory}". This cannot be undone.`;
+        }
+
+        if (this.deleteModal) {
+            this.deleteModal.style.display = 'flex';
+        }
+    }
+
+    // Hide modal after deleting
+    hideDeleteModal() {
+        if (this.deleteModal) {
+            this.deleteModal.style.display = 'none';
+        }
+    }
+
+    // Delete questionnaire and category
+    deleteQuestionnaire(categoryName) {
+        const selectedCategory = categoryName || this.categoryDropdown.value;
+
+        // Stop if no category is selected
+        if (!selectedCategory || selectedCategory === 'newCategory') {
+            alert("Please select an existing category to delete.");
+            this.categoryDropdown.focus();
+            return;
+        }
+
+        // Send a delete request to the backend
+        fetch(`/api/questionnaire/delete/${encodeURIComponent(selectedCategory)}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': document.cookie.replace(/(?:(?:^|.*;\s*)XSRF-TOKEN\s*\=\s*([^;]*).*$)|^.*$/, '$1')
+            }
+        })
+            .then(async response => {
+                if (response.ok) {
+                    window.location.reload();
+                } else {
+                    const errorText = await response.text();
+                    console.error('Error deleting questionnaire:', errorText);
+                    alert("Error deleting questionnaire. Please try again.");
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Network error occurred while trying to delete.");
+            });
     }
 
     saveQuestionnaire() {

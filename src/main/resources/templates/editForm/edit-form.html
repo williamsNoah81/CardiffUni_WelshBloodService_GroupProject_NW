@@ -55,9 +55,24 @@
 
         <div class="actions-row">
             <button class="add-question" id="add-question">+ Add Question</button>
+            <button class="delete-form" id="delete-form">Delete Questionnaire</button>
             <button class="save-form" id="save-form">Save Questionnaire</button>
         </div>
     </div>
+
+    <!-- Pop up when deleting a quiz -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <h3>Delete Questionnaire?</h3>
+            <p id="delete-message"></p>
+
+            <div class="modal-buttons">
+                <button id="confirm-delete" class="confirm-delete-button">Delete</button>
+                <button id="cancel-delete" class="cancel-button">Cancel</button>
+            </div>
+        </div>
+    </div>
+
 
     <script th:src="@{/editForm/script.js}"></script>
 </body>
