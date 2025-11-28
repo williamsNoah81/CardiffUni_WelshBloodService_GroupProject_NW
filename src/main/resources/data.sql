@@ -1,4 +1,4 @@
-use wbs_schema;
+
 insert into hospitals (id, name, reference_code)
 values (UUID(), 'Hospital 1', 'A5u8GB');
 
