@@ -11,6 +11,8 @@ import java.util.UUID;
 public class QuestionnaireDTO {
     private UUID id;
 
+    private boolean newCategory;
+
     @NotBlank(message = "Category is required")
     @Size (min= 3 , max = 100, message = "Category must be between 3 and 100 characters")
     private String categoryName;

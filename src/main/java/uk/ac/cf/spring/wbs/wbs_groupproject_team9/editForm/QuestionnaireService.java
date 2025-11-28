@@ -108,6 +108,11 @@ public class QuestionnaireService {
     // For saving changes to a questionnaire
     @Transactional
     public void saveQuestionnaire(QuestionnaireDTO dto) {
+
+        // Check if the category already exists
+        if (dto.isNewCategory() && categoryRepository.findByName(dto.getCategoryName()).isPresent()) {
+            throw new IllegalArgumentException("A category with this name already exists.");
+        }
         // Find or create new questionnaire
         Questionnaire questionnaire = questionnaireRepository.findByCategoryName(dto.getCategoryName())
                 .orElse(new Questionnaire());

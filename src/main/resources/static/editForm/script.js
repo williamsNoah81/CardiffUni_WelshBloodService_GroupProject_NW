@@ -487,6 +487,15 @@ class QuestionnaireBuilder {
         //If its a new category, save it
         if (selectedCategory === 'newCategory') {
             selectedCategory = newCategoryInput.value.trim();
+            const existingOptions = Array.from(this.categoryDropdown.options);
+            const exists = existingOptions.some(opt => opt.text.toLowerCase() === selectedCategory.toLowerCase());
+
+            // Make sure the category doesnt already exist
+            if (exists) {
+                alert("This category already exists. Please select it from the dropdown list instead or create a new category.");
+                newCategoryInput.focus();
+                return;
+            }
             //If the name is empty
             if (!selectedCategory) {
                 alert("Please enter a name for the new category.");
@@ -512,7 +521,7 @@ class QuestionnaireBuilder {
         //Build teh questionnaire object
         const questionnaireDTO = {
             name: title,
-            categoryName: selectedCategory,
+            categoryName: isNewCategory,
             startStatement: this.startStatementInput.value,
             questions: []
         };
