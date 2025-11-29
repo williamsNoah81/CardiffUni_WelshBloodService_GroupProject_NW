@@ -29,7 +29,7 @@ public class ReferenceResultsEntity {
     @Column(name = "questionnaire_id")
     private UUID questionnaireId;
 
-    @Column(name = "outcome")
+    @Column(name = "outcome_code")
     private String outcome;
 
     @Column(name = "created_at")
@@ -40,6 +40,5 @@ public class ReferenceResultsEntity {
 
     @Column(name = "referencer")
     private UUID referencer;
-
 
 }
