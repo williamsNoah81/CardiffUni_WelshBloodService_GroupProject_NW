@@ -74,11 +74,17 @@ create table if not exists answers (
        foreign key (outcome_code) references outcomes(code)
 );
 
+create table if not exists reference_type (
+    id integer primary key,
+    name varchar(150) unique not null
+);
 
 
 create table if not exists reference_results (
      id UUID primary key,
      reference_code VARCHAR(50) NOT NULL,
+     reference_type VARCHAR(150) not null,
+     referencer UUID not null,
      questionnaire_id UUID NOT NULL,
      outcome_code VARCHAR(50) NOT NULL,
      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -90,10 +96,16 @@ create table if not exists reference_results (
          foreign key (questionnaire_id) references questionnaire(id),
 
      constraint fk_refresults_outcome
-         foreign key (outcome_code) references outcomes(code)
+         foreign key (outcome_code) references outcomes(code),
+
+     constraint fk_refresults_type
+         foreign key (reference_type) references reference_type(id),
+
+     constraint fk_refresults_referencer
+         foreign key (referencer) references users(id)
 );
 
-create table answer_logs (
+create table if not exists answer_logs (
      id UUID primary key,
      reference_result_id UUID NOT NULL,
      question_id UUID NOT NULL,
@@ -110,7 +122,6 @@ create table answer_logs (
          foreign key (answer_id) references answers(id)
 );
 
--- First, insert the roles if they don't exist
-INSERT INTO roles (id, name) VALUES (1, 'LAB_WORKER');
-INSERT INTO roles (id, name) VALUES (2, 'HOSPITAL_USER');
-
+# -- First, insert the roles if they don't exist
+# INSERT INTO  roles (id, name) VALUES (1, 'LAB_WORKER');
+# INSERT INTO roles (id, name) VALUES (2, 'HOSPITAL_USER');
