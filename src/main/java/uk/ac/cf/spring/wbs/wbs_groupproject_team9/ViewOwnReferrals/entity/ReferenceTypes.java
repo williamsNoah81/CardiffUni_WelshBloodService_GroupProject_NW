@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -8,7 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Table(name = "reference_type")
-public class ReferenceTypesEntity {
+public class ReferenceTypes {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

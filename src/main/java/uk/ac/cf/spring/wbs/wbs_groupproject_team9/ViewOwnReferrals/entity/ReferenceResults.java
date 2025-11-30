@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -14,7 +14,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @Table(name = "reference_results")
-public class ReferenceResultsEntity {
+public class ReferenceResults {
 
     @Id
     @UuidGenerator(style = UuidGenerator.Style.RANDOM)
@@ -37,7 +37,7 @@ public class ReferenceResultsEntity {
 
     @ManyToOne
     @JoinColumn(name = "reference_type")
-    private ReferenceTypesEntity referenceType;
+    private ReferenceTypes referenceType;
 
     @Column(name = "referencer")
     private UUID referencer;
