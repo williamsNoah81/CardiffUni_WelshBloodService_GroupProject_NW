@@ -1,12 +1,10 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Questionnaire;
 
 
 import java.time.LocalDateTime;
@@ -26,8 +24,9 @@ public class ReferenceResultsEntity {
     @Column(name = "reference_code")
     private String referenceCode;
 
-    @Column(name = "questionnaire_id")
-    private UUID questionnaireId;
+    @ManyToOne
+    @JoinColumn(name = "questionnaire_id")
+    private Questionnaire questionnaire;
 
     @Column(name = "outcome_code")
     private String outcome;
@@ -35,8 +34,10 @@ public class ReferenceResultsEntity {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    @Column(name = "reference_type")
-    private int referenceType;
+
+    @ManyToOne
+    @JoinColumn(name = "reference_type")
+    private ReferenceTypesEntity referenceType;
 
     @Column(name = "referencer")
     private UUID referencer;
