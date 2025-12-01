@@ -7,7 +7,6 @@ create table if not exists roles (
 create table if not exists hospitals (
      id UUID PRIMARY KEY,
      name varchar(150) NOT NULL,
-#     email varchar(150) NOT NULL UNIQUE,
      reference_code VARCHAR(50) NOT NULL UNIQUE
 );
 
@@ -36,6 +35,8 @@ create table if not exists questionnaire (
      id UUID PRIMARY KEY,
      category_id UUID NOT NULL,
      name varchar(150) NOT NULL,
+     start_statement TEXT,
+     last_updated DATETIME,
 
      constraint fk_categoryId
      foreign key (category_id) references categories(id)
@@ -45,11 +46,12 @@ create table if not exists questions (
      id UUID PRIMARY KEY,
      question text NOT NULL,
      questionnaire_id UUID NOT NULL,
+     additional_info TEXT,
+     question_order INT,
      constraint fk_question_quiz
          foreign key (questionnaire_id) references questionnaire(id)
 );
 
-# tells the answers what to do
 create table if not exists outcomes (
     code varchar(50) primary key,
     label varchar(50) not null,

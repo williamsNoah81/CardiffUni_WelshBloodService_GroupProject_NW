@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Questionnaire Editor</title>
+    <link rel="stylesheet" th:href="@{/editForm/styles.css}">
+</head>
+<body>
+    <div class="brand-header">
+        <h1 class="page-heading"> Questionnaire editor</h1>
+    </div>
+
+    <!-- Container for all the quiz settings -->
+    <div class="container">
+        <header class="questionnaire-settings-header">
+            <label class="section-heading">Questionnaire Settings</label>
+        </header>
+        <div class="questionnaire-settings-row">
+                <div class="select-category">
+                    <label class="category-label"> Category</label>
+                    <select class="category-dropdown" id="category-select">
+                        <option value="" disabled selected>Select a Category...</option>
+                        <option value="newCategory">+ Create New Category</option>
+                        <option th:each="category : ${categories}"
+                            th:value="${category.name}"
+                            th:text="${category.name}">
+                        </option>
+                    </select>
+
+                    <input type="text" id="new-category-input" class="category-dropdown new-category-input"
+                           placeholder="Enter new category name">
+            </div>
+
+            <div class="select-title">
+                <label class="title-label"> Title</label>
+                <input class="form-title-input" type="text">
+            </div>
+        </div>
+
+
+        <div class="statement-section">
+            <label class="opening-statement-label">Opening statements</label>
+            <textarea class="opening-statement-textarea" id="openingStatement"></textarea>
+        </div>
+    </div>
+
+    <!-- Container for all the questions -->
+    <div class="container">
+        <header class="questionnaire-settings-header">
+            <label class="section-heading">Questions</label>
+        </header>
+
+        <!-- Where the questions get added -->
+        <main id="question-container"></main>
+
+        <div class="actions-row">
+            <button class="add-question" id="add-question">+ Add Question</button>
+            <button class="delete-form" id="delete-form">Delete Questionnaire</button>
+            <button class="save-form" id="save-form">Save Questionnaire</button>
+        </div>
+    </div>
+
+    <!-- Pop up when deleting a quiz -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <h3>Delete Questionnaire?</h3>
+            <p id="delete-message"></p>
+
+            <div class="modal-buttons">
+                <button id="confirm-delete" class="confirm-delete-button">Delete</button>
+                <button id="cancel-delete" class="cancel-button">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script th:src="@{/editForm/script.js}"></script>
+</body>
+</html>
