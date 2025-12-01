@@ -23,11 +23,15 @@
         <div class="form-row">
             <div class="input-group">
                 <label class="input-label">First Name</label>
-                <input type="text" name="firstName" class="Input" placeholder="e.g. Jane" required>
+                <input type="text" th:field="*{firstName}" class="Input" placeholder="e.g. Jane">
+                <span class="text-danger" style="color: red; font-size: 0.9em;"
+                      th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
             </div>
             <div class="input-group">
                 <label class="input-label">Last Name</label>
-                <input type="text" name="lastName" class="Input" placeholder="e.g. Doe" required>
+                <input type="text" th:field="*{lastName}" class="Input" placeholder="e.g. Doe">
+                <span class="text-danger" style="color: red; font-size: 0.9em;"
+                      th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
             </div>
         </div>
 
@@ -64,7 +68,7 @@
 
             <span th:if="${createdPassword != null}">
                 <strong>IMPORTANT:</strong> Copy this password now. It cannot be viewed again.<br>
-                Password: <strong class="alert-password" th:text="${createdPassword}">password123</strong>
+                Password: <strong class="alert-password" th:text="${createdPassword}"></strong>
             </span>
 
             <span th:if="${successMessage != null}" th:text="${successMessage}"></span>
@@ -120,18 +124,23 @@
         <button class="close-modal" onclick="closeEditModal()">&times;</button>
         <h2 class="section-heading edit-modal-heading">Edit Staff Member</h2>
 
-        <form th:action="@{/hospital-admin/edit}" method="post">
-            <input type="hidden" id="edit-id" name="id">
+        <form th:action="@{/hospital-admin/edit}" th:object="${editForm}" method="post">
+            <!-- Display first and second name -->
+            <input type="hidden" id="edit-id" th:field="*{id}">
 
             <!-- Display first and second name -->
             <div class="form-row">
                 <div class="input-group">
                     <label class="input-label">First Name</label>
-                    <input type="text" id="edit-firstName" name="firstName" class="Input" required>
+                    <input type="text" id="edit-firstName" th:field="*{firstName}" class="Input">
+                    <span class="text-danger" style="color: red; font-size: 0.9em;"
+                          th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
                 </div>
                 <div class="input-group">
                     <label class="input-label">Last Name</label>
-                    <input type="text" id="edit-lastName" name="lastName" class="Input" required>
+                    <input type="text" id="edit-lastName" th:field="*{lastName}" class="Input">
+                    <span class="text-danger" style="color: red; font-size: 0.9em;"
+                          th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
                 </div>
             </div>
 
@@ -139,14 +148,16 @@
             <div class="form-row">
                 <div class="input-group">
                     <label class="input-label">Email Address</label>
-                    <input type="email" id="edit-email" name="email" class="Input" required>
+                    <input type="email" id="edit-email" th:field="*{email}" class="Input">
+                    <span class="text-danger" style="color: red; font-size: 0.9em;"
+                          th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
                 </div>
             </div>
 
             <!-- Display Reset password -->
             <div class="reset-password-row">
                 <label class="input-label">
-                    <input type="checkbox" name="resetPassword" value="true" class="reset-checkbox">
+                    <input type="checkbox" th:field="*{resetPassword}" class="reset-checkbox">
                     Reset Password (generates a new one)
                 </label>
             </div>
@@ -159,6 +170,9 @@
         </form>
     </div>
 </div>
+
+<!-- flag to tell JS to open modal when needed -->
+<div id="showEditModalFlag" th:if="${showEditModal}" style="display:none;"></div>
 
 <script th:src="@{/hospitalAdmin/staff.js}"></script>
 </body>

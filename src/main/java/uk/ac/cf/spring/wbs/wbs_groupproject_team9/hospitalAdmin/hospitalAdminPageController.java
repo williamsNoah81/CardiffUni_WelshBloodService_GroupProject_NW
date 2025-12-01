@@ -32,22 +32,42 @@ public class hospitalAdminPageController {
 
         // Get the staff list for their hospital
         List<HospitalStaffDTO> staffList = hospitalAdminService.getStaffForHospitalAdmin(currentUserEmail);
+
+        // Add to model so Thymeleaf can use it
         model.addAttribute("staffList", staffList);
-        model.addAttribute("staffForm", new HospitalStaffForm());
+
+        // Add empty forms for creating and editing
+        if (!model.containsAttribute("staffForm")) {
+            model.addAttribute("staffForm", new HospitalStaffForm());
+        }
+        if (!model.containsAttribute("editForm")) {
+            model.addAttribute("editForm", new HospitalStaffEditForm());
+        }
 
         return "hospitalAdmin/hospitalAdmin";
     }
 
     // For adding a new staff member to the hospital
     @PostMapping("/hospital-admin/add")
-    public String addStaffMember(@Valid @ModelAttribute HospitalStaffForm staffForm, Principal principal, RedirectAttributes redirectAttributes, BindingResult bindingResult) {
+    public String addStaffMember(@Valid @ModelAttribute HospitalStaffForm staffForm,
+                                 BindingResult bindingResult,
+                                 Principal principal,
+                                 Model model,
+                                 RedirectAttributes redirectAttributes) {
+
+        String currentUserEmail = principal.getName();
+
         // If there are any errors, return to the page
         if (bindingResult.hasErrors()) {
+            // Reload the list so the table doesn't disappear
+            List<HospitalStaffDTO> staffList = hospitalAdminService.getStaffForHospitalAdmin(currentUserEmail);
+            model.addAttribute("staffList", staffList);
+            // Ensure edit form is also present
+            model.addAttribute("editForm", new HospitalStaffEditForm());
             return "hospitalAdmin/hospitalAdmin";
         }
-        try {
-            String currentUserEmail = principal.getName();
 
+        try {
             // Store the new users password
             String rawPassword = hospitalAdminService.addStaffMember(staffForm, currentUserEmail);
 
@@ -62,6 +82,7 @@ public class hospitalAdminPageController {
             redirectAttributes.addFlashAttribute("errorMessage", "An unexpected error occurred. Please try again.");
             return "redirect:/hospital-admin";
         }
+
         // Redirect to refresh the list
         return "redirect:/hospital-admin";
     }
@@ -69,46 +90,64 @@ public class hospitalAdminPageController {
     // For updating a hospital users data
     @PostMapping("/hospital-admin/edit")
     public String editStaffMember(
-            @RequestParam("id") String id,
-            @RequestParam("firstName") String firstName,
-            @RequestParam("lastName") String lastName,
-            @RequestParam("email") String email,
-            @RequestParam(value = "resetPassword", required = false) boolean resetPassword,
+            @Valid @ModelAttribute("editForm") HospitalStaffEditForm editForm,
+            BindingResult bindingResult,
             RedirectAttributes redirectAttributes,
+            Model model,
             Principal principal) {
 
-        // Retrieve the hospital admins name and email
-        String currentEmail = principal.getName();
-        String currentUserId = hospitalAdminService.getUserIdByEmail(currentEmail);
+        String currentUserEmail = principal.getName();
 
-        // Update the staff details
-        String newPassword = hospitalAdminService.updateStaffMember(
-                id, firstName, lastName, email, resetPassword, principal.getName());
+        if (bindingResult.hasErrors()) {
+            // Reload the staff list so the background table isn't empty
+            List<HospitalStaffDTO> staffList = hospitalAdminService.getStaffForHospitalAdmin(currentUserEmail);
+            model.addAttribute("staffList", staffList);
+            model.addAttribute("staffForm", new HospitalStaffForm());
+            model.addAttribute("showEditModal", true);
 
-        // If the user is chaning their own password
-        if (id.equals(currentUserId) && !email.equals(currentEmail)) {
-            Authentication oldAuth = SecurityContextHolder.getContext().getAuthentication();
-            Authentication newAuth = new UsernamePasswordAuthenticationToken(
-                    email,
-                    oldAuth.getCredentials(),
-                    oldAuth.getAuthorities()
-            );
-            SecurityContextHolder.getContext().setAuthentication(newAuth);
+            return "hospitalAdmin/hospitalAdmin";
         }
 
-        // Send the updated data to the frontend
-        if (newPassword != null) {
-            redirectAttributes.addFlashAttribute("alertTitle", "Staff Member Updated & Password Reset!");
-            redirectAttributes.addFlashAttribute("createdPassword", newPassword);
-        } else {
-            redirectAttributes.addFlashAttribute("alertTitle", "Staff Member Updated!");
-        }
+        try {
+            String currentUserId = hospitalAdminService.getUserIdByEmail(currentUserEmail);
 
-        redirectAttributes.addFlashAttribute("createdUser", firstName + " " + lastName);
-        redirectAttributes.addFlashAttribute("createdEmail", email);
+            // Update the staff details
+            String newPassword = hospitalAdminService.updateStaffMember(
+                    editForm.getId(),
+                    editForm.getFirstName(),
+                    editForm.getLastName(),
+                    editForm.getEmail(),
+                    editForm.isResetPassword(),
+                    currentUserEmail);
 
-        if (newPassword == null) {
-            redirectAttributes.addFlashAttribute("successMessage", "Details updated successfully.");
+            // If the user is chaning their own password
+            if (editForm.getId().equals(currentUserId) && !editForm.getEmail().equals(currentUserEmail)) {
+                Authentication oldAuth = SecurityContextHolder.getContext().getAuthentication();
+                Authentication newAuth = new UsernamePasswordAuthenticationToken(
+                        editForm.getEmail(),
+                        oldAuth.getCredentials(),
+                        oldAuth.getAuthorities()
+                );
+                SecurityContextHolder.getContext().setAuthentication(newAuth);
+            }
+
+            // Send the updated data to the frontend
+            if (newPassword != null) {
+                redirectAttributes.addFlashAttribute("alertTitle", "Staff Member Updated & Password Reset!");
+                redirectAttributes.addFlashAttribute("createdPassword", newPassword);
+            } else {
+                redirectAttributes.addFlashAttribute("alertTitle", "Staff Member Updated!");
+            }
+
+            redirectAttributes.addFlashAttribute("createdUser", editForm.getFirstName() + " " + editForm.getLastName());
+            redirectAttributes.addFlashAttribute("createdEmail", editForm.getEmail());
+
+            if (newPassword == null) {
+                redirectAttributes.addFlashAttribute("successMessage", "Details updated successfully.");
+            }
+
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Error updating staff: " + e.getMessage());
         }
 
         return "redirect:/hospital-admin";

@@ -18,3 +18,13 @@ function openEditModal(button) {
 function closeEditModal() {
     document.getElementById('editModal').style.display = 'none';
 }
+
+// Open edit modal on page load if server says so
+document.addEventListener('DOMContentLoaded', function () {
+    const flag = document.getElementById('showEditModalFlag');
+    const modal = document.getElementById('editModal');
+
+    if (flag && modal) {
+        modal.style.display = 'flex';
+    }
+});
