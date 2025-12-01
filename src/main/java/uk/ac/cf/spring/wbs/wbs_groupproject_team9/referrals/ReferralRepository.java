@@ -4,7 +4,8 @@ import java.util.List;
 
 public interface ReferralRepository {
 
-    void save(Referral referral);
+    void saveNew(Referral referral);
+    void update(Referral referral);
     Referral getReferral(String hospital);
     List<Referral> getAllReferrals();
     Boolean isUnique(String code);

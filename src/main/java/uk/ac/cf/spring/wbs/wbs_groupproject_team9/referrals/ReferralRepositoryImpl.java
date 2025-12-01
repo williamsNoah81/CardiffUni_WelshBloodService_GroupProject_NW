@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class ReferralRepositoryImpl implements ReferralRepository {
@@ -25,9 +26,14 @@ public class ReferralRepositoryImpl implements ReferralRepository {
         );
     }
 
-    public void save(Referral referral) {
+    public void update(Referral referral) {
         String sql = "update hospitals set reference_code = ? where name = ?";
         jdbc.update(sql, referral.getCode(), referral.getHospital());
+    }
+
+    public void saveNew(Referral referral) {
+       String sql = "insert into hospitals values (?, ?)";
+       jdbc.update(sql, referral.getHospital(), referral.getCode());
     }
 
     public Referral getReferral(String hospital) {

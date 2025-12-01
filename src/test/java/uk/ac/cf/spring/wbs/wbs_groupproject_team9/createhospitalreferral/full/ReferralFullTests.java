@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.full;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createhospitalreferral.full;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

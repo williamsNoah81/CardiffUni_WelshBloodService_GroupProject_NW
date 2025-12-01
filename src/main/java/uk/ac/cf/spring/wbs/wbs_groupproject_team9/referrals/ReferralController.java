@@ -53,10 +53,4 @@ public class ReferralController {
         }
     }
 
-
-//    @GetMapping({"hospital/referral"})
-//    public ModelAndView referralPageHospital() {
-//        return new ModelAndView("referrals/ReferralHospital");
-//    }
-
 }

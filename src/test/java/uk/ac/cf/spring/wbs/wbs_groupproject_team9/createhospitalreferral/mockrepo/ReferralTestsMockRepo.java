@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.mockrepo;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createhospitalreferral.mockrepo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
