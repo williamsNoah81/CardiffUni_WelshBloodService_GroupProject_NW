@@ -43,7 +43,7 @@ public class HospitalAdminService {
     }
 
     // For adding staff members to the hospital
-    public void addStaffMember(HospitalStaffForm form, String adminEmail) {
+    public String addStaffMember(HospitalStaffForm form, String adminEmail) {
         // Get the hospital's reference code
         String getCodeSql = "SELECT reference_code FROM users WHERE email = ?";
         String hospitalCode = jdbcTemplate.queryForObject(getCodeSql, String.class, adminEmail);
@@ -61,5 +61,6 @@ public class HospitalAdminService {
                 form.getRole(),
                 hospitalCode
         );
+        return generatedPassword;
     }
 }

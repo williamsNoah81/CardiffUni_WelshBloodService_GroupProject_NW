@@ -48,6 +48,19 @@
     </form>
 </div>
 
+<!-- Container which shows when a account was made, showing the password so the user can copy it -->
+<div class="container" th:if="${createdPassword != null}">
+    <div class="alert alert-success" role="alert">
+        <h4 class="alert-title">Staff Member Created!</h4>
+        <p>
+            User: <strong th:text="${createdUser}">Name</strong><br>
+            Email: <strong th:text="${createdEmail}">Email</strong><br>
+            <strong>IMPORTANT:</strong> Copy this password now. It cannot be viewed again.<br>
+            Password: <strong class="alert-password" th:text="${createdPassword}">password123</strong>
+        </p>
+    </div>
+</div>
+
 <!-- Second container, for viewing staffs accounts -->
 <div class="container existing-staff-container">
     <header class="section-header">
