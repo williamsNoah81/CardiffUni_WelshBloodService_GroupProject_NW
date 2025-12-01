@@ -55,12 +55,12 @@
     </header>
 
     <div class="staff-list">
-
-        <!-- Example staff members -->
-        <div class="staff-card">
+        <!-- For each staff member in the list -->
+        <div class="staff-card" th:each="staffMember : ${staffList}">
             <div class="staff-info">
-                <span class="staff-name">Dr. Example</span>
-                <span class="staff-email">example@cardiff.com</span>
+                <span class="staff-name" th:text="${staffMember.firstName + ' ' + staffMember.lastName}">Name</span>
+                <span class="staff-email" th:text="${staffMember.email}">Email</span>
+                <small class="role" th:text="${staffMember.role}">Role</small>
             </div>
             <div class="staff-actions">
                 <button class="edit-button">Edit</button>
@@ -68,16 +68,10 @@
             </div>
         </div>
 
-        <div class="staff-card">
-            <div class="staff-info">
-                <span class="staff-name">Nurse Example</span>
-                <span class="staff-email">Example@Bristol.com</span>
-            </div>
-            <div class="staff-actions">
-                <button class="edit-button">Edit</button>
-                <button class="delete-button">Remove</button>
-            </div>
+        <div th:if="${#lists.isEmpty(staffList)}">
+            <p>No staff members found for your hospital.</p>
         </div>
+
     </div>
 </div>
 </body>

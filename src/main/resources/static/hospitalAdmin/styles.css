@@ -151,7 +151,7 @@ body {
     color: #333;
 }
 
-.staff-email {
+.staff-email, .role {
     font-size: 13px;
     color: #666;
 }
