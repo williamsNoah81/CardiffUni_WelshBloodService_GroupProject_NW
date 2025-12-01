@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<!-- Main Content Area -->
+<main class="container-fluid container-lg pb-5 pt-0">
+    <!-- The referral card is pulled up visually -->
+    <div class="card shadow-lg border-0 mx-auto main-card" style="max-width: 800px;">
+        <div class="card-body p-4 p-md-5">
+            <h2 class="fs-4 fw-bold text-dark-gray mb-4">Referral Code Generation</h2>
+
+            <!-- 1. Hospital Selection and Generation -->
+            <div class="row g-3 mb-4 align-items-center">
+                <form th:action="@{/lab/referral}" method="post" th:object="${referral}">
+                    <!-- Input name -->
+                    <div class="col-12 col-lg-8">
+                        <label for="hospital-input" class="form-label small fw-medium text-dark-gray">Enter Hospital Name:</label>
+                        <input th:field="*{hospital}" type="text" id="hospital-input" class="form-control form-control-lg" placeholder="type here">
+                    </div>
+
+                    <!-- Generate Button -->
+                    <div class="col-12 col-lg-4">
+                        <button id="generate-button" type="submit" class="btn btn-primary-red btn-lg w-150 text-decoration-none text-reset">
+                            Save hospital
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals;
 
 import org.springframework.stereotype.Service;
 

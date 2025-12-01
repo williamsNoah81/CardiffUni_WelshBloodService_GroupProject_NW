@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,8 +8,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 
 @Controller
 public class ReferralController {
@@ -18,9 +16,23 @@ public class ReferralController {
 
     public ReferralController(ReferralService referralService) {this.referralService = referralService;}
 
-    @GetMapping({"/lab/referral"})
+    @GetMapping("/lab/referral")
+    public ModelAndView createReferral() {
+        ModelAndView mav = new ModelAndView("createHospitalReferrals/CreateHospital");
+        mav.addObject("referral", new Referral());
+        return  mav;
+    }
+
+    @PostMapping("lab/referral")
+    public ModelAndView createReferral(@ModelAttribute Referral referral) {
+        referralService.saveReferral(referral);
+        ModelAndView mav = new ModelAndView("redirect:/hospitalDirectory");
+        return mav;
+    }
+
+    @GetMapping({"/lab/generate"})
     public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
-        ModelAndView mav = new ModelAndView("referrals/ReferralLab");
+        ModelAndView mav = new ModelAndView("createHospitalReferrals/ReferralLab");
         String code;
         System.out.println("hospital: " + thisHospital);
         if(thisHospital != null) {
@@ -37,18 +49,18 @@ public class ReferralController {
         return mav;
     }
 
-    @PostMapping({"lab/referral"})
+    @PostMapping({"lab/generate"})
     public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral) {
         String hospitalName = referral.getHospital();
         System.out.println("hospitalName: " + hospitalName);
         if(hospitalName == null || hospitalName.equals("Choose")) {
-            return new ModelAndView("redirect:/lab/referral");
+            return new ModelAndView("redirect:/lab/generate");
         } else {
             Referral ref = referralService.getReferral(hospitalName);
             if (ref.getCode() == null) {
                 referralService.saveReferral(ref);
             }
-            return new ModelAndView("redirect:/lab/referral?hospital=" + hospitalName);
+            return new ModelAndView("redirect:/lab/generate?hospital=" + hospitalName);
         }
     }
 

@@ -1,10 +1,10 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createhospitalreferral.full;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferral.full;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals.Referral;
-import uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals.ReferralService;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.Referral;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.ReferralService;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -17,7 +17,7 @@ public class ReferralFullTests {
     @Test
     public void shouldGenerateCode(){
         Referral ref = new Referral("h","a");
-        refService.saveCode(ref);
+        refService.saveReferral(ref);
         assertTrue(ref.getCode().matches("[a-zA-Z0-9]{6}"));
     }
 

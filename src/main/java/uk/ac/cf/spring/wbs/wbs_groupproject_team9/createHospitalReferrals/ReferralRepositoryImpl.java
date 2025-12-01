@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals;
 
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -6,7 +6,6 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.UUID;
 
 @Repository
 public class ReferralRepositoryImpl implements ReferralRepository {

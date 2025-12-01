@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createhospitalreferral.mockrepo;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferral.mockrepo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,8 +8,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals.Referral;
-import uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals.ReferralRepository;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.Referral;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.ReferralRepository;
 
 
 import java.util.List;
@@ -39,7 +39,7 @@ public class ReferralTestsMockRepo {
         given(refRepository.getAllReferrals()).willReturn(List.of(ref));
 
         MvcResult result = mvc
-                .perform(get("/lab/referral"))
+                .perform(get("/lab/generate"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
@@ -58,7 +58,7 @@ public class ReferralTestsMockRepo {
         given(refRepository.getAllReferrals()).willReturn(refs);
 
         MvcResult result = mvc
-                .perform(get("/lab/referral"))
+                .perform(get("/lab/generate"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
