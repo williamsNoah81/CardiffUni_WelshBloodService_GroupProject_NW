@@ -15,7 +15,11 @@ public class ReferralServiceImpl implements ReferralService {
     }
 
     public void save(Referral referral) {
-        referralRepository.save(referral);
+        if (referralRepository.isNew(referral)) {
+            referralRepository.saveNew(referral);
+        } else {
+            referralRepository.update(referral);
+        }
     }
 
     public Referral getReferral(String hospital) { return referralRepository.getReferral(hospital);

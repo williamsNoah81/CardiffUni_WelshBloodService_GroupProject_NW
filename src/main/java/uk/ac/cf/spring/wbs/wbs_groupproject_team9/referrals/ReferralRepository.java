@@ -9,4 +9,5 @@ public interface ReferralRepository {
     Referral getReferral(String hospital);
     List<Referral> getAllReferrals();
     Boolean isUnique(String code);
+    Boolean isNew(Referral referral);
 }

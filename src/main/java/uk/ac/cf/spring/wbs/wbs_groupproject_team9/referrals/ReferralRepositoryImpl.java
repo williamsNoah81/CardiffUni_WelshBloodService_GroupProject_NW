@@ -53,4 +53,8 @@ public class ReferralRepositoryImpl implements ReferralRepository {
         System.out.println(result);
         return result;
     }
+
+    public Boolean isNew(Referral referral) {
+        return true;
+    }
 }
