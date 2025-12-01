@@ -26,7 +26,7 @@ public class ReferralController {
     @PostMapping("lab/referral")
     public ModelAndView createReferral(@ModelAttribute Referral referral) {
         referralService.saveReferral(referral);
-        ModelAndView mav = new ModelAndView("redirect:/hospitalDirectory");
+        ModelAndView mav = new ModelAndView("redirect:/lab/hospitalDirectory");
         return mav;
     }
 

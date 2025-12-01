@@ -31,7 +31,7 @@ public class ReferralRepositoryImpl implements ReferralRepository {
     }
 
     public void saveNew(Referral referral) {
-       String sql = "insert into hospitals values (?, ?)";
+       String sql = "insert into hospitals values (uuid(), ?, ?)";
        jdbc.update(sql, referral.getHospital(), referral.getCode());
     }
 
