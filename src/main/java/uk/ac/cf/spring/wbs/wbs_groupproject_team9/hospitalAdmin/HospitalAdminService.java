@@ -2,18 +2,25 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.hospitalAdmin;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
-
+import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.List;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.UserRepository;
+import java.util.UUID;
 
 @Service
 public class HospitalAdminService {
 
     private final JdbcTemplate jdbcTemplate;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public HospitalAdminService(JdbcTemplate jdbcTemplate) {
+    public HospitalAdminService(JdbcTemplate jdbcTemplate, UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.jdbcTemplate = jdbcTemplate;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
+    // Retrieve all staff for the hospital
     public List<HospitalStaffDTO> getStaffForHospitalAdmin(String adminEmail) {
         // Get the reference code for the hospital admin
         String getCodeSql = "SELECT reference_code FROM users WHERE email = ?";
@@ -33,5 +40,26 @@ public class HospitalAdminService {
                 rs.getString("email"),
                 rs.getString("role_name")
         ), hospitalCode);
+    }
+
+    // For adding staff members to the hospital
+    public void addStaffMember(HospitalStaffForm form, String adminEmail) {
+        // Get the hospital's reference code
+        String getCodeSql = "SELECT reference_code FROM users WHERE email = ?";
+        String hospitalCode = jdbcTemplate.queryForObject(getCodeSql, String.class, adminEmail);
+
+        //Generate password and encode it
+        String generatedPassword = UUID.randomUUID().toString().substring(0, 8);
+        String encodedPassword = passwordEncoder.encode(generatedPassword);
+
+        // Save the new users data
+        userRepository.registerUser(
+                form.getFirstName(),
+                form.getLastName(),
+                form.getEmail(),
+                encodedPassword,
+                form.getRole(),
+                hospitalCode
+        );
     }
 }

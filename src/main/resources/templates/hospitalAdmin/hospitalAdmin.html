@@ -16,7 +16,7 @@
         <label class="section-heading">Create Staff Account</label>
     </header>
 
-    <form>
+    <form th:action="@{/hospital-admin/add}" th:object="${staffForm}" method="post">
         <div class="form-row">
             <div class="input-group">
                 <label class="input-label">First Name</label>
