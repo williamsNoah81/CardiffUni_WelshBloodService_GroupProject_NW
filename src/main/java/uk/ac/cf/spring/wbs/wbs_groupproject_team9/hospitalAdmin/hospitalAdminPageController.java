@@ -1,10 +1,12 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.hospitalAdmin;
 
+import jakarta.validation.Valid;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,20 +40,31 @@ public class hospitalAdminPageController {
 
     // For adding a new staff member to the hospital
     @PostMapping("/hospital-admin/add")
-    public String addStaffMember(@ModelAttribute HospitalStaffForm staffForm, Principal principal, RedirectAttributes redirectAttributes) {
-        String currentUserEmail = principal.getName();
+    public String addStaffMember(@Valid @ModelAttribute HospitalStaffForm staffForm, Principal principal, RedirectAttributes redirectAttributes, BindingResult bindingResult) {
+        // If there are any errors, return to the page
+        if (bindingResult.hasErrors()) {
+            return "hospitalAdmin/hospitalAdmin";
+        }
+        try {
+            String currentUserEmail = principal.getName();
 
-        // Store the new users password
-        String rawPassword = hospitalAdminService.addStaffMember(staffForm, currentUserEmail);
+            // Store the new users password
+            String rawPassword = hospitalAdminService.addStaffMember(staffForm, currentUserEmail);
 
-        // Use service to save the new staff member and send the user data to the frontend
-        redirectAttributes.addFlashAttribute("createdEmail", staffForm.getEmail());
-        redirectAttributes.addFlashAttribute("createdPassword", rawPassword);
-        redirectAttributes.addFlashAttribute("createdUser", staffForm.getFirstName() + " " + staffForm.getLastName());
+            // Use service to save the new staff member and send the user data to the frontend
+            redirectAttributes.addFlashAttribute("createdEmail", staffForm.getEmail());
+            redirectAttributes.addFlashAttribute("createdPassword", rawPassword);
+            redirectAttributes.addFlashAttribute("createdUser", staffForm.getFirstName() + " " + staffForm.getLastName());
 
+            // Catch errors like duplicate emails
+        } catch (Exception e) {
+            // Catches any other unexpected errors
+            redirectAttributes.addFlashAttribute("errorMessage", "An unexpected error occurred. Please try again.");
+            return "redirect:/hospital-admin";
+        }
 
-        // Redirect to refresh the list
-        return "redirect:/hospital-admin";
+            // Redirect to refresh the list
+            return "redirect:/hospital-admin";
     }
 
     // For updating a hospital users data

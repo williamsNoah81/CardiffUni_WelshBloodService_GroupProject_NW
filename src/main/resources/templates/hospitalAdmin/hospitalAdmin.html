@@ -15,6 +15,9 @@
     <header class="section-header">
         <label class="section-heading">Create Staff Account</label>
     </header>
+    <div class="alert alert-danger" role="alert" th:if="${errorMessage}">
+        <span th:text="${errorMessage}"></span>
+    </div>
 
     <form th:action="@{/hospital-admin/add}" th:object="${staffForm}" method="post">
         <div class="form-row">
@@ -31,14 +34,18 @@
         <div class="form-row">
             <div class="input-group email">
                 <label class="input-label">Email Address</label>
-                <input type="email" name="email" class="Input" placeholder="e.g. jane.doe@wbs.wales" required>
+                <input type="email" th:field="*{email}" class="Input" placeholder="e.g. jane.doe@wbs.wales" >
+                <span class="text-danger" style="color: red; font-size: 0.9em;"
+                      th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
             </div>
             <div class="input-group Role">
                 <label class="input-label">Role</label>
-                <select name="role" class="Input">
+                <select th:field="*{role}" class="Input">
                     <option value="HOSPITAL_USER">Hospital Staff</option>
                     <option value="HOSPITAL_ADMIN">Hospital Admin</option>
                 </select>
+                <span class="text-danger" style="color: red; font-size: 0.9em;"
+                      th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></span>
             </div>
         </div>
 
