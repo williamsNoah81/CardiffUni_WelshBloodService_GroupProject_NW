@@ -77,7 +77,13 @@
             </div>
             <div class="staff-actions">
                 <button class="edit-button">Edit</button>
-                <button class="delete-button">Remove</button>
+                <form th:action="@{/hospital-admin/delete}" method="post" style="display:inline;">
+                    <input type="hidden" name="email" th:value="${staffMember.email}" />
+                    <button type="submit" class="delete-button"
+                            onclick="return confirm('Are you sure you want to remove this staff member?');">
+                        Remove
+                    </button>
+                </form>
             </div>
         </div>
 

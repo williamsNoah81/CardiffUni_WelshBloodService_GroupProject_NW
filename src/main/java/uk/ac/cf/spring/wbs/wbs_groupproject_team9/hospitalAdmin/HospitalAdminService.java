@@ -63,4 +63,10 @@ public class HospitalAdminService {
         );
         return generatedPassword;
     }
+
+    // Delete staff member using their email
+    public void removeStaffMember(String email) {
+        String sql = "DELETE FROM users WHERE email = ?";
+        jdbcTemplate.update(sql, email);
+    }
 }
