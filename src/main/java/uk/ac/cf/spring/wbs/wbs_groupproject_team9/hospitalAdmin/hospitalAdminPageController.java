@@ -1,6 +1,8 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.hospitalAdmin;
 
 import jakarta.validation.Valid;
+import org.slf4j.Logger; // Import Logger
+import org.slf4j.LoggerFactory; // Import LoggerFactory
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -17,6 +19,9 @@ import java.util.List;
 
 @Controller
 public class hospitalAdminPageController {
+
+    // Start logger
+    private static final Logger logger = LoggerFactory.getLogger(hospitalAdminPageController.class);
 
     private final HospitalAdminService hospitalAdminService;
 
@@ -56,6 +61,7 @@ public class hospitalAdminPageController {
                                  RedirectAttributes redirectAttributes) {
 
         String currentUserEmail = principal.getName();
+        logger.info("AUDIT: Admin '{}' is attempting to add new staff member '{}'", currentUserEmail, staffForm.getEmail());
 
         // If there are any errors, return to the page
         if (bindingResult.hasErrors()) {
@@ -75,10 +81,12 @@ public class hospitalAdminPageController {
             redirectAttributes.addFlashAttribute("createdEmail", staffForm.getEmail());
             redirectAttributes.addFlashAttribute("createdPassword", rawPassword);
             redirectAttributes.addFlashAttribute("createdUser", staffForm.getFirstName() + " " + staffForm.getLastName());
+            logger.info("AUDIT: Admin '{}' successfully added staff member '{}'", currentUserEmail, staffForm.getEmail());
 
             // Catch errors like duplicate emails
         } catch (Exception e) {
             // Catches any other unexpected errors
+            logger.error("Admin '{}' failed to add '{}'. Error: {}", currentUserEmail, staffForm.getEmail(), e.getMessage(), e);
             redirectAttributes.addFlashAttribute("errorMessage", "An unexpected error occurred. Please try again.");
             return "redirect:/hospital-admin";
         }
@@ -97,6 +105,7 @@ public class hospitalAdminPageController {
             Principal principal) {
 
         String currentUserEmail = principal.getName();
+        logger.info("AUDIT: Admin '{}' is attempting to edit staff member '{}'", currentUserEmail, editForm.getEmail());
 
         if (bindingResult.hasErrors()) {
             // Reload the staff list so the background table isn't empty
@@ -146,7 +155,10 @@ public class hospitalAdminPageController {
                 redirectAttributes.addFlashAttribute("successMessage", "Details updated successfully.");
             }
 
+            logger.info("AUDIT: Admin '{}' successfully updated staff member '{}'. Password Reset: {}", currentUserEmail, editForm.getEmail(), editForm.isResetPassword());
+
         } catch (Exception e) {
+            logger.error("Admin '{}' failed to update staff '{}'. Error: {}", currentUserEmail, editForm.getEmail(), e.getMessage(), e);
             redirectAttributes.addFlashAttribute("errorMessage", "Error updating staff: " + e.getMessage());
         }
 
@@ -156,7 +168,16 @@ public class hospitalAdminPageController {
     // Endpoint for deleting staff members using their email
     @PostMapping("/hospital-admin/delete")
     public String deleteStaffMember(@RequestParam("email") String email, Principal principal) {
-        hospitalAdminService.removeStaffMember(email, principal.getName());
+        String adminEmail = principal.getName();
+        logger.info("AUDIT: Admin '{}' is deleting staff member '{}'", adminEmail, email);
+
+        try {
+            hospitalAdminService.removeStaffMember(email, adminEmail);
+            logger.info("AUDIT: Admin '{}' successfully deleted staff member '{}'", adminEmail, email);
+        } catch (Exception e) {
+            logger.error("Admin '{}' failed to delete staff '{}'. Error: {}", adminEmail, email, e.getMessage(), e);
+        }
+
         return "redirect:/hospital-admin";
     }
 }
