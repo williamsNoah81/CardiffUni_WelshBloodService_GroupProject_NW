@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Admin - Manage Staff</title>
+    <link rel="stylesheet" th:href="@{/hospitalAdmin/styles.css}">
+</head>
+<body>
+<div class="header">
+    <h1 class="page-heading">Hospital Admin</h1>
+</div>
+
+<!-- First container, for creating staff accounts -->
+<div class="container">
+    <header class="section-header">
+        <label class="section-heading">Create Staff Account</label>
+    </header>
+
+    <form>
+        <div class="form-row">
+            <div class="input-group">
+                <label class="input-label">First Name</label>
+                <input type="text" name="firstName" class="Input" placeholder="e.g. Jane" required>
+            </div>
+            <div class="input-group">
+                <label class="input-label">Last Name</label>
+                <input type="text" name="lastName" class="Input" placeholder="e.g. Doe" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="input-group email">
+                <label class="input-label">Email Address</label>
+                <input type="email" name="email" class="Input" placeholder="e.g. jane.doe@wbs.wales" required>
+            </div>
+            <div class="input-group Role">
+                <label class="input-label">Role</label>
+                <select name="role" class="Input">
+                    <option value="HOSPITAL_USER">Hospital Staff</option>
+                    <option value="HOSPITAL_ADMIN">Hospital Admin</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="actions-row">
+            <button type="submit" class="save-btn">Create Account</button>
+        </div>
+    </form>
+</div>
+
+<!-- Second container, for viewing staffs accounts -->
+<div class="container existing-staff-container">
+    <header class="section-header">
+        <label class="section-heading">Existing Staff</label>
+    </header>
+
+    <div class="staff-list">
+
+        <!-- Example staff members -->
+        <div class="staff-card">
+            <div class="staff-info">
+                <span class="staff-name">Dr. Example</span>
+                <span class="staff-email">example@cardiff.com</span>
+            </div>
+            <div class="staff-actions">
+                <button class="edit-button">Edit</button>
+                <button class="delete-button">Remove</button>
+            </div>
+        </div>
+
+        <div class="staff-card">
+            <div class="staff-info">
+                <span class="staff-name">Nurse Example</span>
+                <span class="staff-email">Example@Bristol.com</span>
+            </div>
+            <div class="staff-actions">
+                <button class="edit-button">Edit</button>
+                <button class="delete-button">Remove</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
