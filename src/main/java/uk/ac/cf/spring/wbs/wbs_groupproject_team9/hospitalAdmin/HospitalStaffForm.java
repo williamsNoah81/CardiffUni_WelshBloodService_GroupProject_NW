@@ -15,6 +15,7 @@ public class HospitalStaffForm {
     private String lastName;
 
     @Email(message = "Invalid email")
+    @NotEmpty(message = "Email is required")
     private String email;
 
     @NotEmpty(message = "The user must have a role")

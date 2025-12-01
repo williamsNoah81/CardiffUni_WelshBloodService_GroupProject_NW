@@ -49,7 +49,7 @@ public class hospitalAdminPageController {
 
     // For adding a new staff member to the hospital
     @PostMapping("/hospital-admin/add")
-    public String addStaffMember(@Valid @ModelAttribute HospitalStaffForm staffForm,
+    public String addStaffMember(@Valid @ModelAttribute("staffForm") HospitalStaffForm staffForm,
                                  BindingResult bindingResult,
                                  Principal principal,
                                  Model model,
