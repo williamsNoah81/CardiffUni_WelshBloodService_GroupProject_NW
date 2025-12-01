@@ -18,7 +18,6 @@ public class ReferralController {
 
     public ReferralController(ReferralService referralService) {this.referralService = referralService;}
 
-    //Referral encompasses new hospitals too
     @GetMapping({"/lab/referral"})
     public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
         ModelAndView mav = new ModelAndView("referrals/ReferralLab");

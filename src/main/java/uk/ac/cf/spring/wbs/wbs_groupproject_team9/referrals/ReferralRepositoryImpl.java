@@ -47,14 +47,23 @@ public class ReferralRepositoryImpl implements ReferralRepository {
     }
 
     public Boolean isUnique(String code) {
+        //finds any records with the same code as the new code
+        //it returns whether any were found
         String sql = "select name, reference_code from hospitals where reference_code = ?";
         int rows = jdbc.query(sql,rowMapper,code).size();
-        boolean result =  rows == 0;
+        boolean result = rows == 0;
         System.out.println(result);
         return result;
     }
 
     public Boolean isNew(Referral referral) {
-        return true;
+        //finds any records with the same name as the new hospital
+        //it returns whether any were found
+        String hospitalName = referral.getHospital();
+        String sql = "select name, reference_code from hospitals where name = ?";
+        int rows = jdbc.query(sql,rowMapper,hospitalName).size();
+        boolean result = rows == 0;
+        System.out.println(result);
+        return result;
     }
 }
