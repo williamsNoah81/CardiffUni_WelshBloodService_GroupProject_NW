@@ -1,5 +1,8 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.hospitalAdmin;
 
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -48,6 +51,53 @@ public class hospitalAdminPageController {
 
 
         // Redirect to refresh the list
+        return "redirect:/hospital-admin";
+    }
+
+    // For updating a hospital users data
+    @PostMapping("/hospital-admin/edit")
+    public String editStaffMember(
+            @RequestParam("id") String id,
+            @RequestParam("firstName") String firstName,
+            @RequestParam("lastName") String lastName,
+            @RequestParam("email") String email,
+            @RequestParam(value = "resetPassword", required = false) boolean resetPassword,
+            RedirectAttributes redirectAttributes,
+            Principal principal) {
+
+        // Retrieve the hospital admins name and email
+        String currentEmail = principal.getName();
+        String currentUserId = hospitalAdminService.getUserIdByEmail(currentEmail);
+
+        // Update the staff details
+        String newPassword = hospitalAdminService.updateStaffMember(id, firstName, lastName, email, resetPassword);
+
+        // If the user is chaning their own password
+        if (id.equals(currentUserId) && !email.equals(currentEmail)) {
+            Authentication oldAuth = SecurityContextHolder.getContext().getAuthentication();
+            Authentication newAuth = new UsernamePasswordAuthenticationToken(
+                    email,
+                    oldAuth.getCredentials(),
+                    oldAuth.getAuthorities()
+            );
+            SecurityContextHolder.getContext().setAuthentication(newAuth);
+        }
+
+        // Send the updated data to the frontend
+        if (newPassword != null) {
+            redirectAttributes.addFlashAttribute("alertTitle", "Staff Member Updated & Password Reset!");
+            redirectAttributes.addFlashAttribute("createdPassword", newPassword);
+        } else {
+            redirectAttributes.addFlashAttribute("alertTitle", "Staff Member Updated!");
+        }
+
+        redirectAttributes.addFlashAttribute("createdUser", firstName + " " + lastName);
+        redirectAttributes.addFlashAttribute("createdEmail", email);
+
+        if (newPassword == null) {
+            redirectAttributes.addFlashAttribute("successMessage", "Details updated successfully.");
+        }
+
         return "redirect:/hospital-admin";
     }
 

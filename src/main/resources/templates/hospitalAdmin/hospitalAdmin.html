@@ -48,15 +48,19 @@
     </form>
 </div>
 
-<!-- Container which shows when a account was made, showing the password so the user can copy it -->
-<div class="container" th:if="${createdPassword != null}">
+<div class="container" th:if="${createdUser != null}">
     <div class="alert alert-success" role="alert">
-        <h4 class="alert-title">Staff Member Created!</h4>
+        <h4 class="alert-title" th:text="${alertTitle != null ? alertTitle : 'Staff Member Created!'}">Staff Member Created!</h4>
         <p>
             User: <strong th:text="${createdUser}">Name</strong><br>
             Email: <strong th:text="${createdEmail}">Email</strong><br>
-            <strong>IMPORTANT:</strong> Copy this password now. It cannot be viewed again.<br>
-            Password: <strong class="alert-password" th:text="${createdPassword}">password123</strong>
+
+            <span th:if="${createdPassword != null}">
+                <strong>IMPORTANT:</strong> Copy this password now. It cannot be viewed again.<br>
+                Password: <strong class="alert-password" th:text="${createdPassword}">password123</strong>
+            </span>
+
+            <span th:if="${successMessage != null}" th:text="${successMessage}"></span>
         </p>
     </div>
 </div>
@@ -76,7 +80,16 @@
                 <small class="role" th:text="${staffMember.role}">Role</small>
             </div>
             <div class="staff-actions">
-                <button class="edit-button">Edit</button>
+                <!-- Button for editing staff details, and passing through their data -->
+                <button class="edit-button"
+                        th:data-id="${staffMember.id}"
+                        th:data-firstname="${staffMember.firstName}"
+                        th:data-lastname="${staffMember.lastName}"
+                        th:data-email="${staffMember.email}"
+                        onclick="openEditModal(this)">
+                    Edit
+                </button>
+                <!-- Button for deleting staff member -->
                 <form th:action="@{/hospital-admin/delete}" method="post" style="display:inline;">
                     <input type="hidden" name="email" th:value="${staffMember.email}" />
                     <button type="submit" class="delete-button"
@@ -87,11 +100,59 @@
             </div>
         </div>
 
+        <!-- Of there isnt any staff for that hospital -->
         <div th:if="${#lists.isEmpty(staffList)}">
             <p>No staff members found for your hospital.</p>
         </div>
-
     </div>
 </div>
+
+<!-- Modal for editing staff data -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeEditModal()">&times;</button>
+        <h2 class="section-heading edit-modal-heading">Edit Staff Member</h2>
+
+        <form th:action="@{/hospital-admin/edit}" method="post">
+            <input type="hidden" id="edit-id" name="id">
+
+            <!-- Display first and second name -->
+            <div class="form-row">
+                <div class="input-group">
+                    <label class="input-label">First Name</label>
+                    <input type="text" id="edit-firstName" name="firstName" class="Input" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Last Name</label>
+                    <input type="text" id="edit-lastName" name="lastName" class="Input" required>
+                </div>
+            </div>
+
+            <!-- Display email address -->
+            <div class="form-row">
+                <div class="input-group">
+                    <label class="input-label">Email Address</label>
+                    <input type="email" id="edit-email" name="email" class="Input" required>
+                </div>
+            </div>
+
+            <!-- Display Reset password -->
+            <div class="reset-password-row">
+                <label class="input-label">
+                    <input type="checkbox" name="resetPassword" value="true" class="reset-checkbox">
+                    Reset Password (generates a new one)
+                </label>
+            </div>
+
+            <!-- Display save and cancel button -->
+            <div class="modal-footer">
+                <button type="button" class="cancel-button" onclick="closeEditModal()">Cancel</button>
+                <button type="submit" class="save-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/hospitalAdmin/staff.js}"></script>
 </body>
 </html>

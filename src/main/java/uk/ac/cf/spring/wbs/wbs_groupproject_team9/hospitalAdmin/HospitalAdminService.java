@@ -28,13 +28,14 @@ public class HospitalAdminService {
 
         // Retrieve all staff members with the same reference code
         String getStaffSql = """
-            SELECT first_name, last_name, email, r.name as role_name
+            SELECT u.id, u.first_name, u.last_name, u.email, r.name as role_name
             FROM users u
             JOIN roles r ON u.role_id = r.id
             WHERE u.reference_code = ?
         """;
 
         return jdbcTemplate.query(getStaffSql, (rs, rowNum) -> new HospitalStaffDTO(
+                rs.getString("id"),
                 rs.getString("first_name"),
                 rs.getString("last_name"),
                 rs.getString("email"),
@@ -62,6 +63,34 @@ public class HospitalAdminService {
                 hospitalCode
         );
         return generatedPassword;
+    }
+
+    // Gte user ID by using their email
+    public String getUserIdByEmail(String email) {
+        String sql = "SELECT id FROM users WHERE email = ?";
+        try {
+            return jdbcTemplate.queryForObject(sql, String.class, email);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+    // For updating a users details
+    public String updateStaffMember(String id, String firstName, String lastName, String email, boolean resetPassword) {
+        // Update password with a new generated
+        if (resetPassword) {
+            String newPass = UUID.randomUUID().toString().substring(0, 8);
+            String encoded = passwordEncoder.encode(newPass);
+
+            String sql = "UPDATE users SET first_name=?, last_name=?, email=?, password=? WHERE id=?";
+            jdbcTemplate.update(sql, firstName, lastName, email, encoded, id);
+
+            return newPass;
+            // Update other info
+        } else {
+            String sql = "UPDATE users SET first_name=?, last_name=?, email=? WHERE id=?";
+            jdbcTemplate.update(sql, firstName, lastName, email, id);
+            return null;
+        }
     }
 
     // Delete staff member using their email

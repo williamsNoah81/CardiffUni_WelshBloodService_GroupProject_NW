@@ -7,6 +7,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class HospitalStaffDTO {
     // All the data we need to show for each staff member
+    private String id;
     private String firstName;
     private String lastName;
     private String email;
