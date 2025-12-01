@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
@@ -26,7 +26,7 @@ public class QuestionnaireControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    @MockBean
+    @MockitoBean
     private QuestionnaireService questionnaireService;
 
     @Autowired
@@ -35,7 +35,7 @@ public class QuestionnaireControllerTest {
     // Checks that a valid questionnaire is saved successfully
     @Test
     @WithMockUser(username = "labuser", roles = "LAB_WORKER")
-    public void shouldSaveQuestionnaireSuccessfully() throws Exception {
+    public void SaveQuestionnaireSuccessfully() throws Exception {
         // create a valid questionnaire
         QuestionnaireDTO form = new QuestionnaireDTO();
         form.setName("Integration Test Quiz");
@@ -64,7 +64,7 @@ public class QuestionnaireControllerTest {
     // Checks that if there is missing data, then a error is returned
     @Test
     @WithMockUser(username = "labuser", roles = "LAB_WORKER")
-    public void shouldReturnBadRequestForInvalidData() throws Exception {
+    public void FailForInvalidData() throws Exception {
         // create questionnaire with missing name
         QuestionnaireDTO form = new QuestionnaireDTO();
 
