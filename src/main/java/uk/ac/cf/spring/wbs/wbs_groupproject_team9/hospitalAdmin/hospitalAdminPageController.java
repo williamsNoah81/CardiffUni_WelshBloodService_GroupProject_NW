@@ -32,9 +32,9 @@ public class hospitalAdminPageController {
 
         // Get the staff list for their hospital
         List<HospitalStaffDTO> staffList = hospitalAdminService.getStaffForHospitalAdmin(currentUserEmail);
-
-        // Add to model so Thymeleaf can use it
         model.addAttribute("staffList", staffList);
+        model.addAttribute("staffForm", new HospitalStaffForm());
+
         return "hospitalAdmin/hospitalAdmin";
     }
 
@@ -62,9 +62,8 @@ public class hospitalAdminPageController {
             redirectAttributes.addFlashAttribute("errorMessage", "An unexpected error occurred. Please try again.");
             return "redirect:/hospital-admin";
         }
-
-            // Redirect to refresh the list
-            return "redirect:/hospital-admin";
+        // Redirect to refresh the list
+        return "redirect:/hospital-admin";
     }
 
     // For updating a hospital users data
@@ -83,7 +82,8 @@ public class hospitalAdminPageController {
         String currentUserId = hospitalAdminService.getUserIdByEmail(currentEmail);
 
         // Update the staff details
-        String newPassword = hospitalAdminService.updateStaffMember(id, firstName, lastName, email, resetPassword);
+        String newPassword = hospitalAdminService.updateStaffMember(
+                id, firstName, lastName, email, resetPassword, principal.getName());
 
         // If the user is chaning their own password
         if (id.equals(currentUserId) && !email.equals(currentEmail)) {
@@ -116,8 +116,8 @@ public class hospitalAdminPageController {
 
     // Endpoint for deleting staff members using their email
     @PostMapping("/hospital-admin/delete")
-    public String deleteStaffMember(@RequestParam("email") String email) {
-        hospitalAdminService.removeStaffMember(email);
+    public String deleteStaffMember(@RequestParam("email") String email, Principal principal) {
+        hospitalAdminService.removeStaffMember(email, principal.getName());
         return "redirect:/hospital-admin";
     }
 }

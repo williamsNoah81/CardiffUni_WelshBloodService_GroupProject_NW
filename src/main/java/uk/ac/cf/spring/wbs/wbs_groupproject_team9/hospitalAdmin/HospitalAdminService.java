@@ -75,27 +75,45 @@ public class HospitalAdminService {
         }
     }
     // For updating a users details
-    public String updateStaffMember(String id, String firstName, String lastName, String email, boolean resetPassword) {
-        // Update password with a new generated
+    public String updateStaffMember(String id, String firstName, String lastName, String email, boolean resetPassword, String adminEmail) {
+
+        // Get admins hospital reference code
+        String getCodeSql = "SELECT reference_code FROM users WHERE email = ?";
+        String adminRefCode = jdbcTemplate.queryForObject(getCodeSql, String.class, adminEmail);
+
+        String sql;
+        int rows;
+
         if (resetPassword) {
-            String newPass = UUID.randomUUID().toString().substring(0, 8);
+            String newPass = java.util.UUID.randomUUID().toString().substring(0, 8);
             String encoded = passwordEncoder.encode(newPass);
 
-            String sql = "UPDATE users SET first_name=?, last_name=?, email=?, password=? WHERE id=?";
-            jdbcTemplate.update(sql, firstName, lastName, email, encoded, id);
+            sql = "UPDATE users SET first_name=?, last_name=?, email=?, password=? WHERE id=? AND reference_code=?";
+            rows = jdbcTemplate.update(sql, firstName, lastName, email, encoded, id, adminRefCode);
 
+            if (rows == 0) throw new SecurityException("Access Denied or User Not Found");
             return newPass;
-            // Update other info
         } else {
-            String sql = "UPDATE users SET first_name=?, last_name=?, email=? WHERE id=?";
-            jdbcTemplate.update(sql, firstName, lastName, email, id);
+            sql = "UPDATE users SET first_name=?, last_name=?, email=? WHERE id=? AND reference_code=?";
+            rows = jdbcTemplate.update(sql, firstName, lastName, email, id, adminRefCode);
+
+            if (rows == 0) throw new SecurityException("Access Denied or User Not Found");
             return null;
         }
     }
 
     // Delete staff member using their email
-    public void removeStaffMember(String email) {
-        String sql = "DELETE FROM users WHERE email = ?";
-        jdbcTemplate.update(sql, email);
+    public void removeStaffMember(String targetEmail, String currentAdminEmail) {
+        // Get the admins reference code
+        String getCodeSql = "SELECT reference_code FROM users WHERE email = ?";
+        String adminRefCode = jdbcTemplate.queryForObject(getCodeSql, String.class, currentAdminEmail);
+
+        // Delete the user only if they have the same reference code
+        String sql = "DELETE FROM users WHERE email = ? AND reference_code = ?";
+        int rows = jdbcTemplate.update(sql, targetEmail, adminRefCode);
+
+        if (rows == 0) {
+            throw new SecurityException("Access Denied: User does not belong to your hospital.");
+        }
     }
 }

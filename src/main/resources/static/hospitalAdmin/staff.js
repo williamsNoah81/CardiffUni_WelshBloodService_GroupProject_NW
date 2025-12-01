@@ -18,11 +18,3 @@ function openEditModal(button) {
 function closeEditModal() {
     document.getElementById('editModal').style.display = 'none';
 }
-
-// Close modal if clicking outside the content box
-window.onclick = function (event) {
-    const modal = document.getElementById('editModal');
-    if (event.target === modal) {
-        modal.style.display = 'none';
-    }
-};
