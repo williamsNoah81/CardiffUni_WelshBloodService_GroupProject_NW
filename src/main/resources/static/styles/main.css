@@ -1,0 +1,60 @@
+
+.wbs-header {
+    background-color: #EE3135;
+    padding-top: 20px;
+    padding-bottom: 60px;
+    border-bottom-left-radius: 50% 20px;
+    border-bottom-right-radius: 50% 20px;
+    margin-bottom: -40px;
+    position: relative;
+    z-index: 1;
+}
+
+.wbs-nav-pill {
+    background: white;
+    border-radius: 50px;
+    padding: 10px 25px;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.brand-text {
+    font-weight: bold;
+    color: #333;
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.logo-image {
+    height: 50px;
+    width: auto;
+}
+
+.user-text {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+    margin-right: 10px;
+}
+
+.user-icon-circle {
+    background-color: #EE3135;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.page-content-overlap {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+}
