@@ -248,13 +248,18 @@
 
             <!-- 1. Hospital Selection and Generation -->
             <div class="row g-3 mb-4 align-items-center">
-                <form th:action="@{/lab/referral}" method="post" th:object="${referral}">
+                <form th:action="@{/lab/referral}" th:method="post" th:object="${referral}">
                     <!-- Input name -->
                     <div class="col-12 col-lg-8">
-                        <label for="hospital-input" class="form-label small fw-medium text-dark-gray">Enter Hospital Name:</label>
-                        <input th:field="*{hospital}" type="text" id="hospital-input" class="form-control form-control-lg" placeholder="type here">
+                        <label th:for="*{hospital}"  class="form-label small fw-medium text-dark-gray">Enter Hospital Name:</label>
+                        <input th:field="*{hospital}" type="text" class="form-control form-control-lg" placeholder="type here">
+
+<!--                        I have not been able to get the alert box to appear-->
+<!--                        <p class="alert alert-warning" th:errors="*{hospital}" th:if="${#fields.hasErrors()}">Name Error</p>-->
                     </div>
                         <p class="disclaimer">*Referral code will be generated when the hospital is saved*</p>
+                        <p class="disclaimer">*Hospital name must be entered before clicking save*</p>
+
                     <!-- Generate Button -->
                     <div class="col-12 col-lg-4">
                         <button id="generate-button" type="submit" class="btn btn-primary-red btn-lg w-150 text-decoration-none text-reset">

@@ -1,6 +1,9 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals;
 
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,9 +27,20 @@ public class ReferralController {
     }
 
     @PostMapping("lab/referral")
-    public ModelAndView createReferral(@ModelAttribute Referral referral) {
-        referralService.saveReferral(referral);
-        ModelAndView mav = new ModelAndView("redirect:/lab/hospitalDirectory");
+    public ModelAndView createReferral(@Valid @ModelAttribute Referral referral,
+                                       BindingResult bindingResult,
+                                       Model model) {
+        ModelAndView mav;
+        if (bindingResult.hasErrors()) {
+            mav = new ModelAndView("createHospitalReferrals/CreateHospital", model.asMap());
+        } else {
+            Referral newReferral = new Referral(
+                    referral.getHospital()
+            );
+            //code is generated within .saveReferral()
+            referralService.saveReferral(newReferral);
+            mav = new ModelAndView("redirect:/lab/hospitalDirectory");
+        }
         return mav;
     }
 
