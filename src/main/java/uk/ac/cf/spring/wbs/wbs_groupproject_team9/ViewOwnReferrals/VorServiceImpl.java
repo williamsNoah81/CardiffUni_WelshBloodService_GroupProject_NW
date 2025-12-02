@@ -1,7 +1,9 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals;
 
 
+import org.springframework.security.web.authentication.WebAuthenticationDetails;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import java.util.Collections;
 import java.util.List;
@@ -30,6 +32,8 @@ public class VorServiceImpl implements VorService{
         } catch (Exception e) {
 
             System.out.println("Error fetching referrals: " + userId + e );
+
+            RequestContextHolder.currentRequestAttributes().getSessionId();
 
             return Collections.emptyList();
         }
