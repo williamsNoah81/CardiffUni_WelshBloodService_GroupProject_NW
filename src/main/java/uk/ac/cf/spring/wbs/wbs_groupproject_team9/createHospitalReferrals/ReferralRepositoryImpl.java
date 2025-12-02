@@ -5,6 +5,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.sql.PreparedStatement;
 import java.util.List;
 
 @Repository
@@ -31,6 +32,8 @@ public class ReferralRepositoryImpl implements ReferralRepository {
     }
 
     public void saveNew(Referral referral) {
+        //This is a prepared statement, therefore will prevent SQL injection,
+        //due to the data not being treated as code, and instead as data
        String sql = "insert into hospitals values (uuid(), ?, ?)";
        jdbc.update(sql, referral.getHospital(), referral.getCode());
     }
