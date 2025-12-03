@@ -10,6 +10,13 @@ class QuestionnaireBuilder {
         this.categoryDropdown = document.querySelector('.category-dropdown');
         this.formTitleInput = document.querySelector('.form-title-input');
 
+        // Delete modal elements
+        this.deleteModal = document.getElementById('delete-modal');
+        this.deleteModalMessage = document.getElementById('delete-message');
+        this.confirmDeleteButton = document.getElementById('confirm-delete');
+        this.cancelDeleteButton = document.getElementById('cancel-delete');
+        this.pendingDeleteCategory = null;
+
         // Start everything
         this.init();
     }
@@ -36,10 +43,27 @@ class QuestionnaireBuilder {
             }
         });
 
-        // When a category is picked from the dropdown, load the questions
+        // When a category is picked from the dropdown, load the questions, or emty form for new category
         this.categoryDropdown.addEventListener('change', (e) => {
-            const categoryName = e.target.value;
-            this.loadQuestionnaire(categoryName);
+            const value = e.target.value;
+            const newCategoryInput = document.getElementById('new-category-input');
+
+            if (value === 'newCategory') {
+                // Show input, hide dropdown
+                this.categoryDropdown.style.display = 'none';
+                newCategoryInput.style.display = 'block';
+                newCategoryInput.focus();
+
+                // Clear form and add one empty question
+                this.formTitleInput.value = "";
+                this.startStatementInput.value = "";
+                this.questionContainer.innerHTML = '';
+                this.addQuestion();
+            } else {
+                // If its a existing category
+                newCategoryInput.style.display = 'none';
+                this.loadQuestionnaire(value);
+            }
         });
 
         // Start with atleast one question
@@ -53,6 +77,30 @@ class QuestionnaireBuilder {
         this.saveFormButton.addEventListener('click', (e) => {
             this.saveQuestionnaire();
         })
+
+        // When the delete questionnaire button is clicked, call the method
+        const deleteButton = document.getElementById('delete-form');
+        if (deleteButton) {
+            deleteButton.addEventListener('click', () => {
+                this.openDeleteModal();
+            });
+        }
+
+        // Hook up modal buttons
+        if (this.confirmDeleteButton) {
+            this.confirmDeleteButton.addEventListener('click', () => {
+                if (this.pendingDeleteCategory) {
+                    this.deleteQuestionnaire(this.pendingDeleteCategory);
+                }
+                this.hideDeleteModal();
+            });
+        }
+
+        if (this.cancelDeleteButton) {
+            this.cancelDeleteButton.addEventListener('click', () => {
+                this.hideDeleteModal();
+            });
+        }
     }
 
     // Making sure there is atleast 2 answers
@@ -106,7 +154,7 @@ class QuestionnaireBuilder {
                 <button type="button" class="delete-question">X</button>  
             </div>
             <div class="info-row">
-                <button type="button" class="toggle-info">Add info</button>
+                <button type="button" class="toggle-info">Show info</button>
                 <textarea class="question-info" placeholder="Enter info (optional)">${questionData.questionInfo || ""}</textarea>
             </div>
             <div class="answers-container"></div>
@@ -367,7 +415,102 @@ class QuestionnaireBuilder {
         this.updateAllBranchDropdowns();
     }
 
+    // Open the custom delete modal
+    openDeleteModal() {
+        const selectedCategory = this.categoryDropdown.value;
+
+        // Stop if no category is selected
+        if (!selectedCategory || selectedCategory === 'newCategory') {
+            alert("Please select an existing category to delete.");
+            this.categoryDropdown.focus();
+            return;
+        }
+
+        this.pendingDeleteCategory = selectedCategory;
+
+        if (this.deleteModalMessage) {
+            this.deleteModalMessage.textContent =
+                `You are about to delete the questionnaire for "${selectedCategory}". This cannot be undone.`;
+        }
+
+        if (this.deleteModal) {
+            this.deleteModal.style.display = 'flex';
+        }
+    }
+
+    // Hide modal after deleting
+    hideDeleteModal() {
+        if (this.deleteModal) {
+            this.deleteModal.style.display = 'none';
+        }
+    }
+
+    // Delete questionnaire and category
+    deleteQuestionnaire(categoryName) {
+        const selectedCategory = categoryName || this.categoryDropdown.value;
+
+        // Stop if no category is selected
+        if (!selectedCategory || selectedCategory === 'newCategory') {
+            alert("Please select an existing category to delete.");
+            this.categoryDropdown.focus();
+            return;
+        }
+
+        // Send a delete request to the backend
+        fetch(`/api/questionnaire/delete/${encodeURIComponent(selectedCategory)}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': document.cookie.replace(/(?:(?:^|.*;\s*)XSRF-TOKEN\s*\=\s*([^;]*).*$)|^.*$/, '$1')
+            }
+        })
+            .then(async response => {
+                if (response.ok) {
+                    window.location.reload();
+                } else {
+                    const errorText = await response.text();
+                    console.error('Error deleting questionnaire:', errorText);
+                    alert("Error deleting questionnaire. Please try again.");
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Network error occurred while trying to delete.");
+            });
+    }
+
     saveQuestionnaire() {
+
+        // Get the category
+        let selectedCategory = this.categoryDropdown.value;
+        const newCategoryInput = document.getElementById('new-category-input');
+
+        //Check if the category is new
+        const isNewCategory = (selectedCategory === 'newCategory');
+
+        //If its a new category, save it
+        if (isNewCategory) {
+            selectedCategory = newCategoryInput.value.trim();
+            const existingOptions = Array.from(this.categoryDropdown.options);
+            const exists = existingOptions.some(opt => opt.text.toLowerCase() === selectedCategory.toLowerCase());
+
+            // Make sure the category doesnt already exist
+            if (exists) {
+                alert("This category already exists. Please select it from the dropdown list instead or create a new category.");
+                newCategoryInput.focus();
+                return;
+            }
+            //If the name is empty
+            if (!selectedCategory) {
+                alert("Please enter a name for the new category.");
+                newCategoryInput.focus();
+                return;
+            }
+            //If theres no category selected
+        } else if (!selectedCategory) {
+            alert("Please select a category");
+            this.categoryDropdown.focus();
+            return;
+        }
 
         // Validate title
         const title = this.formTitleInput.value.trim();
@@ -377,17 +520,11 @@ class QuestionnaireBuilder {
             return;
         }
 
-        // Validate the category
-        if (!this.categoryDropdown.value) {
-            alert(" Please select a category");
-            this.categoryDropdown.focus();
-            return;
-        }
-
         //Build teh questionnaire object
         const questionnaireDTO = {
             name: title,
-            categoryName: this.categoryDropdown.value,
+            categoryName: selectedCategory,
+            newCategory: isNewCategory,
             startStatement: this.startStatementInput.value,
             questions: []
         };
@@ -497,6 +634,7 @@ class QuestionnaireBuilder {
                 alert("Network error occurred.");
             });
     }
+
 }
 
 // Run the builder when the page loads

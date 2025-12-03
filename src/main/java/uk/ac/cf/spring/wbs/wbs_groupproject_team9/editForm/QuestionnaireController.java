@@ -26,6 +26,18 @@ public class QuestionnaireController {
         }
     }
 
+    //  Endpoint to delete a quesitonnaire
+    @DeleteMapping("/delete/{categoryName}")
+    public ResponseEntity<String> deleteQuestionnaire(@PathVariable String categoryName) {
+        try {
+            questionnaireService.deleteQuestionnaireAndCategory(categoryName);
+            return ResponseEntity.ok("Deleted successfully");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.badRequest().body("Error deleting: " + e.getMessage());
+        }
+    }
+
     // Endpoint to save changes made to questionnaire
     @PostMapping("/save")
     public ResponseEntity<String> saveQuestionnaire(@Valid @RequestBody QuestionnaireDTO questionnaireDTO) {

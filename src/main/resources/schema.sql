@@ -36,6 +36,7 @@ create table if not exists questionnaire (
      category_id UUID NOT NULL,
      name varchar(150) NOT NULL,
      start_statement TEXT,
+     last_updated DATETIME,
 
      constraint fk_categoryId
      foreign key (category_id) references categories(id)
