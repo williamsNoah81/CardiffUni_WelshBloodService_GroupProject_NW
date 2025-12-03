@@ -114,4 +114,5 @@ create table answer_logs (
 -- First, insert the roles if they don't exist
 INSERT INTO roles (id, name) VALUES (1, 'LAB_WORKER');
 INSERT INTO roles (id, name) VALUES (2, 'HOSPITAL_USER');
+INSERT INTO roles (id, name) VALUES (3, 'HOSPITAL_ADMIN');
 

@@ -52,7 +52,7 @@ public class SecurityConfig {
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/login", "/signup", "/h2-console", "/styles/**", "/images/**").permitAll()
                         .requestMatchers("/home/lab/**", "/edit-form", "/editForm/**", "/api/**").hasRole("LAB_WORKER")
-                        .requestMatchers("/home/hospital/**").hasRole("HOSPITAL_USER")
+                        .requestMatchers("/home/hospital/**").hasAnyRole("HOSPITAL_ADMIN", "HOSPITAL_USER")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
