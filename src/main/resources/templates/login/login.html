@@ -3,6 +3,8 @@
 <head>
     <title>WBS Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/styles/main.css}">
 
     <style>
         body {
@@ -10,9 +12,9 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* --- LOGIN CARD STYLE --- */
+
         .login-container {
-            margin-top: 80px; /* Added space since the header is gone */
+            margin-top: 80px;
             margin-bottom: 50px;
         }
 
@@ -44,7 +46,7 @@
             box-shadow: 0 0 0 0.25rem rgba(238, 49, 53, 0.25);
         }
 
-        /* --- BUTTONS & RADIO --- */
+
         .btn-wbs {
             background-color: #EE3135;
             color: white;
@@ -81,6 +83,7 @@
 </head>
 <body>
 
+<div th:replace="~{fragments/header :: header}"></div>
 <div class="container login-container">
     <div class="login-box">
         <h3 class="text-center mb-4" style="font-weight: bold; color: #333;">Welcome Back</h3>
