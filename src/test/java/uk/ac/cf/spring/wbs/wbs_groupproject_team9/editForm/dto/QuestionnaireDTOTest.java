@@ -24,7 +24,7 @@ public class QuestionnaireDTOTest {
     }
 
     @Test
-    public void shouldPassValidationWithValidData() {
+    public void ValidData() {
         // Create a valid questionnaire
         QuestionnaireDTO form = new QuestionnaireDTO();
         form.setName("Valid Title");
@@ -46,7 +46,7 @@ public class QuestionnaireDTOTest {
 
     // Checks that validation will fail when name is empty
     @Test
-    public void shouldFailWhenNameIsEmpty() {
+    public void WhenNameIsEmpty() {
         // Create quetionnaire with empty name
         QuestionnaireDTO form = new QuestionnaireDTO();
         form.setName("");
@@ -62,9 +62,34 @@ public class QuestionnaireDTOTest {
         assertTrue(hasTitleError, "Should return error message for empty title");
     }
 
+    // Check that validation will fail when category name is empty
+    @Test
+    public void CategoryNameIsEmpty() {
+        // Create questionnaire with empty category
+        QuestionnaireDTO form = new QuestionnaireDTO();
+        form.setName("Valid Title");
+        form.setCategoryName("");
+        form.setStartStatement("Valid Statement");
+
+        // Add a question
+        QuestionDTO q = new QuestionDTO();
+        q.setQuestionText("Valid Q");
+        q.setAnswers(List.of(new AnswerDTO(), new AnswerDTO()));
+        form.setQuestions(List.of(q));
+
+        // Run validation
+        Set<ConstraintViolation<QuestionnaireDTO>> errors = validator.validate(form);
+
+        // Should fail and show category error
+        assertFalse(errors.isEmpty(), "Should have validation errors for empty category");
+        boolean hasCategoryError = errors.stream()
+                .anyMatch(v -> v.getMessage().equals("Category is required"));
+        assertTrue(hasCategoryError, "Should return error message for empty category");
+    }
+
     // Checks that validation will fail when start statement is too long
     @Test
-    public void shouldFailWhenStartStatementIsTooLong() {
+    public void StartStatementIsTooLong() {
         // Create questionnaire with long start statement
         QuestionnaireDTO form = new QuestionnaireDTO();
         form.setName("Valid Title");

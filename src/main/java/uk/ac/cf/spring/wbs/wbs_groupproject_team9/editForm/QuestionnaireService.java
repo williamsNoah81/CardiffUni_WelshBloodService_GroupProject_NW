@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.time.LocalDateTime;
 
 // Gets questionnaire data and turns into DTO
 @Service
@@ -58,6 +59,7 @@ public class QuestionnaireService {
                         QuestionDTO qDto = new QuestionDTO();
                         qDto.setId(q.getId());
                         qDto.setQuestionText(q.getQuestionText());
+                        qDto.setQuestionInfo(q.getQuestionInfo());
 
                 if (q.getAnswers() != null) {
                     List<AnswerDTO> answerDTOs = q.getAnswers().stream().map(a -> {
@@ -77,9 +79,41 @@ public class QuestionnaireService {
         return dto;
     }
 
+    // For deleting a questionnaire from the db
+    @Transactional
+    public void deleteQuestionnaireAndCategory(String categoryName) {
+        // Get the questionnaire for this category
+        Optional<Questionnaire> questionnaireOpt = questionnaireRepository.findByCategoryName(categoryName);
+
+        //  Get the category
+        Optional<Category> categoryOpt = categoryRepository.findByName(categoryName);
+
+        if (questionnaireOpt.isPresent()) {
+            Questionnaire questionnaire = questionnaireOpt.get();
+
+            // Remove the answers
+            if (questionnaire.getId() != null) {
+                questionnaireRepository.clearAnswerLinks(questionnaire.getId());
+            }
+
+            // Delete the questionnaire
+            questionnaireRepository.delete(questionnaire);
+        }
+
+        // Delete the Category
+        if (categoryOpt.isPresent()) {
+            categoryRepository.delete(categoryOpt.get());
+        }
+    }
+
     // For saving changes to a questionnaire
     @Transactional
     public void saveQuestionnaire(QuestionnaireDTO dto) {
+
+        // Check if the category already exists
+        if (dto.isNewCategory() && categoryRepository.findByName(dto.getCategoryName()).isPresent()) {
+            throw new IllegalArgumentException("A category with this name already exists.");
+        }
         // Find or create new questionnaire
         Questionnaire questionnaire = questionnaireRepository.findByCategoryName(dto.getCategoryName())
                 .orElse(new Questionnaire());
@@ -87,9 +121,16 @@ public class QuestionnaireService {
         questionnaire.setName(dto.getName());
         questionnaire.setStartStatement(dto.getStartStatement());
 
+        // Set the latest update time
+        questionnaire.setLastUpdated(LocalDateTime.now());
+
         // Link category to questionnaire
         Category category = categoryRepository.findByName(dto.getCategoryName())
-                .orElseThrow(() -> new RuntimeException("Category not found: " + dto.getCategoryName()));
+                .orElseGet(() -> {
+                    Category newCat = new Category();
+                    newCat.setName(dto.getCategoryName());
+                    return categoryRepository.save(newCat);
+                });
         questionnaire.setCategory(category);
 
         // Reset questions so old ones are deleted
@@ -147,7 +188,7 @@ public class QuestionnaireService {
                     Answer aEntity = qEntity.getAnswers().get(j);
                     AnswerDTO aDto = qDto.getAnswers().get(j);
 
-                    String ref = aDto.getNextQuestionRef(); // Link value
+                    String ref = aDto.getNextQuestionRef();
 
                     if (ref != null && !ref.isEmpty()) {
                         if (ref.equals("next")) {

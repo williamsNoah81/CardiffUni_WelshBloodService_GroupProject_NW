@@ -30,7 +30,7 @@ public class QuestionnaireServiceTest {
 
     // checks that saving an existing questionnaire clears answer links
     @Test
-    public void shouldClearAnswerLinksWhenSavingExistingQuestionnaire() {
+    public void ClearAnswerLinksWhenSavingExistingQuestionnaire() {
         // create simple test data
         String categoryName = "Test Category";
         UUID existingId = UUID.randomUUID();
@@ -56,5 +56,37 @@ public class QuestionnaireServiceTest {
         verify(questionnaireRepository, times(1)).clearAnswerLinks(existingId);
         // check save was called
         verify(questionnaireRepository, atLeastOnce()).save(any(Questionnaire.class));
+    }
+
+    @Test
+    public void CreateNewCategoryWhenItDoesNotExist() {
+        // Create form with a new category that doesnt exist
+        String newCategoryName = "New Unique Category";
+        QuestionnaireDTO form = new QuestionnaireDTO();
+        form.setCategoryName(newCategoryName);
+        form.setName("New Quiz");
+        form.setQuestions(new ArrayList<>());
+
+        // The category doesnt exist
+        when(categoryRepository.findByName(newCategoryName)).thenReturn(Optional.empty());
+
+        // Questionnaire doest exist
+        when(questionnaireRepository.findByCategoryName(newCategoryName)).thenReturn(Optional.empty());
+
+        // Save a new category
+        Category savedCategory = new Category();
+        savedCategory.setName(newCategoryName);
+        when(categoryRepository.save(any(Category.class))).thenReturn(savedCategory);
+
+        // Save the new questionnaire
+        Questionnaire savedForm = new Questionnaire();
+        savedForm.setQuestions(new ArrayList<>());
+        when(questionnaireRepository.save(any(Questionnaire.class))).thenReturn(savedForm);
+
+        // Run the method to save the category
+        questionnaireService.saveQuestionnaire(form);
+
+        // Check that the category was saved
+        verify(categoryRepository).save(argThat(cat -> cat.getName().equals(newCategoryName)));
     }
 }

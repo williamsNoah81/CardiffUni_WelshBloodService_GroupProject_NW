@@ -2,16 +2,14 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm;
 
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Answer;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Category;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Question;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Questionnaire;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
@@ -26,9 +24,15 @@ public class QuestionnaireRepositoryTest {
     // this test checks that next question links are cleared in the db
     @Test
     public void shouldClearNextQuestionIdLinks() {
-        // create a questionnaire
+        // create a questionnaire and category
+        Category category = new Category();
+        category.setName("Test Category");
+        entityManager.persist(category);
+
         Questionnaire form = new Questionnaire();
         form.setName("Repo Test Quiz");
+        // link questionnaire to category
+        form.setCategory(category);
         form = questionnaireRepository.save(form);
 
         // create questions
@@ -39,16 +43,24 @@ public class QuestionnaireRepositoryTest {
         questionTwo.setQuestionnaire(form);
         questionTwo.setQuestionText("Q2");
 
+        // attach questions to form
+        form.setQuestions(new ArrayList<>(List.of(questionOne, questionTwo)));
+        // save questionnaire
+        form = questionnaireRepository.save(form);
+        // get the questions from the saved form
+        questionOne = form.getQuestions().get(0);
+        questionTwo = form.getQuestions().get(1);
+
         // create answer with next question set
         Answer answer = new Answer();
         answer.setQuestion(questionOne);
         answer.setAnswerText("Go to Q2");
-        answer.setNextQuestionId(UUID.randomUUID());
+        // set the next question id to the real id of question two
+        answer.setNextQuestionId(questionTwo.getId());
 
         // attach answer and questions
         questionOne.setAnswers(new ArrayList<>(List.of(answer)));
-        form.setQuestions(new ArrayList<>(List.of(questionOne, questionTwo)));
-
+        // save form again so the answer and link are stored
         questionnaireRepository.save(form);
 
         // run the repo method

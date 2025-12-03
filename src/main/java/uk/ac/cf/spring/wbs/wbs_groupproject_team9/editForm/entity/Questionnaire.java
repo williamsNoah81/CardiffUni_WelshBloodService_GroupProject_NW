@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-
+import java.time.LocalDateTime;
 import java.util.UUID;
 import java.util.List;
 
@@ -26,6 +26,9 @@ public class Questionnaire {
 
     @Column(name = "start_statement")
     private String startStatement;
+
+    @Column(name = "last_updated")
+    private LocalDateTime lastUpdated;
 
     // Questions in the questionnaire
     @OneToMany(mappedBy = "questionnaire", cascade = CascadeType.ALL, orphanRemoval = true)
