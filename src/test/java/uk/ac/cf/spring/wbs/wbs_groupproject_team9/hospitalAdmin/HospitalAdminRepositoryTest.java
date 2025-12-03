@@ -15,7 +15,7 @@ public class HospitalAdminRepositoryTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    // Test that a users reference code can be read from the db
+    // pass, retrieve reference code for hospital admin
     @Test
     void retrieveReferenceCode() {
         // Insert a fake hospital with reference code
