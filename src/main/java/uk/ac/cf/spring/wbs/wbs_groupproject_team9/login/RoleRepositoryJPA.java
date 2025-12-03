@@ -8,6 +8,7 @@ import uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.entity.Role;
 @Repository
 public interface RoleRepositoryJPA extends JpaRepository<Role, Integer> {
 
+
     Role findById(int id);
 
 }

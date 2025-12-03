@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import org.springframework.stereotype.Component;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.entity.Role;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.entity.User;
 
 import java.io.IOException;
@@ -28,6 +28,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException{
         String selectedRole = request.getParameter("role");
 
+
         HttpSession session = request.getSession();
 
         Set<String> authorities = AuthorityUtils.authorityListToSet(authentication.getAuthorities());
@@ -42,7 +43,10 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             if (authorities.contains("ROLE_HOSPITAL_USER")) {
                 Optional<User> user = userRepository.findByEmail(authentication.getName());
                 session.setAttribute("userId", user.get().getId());
-                session.setAttribute("userRole", roleRepository.findById(user.get().getRoleId()) );
+                Role role = roleRepository.findById(user.get().getRoleId());
+                session.setAttribute("userRole", role.getName());
+                System.out.println(authentication.getName() + "\n" + session.getAttribute("userId") + "\n" + session.getAttribute("userRole"));
+
                 response.sendRedirect("/home/hospital");
             } else {
                 response.sendRedirect("/login?error=role_mismatch");

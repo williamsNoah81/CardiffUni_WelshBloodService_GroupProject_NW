@@ -18,6 +18,8 @@ import javax.sql.DataSource;
 @EnableWebSecurity
 public class SecurityConfig {
 
+
+
     @Bean
     public UserDetailsService userDetailsService(DataSource dataSource) {
         JdbcUserDetailsManager manager = new JdbcUserDetailsManager(dataSource);
@@ -35,8 +37,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationSuccessHandler authenticationSuccessHandler() {
-        return new uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.CustomAuthenticationSuccessHandler();
+    public AuthenticationSuccessHandler authenticationSuccessHandler(UserRepositoryJPA userRepositoryJPA, RoleRepositoryJPA roleRepositoryJPA) {
+        return new uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.CustomAuthenticationSuccessHandler(userRepositoryJPA, roleRepositoryJPA);
     }
 
     @Bean
@@ -46,7 +48,7 @@ public class SecurityConfig {
 
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, UserRepositoryJPA userRepositoryJPA, RoleRepositoryJPA roleRepositoryJPA) throws Exception {
         http
                 .authorizeHttpRequests(request -> request
                         .requestMatchers("/h2-console/**").permitAll()
@@ -57,7 +59,7 @@ public class SecurityConfig {
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .successHandler(authenticationSuccessHandler())
+                        .successHandler(authenticationSuccessHandler(userRepositoryJPA, roleRepositoryJPA))
                         .permitAll()
                 )
                 .csrf(AbstractHttpConfigurer::disable)

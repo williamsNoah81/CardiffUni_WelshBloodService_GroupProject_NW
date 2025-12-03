@@ -18,6 +18,10 @@
         body {
             font-family: 'Poppins', sans-serif;
             overflow-x: hidden;
+            background-color: #FFF5F5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
 
@@ -37,7 +41,7 @@
             left: -10%;
             width: 120%;
             height: 120px;
-            background-color: white;
+            background-color: #FFF5F5;
             border-radius: 50%;
             z-index: 1;
         }
@@ -83,7 +87,7 @@
         }
 
         .quiz-section {
-            background-color: white;
+            background-color: #FFF5F5;
             text-align: center;
             padding: 4rem 1rem 6rem 1rem;
             position: relative;
@@ -128,6 +132,8 @@
             display: flex;
             overflow: hidden;
             z-index: 1;
+
+            flex: 1;
         }
 
         .image-side {
@@ -313,6 +319,14 @@
                 clip-path: none;
             }
         }
+
+        .management-section {
+            /* 30px creates the overlap, 20px adds breathing room. Total 50px. */
+            padding-top: 50px;
+            margin-bottom: 100px;
+            position: relative;
+            z-index: 1;
+        }
     </style>
 </head>
 <body>
@@ -333,14 +347,12 @@
                 <!-- Navigation Links -->
                 <div class="nav-links">
                     <!-- Hospital Admin Links -->
-                    <a th:if="${userRole == 'HospitalAdmin'}" href="#">All Referrals</a>
-                    <a th:if="${userRole == 'HospitalAdmin'}" href="#">My Referrals</a>
-                    <a th:if="${userRole == 'HospitalAdmin'}" href="#">All Educational Referrals</a>
-                    <a th:if="${userRole == 'HospitalAdmin'}" href="#">My Educational Referrals</a>
+                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" href="#">All Referrals</a>
+                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" href="#">All Educational Referrals</a>
 
-                    <!-- Hospital Staff Links -->
-                    <a th:if="${userRole == 'HospitalStaff'}" href="#">My Past Referrals</a>
-                    <a th:if="${userRole == 'HospitalStaff'}" href="#">My Past Educational Referrals</a>
+                    <!-- All Staff Links -->
+                    <a  th:href="@{/hospital/view-own-referrals}">My Past Referrals</a>
+                    <a  href="#">My Past Educational Referrals</a>
                 </div>
             </nav>
         </div>
@@ -357,29 +369,20 @@
         </div>
     </section>
 
-    <section class="container" th:if="${userRole == 'HospitalAdmin'}">
+    <section class="container management-section"  th:if="${userRole == 'HOSPITAL_ADMIN'}">
         <!-- Hospital Management Dashboard Section -->
         <h3 class="section-label">Hospital Management</h3>
-        <section class="row">
-            <div class="col-md-6">
-                <div class="action-card" onclick="console.log('Create Hospital Staff')">
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="action-card" onclick="console.log('Analytics')">
                     <div class="icon-wrapper">
                         <i class="fas fa-plus-circle"></i>
                     </div>
-                    <h3 class="card-title">Create Questionnaire</h3>
-                    <p class="card-desc">Build new decision trees or educational forms for hospital users.</p>
+                    <h3 class="card-title">Create & Delete User Accounts</h3>
+                    <p class="card-desc">Visualise all the user accounts and their information, and insert new users</p>
                 </div>
             </div>
-            <div class="col-md-6">
-                <a class="action-card text-decoration-none text-reset" onclick="console.log('Delete Hospital Staff')">
-                    <div class="icon-wrapper">
-                        <i class="fas fa-edit"></i>
-                    </div>
-                    <h3 class="card-title">Edit Questionnaire</h3>
-                    <p class="card-desc">Update existing questionnaires, modify logic paths, or archive old forms.</p>
-                </a>
-            </div>
-        </section>
+        </div>
     </section>
 
 

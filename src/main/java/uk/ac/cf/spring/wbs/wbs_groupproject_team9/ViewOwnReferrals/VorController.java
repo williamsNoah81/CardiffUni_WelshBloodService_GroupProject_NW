@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Controller
-@RequestMapping("/hopsital")
+@RequestMapping("/hospital")
 public class VorController {
 
     private final VorServiceImpl vorService;
