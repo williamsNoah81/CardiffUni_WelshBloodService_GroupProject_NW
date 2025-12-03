@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${questionnaireName}">Questionnaire</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<div>
+
+    <h1 th:text="${questionnaireName}">Questionnaire</h1>
+
+    <p th:text="${startStatement}">Start statement</p>
+
+    <div th:if="${errorMessage != null}" style="color: red;" th:text="${errorMessage}">
+        An error occurred.
+    </div>
+    <div th:if="${errorMessage == null}">
+
+        <div th:if="${completed}">
+            <p style="color: green;">
+                You have already completed this questionnaire. You can review your answers but cannot change them.
+            </p>
+        </div>
+
+        <div th:if="${question != null}">
+            <p th:text="${question.questionText}">Question text</p>
+
+            <!-- 🔹 只有当 questionInfo 不为空时才显示附加信息 -->
+            <div th:if="${question.questionInfo != null and !#strings.isEmpty(question.questionInfo)}">
+                <small th:text="${question.questionInfo}"></small>
+            </div>
+        </div>
+
+        <form th:action="@{/questionnaire/answer}" method="post" th:if="${question != null}">
+            <input type="hidden" name="referenceResultId" th:value="${referenceResultId}"/>
+            <input type="hidden" name="questionId" th:value="${question.id}"/>
+
+            <div th:each="opt : ${options}">
+                <label>
+                    <input type="radio"
+                           name="answerId"
+                           th:value="${opt.id}"
+                           th:checked="${selectedOptionId != null and opt.id == selectedOptionId}"
+                           th:disabled="${completed}"/>
+
+                    <!-- 如果 Answer 实体字段其实叫 answersText，这里把 answerText 改成 answersText -->
+                    <span th:text="${opt.answerText}">Option</span>
+                </label>
+            </div>
+
+            <th:block th:if="${_csrf != null}">
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}"/>
+            </th:block>
+
+            <button type="submit" name="action" value="back">Back</button>
+            <button type="submit" name="action" value="continue" th:disabled="${completed}">Continue</button>
+        </form>
+    </div>
+
+    <form th:action="@{/home/hospital}" method="get">
+        <button type="submit">Back to home</button>
+    </form>
+</div>
+</body>
+</html>

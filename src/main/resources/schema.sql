@@ -94,7 +94,7 @@ create table if not exists reference_results (
          foreign key (outcome_code) references outcomes(code)
 );
 
-create table answer_logs (
+create table if not exists answer_logs (
      id UUID primary key,
      reference_result_id UUID NOT NULL,
      question_id UUID NOT NULL,

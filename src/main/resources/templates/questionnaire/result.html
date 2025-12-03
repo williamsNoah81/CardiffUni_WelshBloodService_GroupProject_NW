@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Questionnaire Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<div>
+    <h1>Questionnaire Result</h1>
+
+    <div th:if="${outcome != null}">
+        <h2 th:text="${outcome.label}">Outcome label</h2>
+        <p th:text="${outcome.descriptions}">Outcome description</p>
+    </div>
+
+    <h3>Your answers</h3>
+    <table th:if="${answerLogs != null}">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Question</th>
+            <th>Your answer</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="row, iter : ${answerLogs}">
+            <td th:text="${iter.index + 1}">1</td>
+            <td th:text="${row.questionText}">Question text</td>
+            <td th:text="${row.answerText}">Answer text</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <form th:action="@{${homeUrl}}" method="get">
+        <button type="submit">Back to home</button>
+    </form>
+</div>
+</body>
+</html>

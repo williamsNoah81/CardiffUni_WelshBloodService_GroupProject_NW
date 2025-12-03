@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.model;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.model;
 
 import jakarta.persistence.*;
 
@@ -7,16 +7,14 @@ import jakarta.persistence.*;
 public class Outcome {
 
     @Id
-    @Column(name = "code", length = 50, nullable = false)
+    @Column(name = "code", length = 50)
     private String code;
 
-    @Column(name = "label", length = 255, nullable = false)
+    @Column(name = "label")
     private String label;
 
     @Column(name = "descriptions")
     private String descriptions;
-
-    public Outcome() {}
 
     public String getCode() {
         return code;

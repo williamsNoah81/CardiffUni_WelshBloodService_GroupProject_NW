@@ -24,6 +24,8 @@ public class Question {
     @Column(name = "additional_info", columnDefinition ="TEXT")
     private String questionInfo;
 
+    @Column(name = "question_order")
+    private int questionsOrder;
     // The questionnaire this question is from
     @ManyToOne
     @JoinColumn(name = "questionnaire_id")

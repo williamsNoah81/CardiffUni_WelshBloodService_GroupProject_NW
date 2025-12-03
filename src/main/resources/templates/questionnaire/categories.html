@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Questionnaire Category</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<div>
+    <h1>Select a test category</h1>
+    <p>Choose one of the available categories to start a questionnaire.</p>
+
+    <div th:each="qn : ${questionnaires}">
+        <form th:action="@{/questionnaire/start}" method="get">
+            <input type="hidden" name="questionnaireId" th:value="${qn.id}"/>
+            <button type="submit" th:text="${qn.name}">Category</button>
+        </form>
+    </div>
+
+    <form th:action="@{/home/hospital}" method="get">
+        <button type="submit">Back to home</button>
+    </form>
+</div>
+</body>
+</html>
