@@ -25,7 +25,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             }
         } else if ("ADMIN".equals(selectedRole)) {
             if (authorities.contains("ROLE_HOSPITAL_ADMIN")) {
-                response.sendRedirect("/home/hospital");
+                response.sendRedirect("/hospital-admin");
             } else {
                 response.sendRedirect("/login?error=role_mismatch");
             }
