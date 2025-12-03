@@ -28,7 +28,7 @@ public class QuestionnaireSecurityTest {
     // this test checks that a hospital user cannot save a questionnaire
     @Test
     @WithMockUser(username = "hosp_user", roles = "HOSPITAL_USER")
-    public void shouldDenySaveAccessToHospitalUser() throws Exception {
+    public void DenyHospitalUser() throws Exception {
         // create questionnaire
         QuestionnaireDTO form = new QuestionnaireDTO();
         form.setName("Test Questionnaire");
@@ -43,7 +43,7 @@ public class QuestionnaireSecurityTest {
 
     // this test checks that an unauthenticated user is blocked
     @Test
-    public void shouldDenySaveAccessToUnauthenticatedUser() throws Exception {
+    public void DenyUnauthenticatedUser() throws Exception {
         // create questionnaire
         QuestionnaireDTO form = new QuestionnaireDTO();
         form.setName("Test questionnaire");
