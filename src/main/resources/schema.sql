@@ -94,7 +94,7 @@ create table if not exists reference_results (
          foreign key (outcome_code) references outcomes(code)
 );
 
-create table answer_logs (
+create table if not exists answer_logs (
      id UUID primary key,
      reference_result_id UUID NOT NULL,
      question_id UUID NOT NULL,
@@ -110,8 +110,3 @@ create table answer_logs (
      constraint fk_answerlogs_answer
          foreign key (answer_id) references answers(id)
 );
-
--- First, insert the roles if they don't exist
-INSERT INTO roles (id, name) VALUES (1, 'LAB_WORKER');
-INSERT INTO roles (id, name) VALUES (2, 'HOSPITAL_USER');
-
