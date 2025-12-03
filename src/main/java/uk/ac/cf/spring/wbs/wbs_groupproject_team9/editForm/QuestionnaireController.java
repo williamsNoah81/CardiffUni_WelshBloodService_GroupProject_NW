@@ -49,7 +49,6 @@ public class QuestionnaireController {
             return ResponseEntity.ok("Deleted successfully");
 
         } catch (Exception e) {
-            // 4. Secure Error Logging: Log the full error internally, but give the user a generic message
             logger.error("User '{}' failed to delete the category: '{}'. Error: {}", username, categoryName, e.getMessage(), e);
             return ResponseEntity.badRequest().body("Error deleting: " + e.getMessage());
         }
