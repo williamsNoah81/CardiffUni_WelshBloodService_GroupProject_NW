@@ -59,16 +59,16 @@
     </form>
 </div>
 
+<!-- Successful creation of staff account -->
 <div class="container" th:if="${createdUser != null}">
     <div class="alert alert-success" role="alert">
         <h4 class="alert-title" th:text="${alertTitle != null ? alertTitle : 'Staff Member Created!'}">Staff Member Created!</h4>
         <p>
-            User: <strong th:text="${createdUser}">Name</strong><br>
-            Email: <strong th:text="${createdEmail}">Email</strong><br>
+            Email: <p th:text="${createdEmail}">Email</p><br>
 
             <span th:if="${createdPassword != null}">
-                <strong>IMPORTANT:</strong> Copy this password now. It cannot be viewed again.<br>
-                Password: <strong class="alert-password" th:text="${createdPassword}"></strong>
+                <p>IMPORTANT:</p> Copy this password now. It cannot be viewed again.<br>
+                Password: <p class="alert-password" th:text="${createdPassword}"></p>
             </span>
 
             <span th:if="${successMessage != null}" th:text="${successMessage}"></span>
