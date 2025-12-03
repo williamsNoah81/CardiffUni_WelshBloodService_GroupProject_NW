@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+</head>
+<body>
+
+<div th:fragment="header">
+
+    <div class="wbs-header">
+
+        <div class="wbs-nav-pill">
+
+            <div class="d-flex align-items-center">
+                <img th:src="@{/images/wbs_logo.png}" alt="WBS Logo" class="logo-image"
+                     style="height: 50px; width: auto; margin-right: 15px;">
+            </div>
+
+            <div class="d-flex align-items-center">
+
+                <div sec:authorize="isAuthenticated()" class="d-flex align-items-center">
+                    <span class="user-text me-2" sec:authentication="name"></span>
+                    <div class="user-icon-circle">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                </div>
+
+                <div sec:authorize="!isAuthenticated()">
+                    <span class="user-text">Welcome</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

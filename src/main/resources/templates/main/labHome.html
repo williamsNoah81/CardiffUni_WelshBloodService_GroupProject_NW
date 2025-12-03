@@ -315,16 +315,18 @@
 
     <!-- Questionnaire Tools -->
     <div class="section-label">System Configuration</div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="action-card" onclick="console.log('Create Questionnaire')">
-                <div class="icon-wrapper">
-                    <i class="fas fa-plus-circle"></i>
-                </div>
-                <h3 class="card-title">Create Questionnaire</h3>
-                <p class="card-desc">Build new decision trees or educational forms for hospital users.</p>
+        <div class="row mb-5">
+            <div class="col-12">
+                <a class="action-card text-decoration-none text-reset" th:href="@{/edit-form}">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3 class="card-title">Create/Edit Questionnaire</h3>
+                    <p class="card-desc">Create and update existing questionnaires, modify logic paths, or archive old forms.</p>
+                </a>
             </div>
         </div>
+
         <div class="col-md-6">
             <a class="action-card text-decoration-none text-reset" th:href="@{/edit-form}">
                 <div class="icon-wrapper">
