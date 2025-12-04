@@ -13,8 +13,13 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
-import static org.mockito.Mockito.doNothing;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -75,4 +80,41 @@ public class QuestionnaireControllerTest {
                         .content(objectMapper.writeValueAsString(form)))
                 .andExpect(status().isBadRequest());
     }
+
+    // Checks that a questionnaire is returned when it exists
+    @Test
+    @WithMockUser(username = "labuser", roles = "LAB_WORKER")
+    public void getQuestionnaire() throws Exception {
+        QuestionnaireDTO dto = new QuestionnaireDTO();
+        dto.setName("Found Quiz");
+        dto.setCategoryName("Cat1");
+
+        when(questionnaireService.getQuestionnaireByCategory("Cat1")).thenReturn(dto);
+
+        mvc.perform(get("/api/questionnaire/Cat1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Found Quiz"));
+    }
+
+    // Checks that a error is shown when the questionnaire does not exist
+    @Test
+    @WithMockUser(username = "labuser", roles = "LAB_WORKER")
+    public void getQuestionnaireNotFound() throws Exception {
+        when(questionnaireService.getQuestionnaireByCategory("Unknown")).thenReturn(null);
+
+        mvc.perform(get("/api/questionnaire/Unknown"))
+                .andExpect(status().isNotFound());
+    }
+
+    // Checks that a questionnaire is deleted successfully
+    @Test
+    @WithMockUser(username = "labuser", roles = "LAB_WORKER")
+    public void deleteQuestionnaire() throws Exception {
+        doNothing().when(questionnaireService).deleteQuestionnaireAndCategory("Cat1");
+
+        mvc.perform(delete("/api/questionnaire/delete/Cat1").with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Deleted successfully"));
+    }
+
 }
