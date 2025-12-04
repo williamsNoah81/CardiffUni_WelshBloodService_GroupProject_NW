@@ -1,10 +1,11 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals;
 
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.sql.PreparedStatement;
 import java.util.List;
 
 @Repository
@@ -25,9 +26,16 @@ public class ReferralRepositoryImpl implements ReferralRepository {
         );
     }
 
-    public void save(Referral referral) {
+    public void update(Referral referral) {
         String sql = "update hospitals set reference_code = ? where name = ?";
         jdbc.update(sql, referral.getCode(), referral.getHospital());
+    }
+
+    public void saveNew(Referral referral) {
+        //This is a prepared statement, therefore will prevent SQL injection,
+        //due to the data not being treated as code, and instead as data
+       String sql = "insert into hospitals values (uuid(), ?, ?)";
+       jdbc.update(sql, referral.getHospital(), referral.getCode());
     }
 
     public Referral getReferral(String hospital) {
@@ -41,9 +49,22 @@ public class ReferralRepositoryImpl implements ReferralRepository {
     }
 
     public Boolean isUnique(String code) {
+        //finds any records with the same code as the new code
+        //it returns whether any were found
         String sql = "select name, reference_code from hospitals where reference_code = ?";
         int rows = jdbc.query(sql,rowMapper,code).size();
-        boolean result =  rows == 0;
+        boolean result = rows == 0;
+        System.out.println(result);
+        return result;
+    }
+
+    public Boolean isNew(Referral referral) {
+        //finds any records with the same name as the new hospital
+        //it returns whether any were found
+        String hospitalName = referral.getHospital();
+        String sql = "select name, reference_code from hospitals where name = ?";
+        int rows = jdbc.query(sql,rowMapper,hospitalName).size();
+        boolean result = rows == 0;
         System.out.println(result);
         return result;
     }

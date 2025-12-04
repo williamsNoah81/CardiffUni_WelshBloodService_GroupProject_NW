@@ -33,7 +33,7 @@ public class QuestionnaireIntegrationTest {
     // this test checks the full flow from controller to database
     @Test
     @WithMockUser(username = "lab_admin", roles = "LAB_WORKER")
-    public void shouldPersistQuestionnaireThroughAllLayers() throws Exception {
+    public void saveQuestionnaire() throws Exception {
         // create questionnaire
         QuestionnaireDTO form = new QuestionnaireDTO();
         form.setName("Integration Full Test");
