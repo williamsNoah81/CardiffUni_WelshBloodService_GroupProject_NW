@@ -180,7 +180,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 0;
+            height: 0px;
             background: var(--brand-red);
             transition: height 0.3s ease;
         }
@@ -275,8 +275,8 @@
                 <div class="icon-wrapper">
                     <i class="fas fa-hospital-user"></i>
                 </div>
-                <h3 class="card-title">Generate Referral Codes</h3>
-                <p class="card-desc">Register a new hospital facility into the network to allow users to sign up with them.</p>
+                <h3 class="card-title">Add New Hospitals</h3>
+                <p class="card-desc">Register a new hospital facility or health board into the network to allow users to sign up with them.</p>
             </a>
         </div>
         <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
@@ -315,16 +315,18 @@
 
     <!-- Questionnaire Tools -->
     <div class="section-label">System Configuration</div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="action-card" onclick="console.log('Create Questionnaire')">
-                <div class="icon-wrapper">
-                    <i class="fas fa-plus-circle"></i>
-                </div>
-                <h3 class="card-title">Create Questionnaire</h3>
-                <p class="card-desc">Build new decision trees or educational forms for hospital users.</p>
+        <div class="row mb-5">
+            <div class="col-12">
+                <a class="action-card text-decoration-none text-reset" th:href="@{/edit-form}">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3 class="card-title">Create/Edit Questionnaire</h3>
+                    <p class="card-desc">Create and update existing questionnaires, modify logic paths, or archive old forms.</p>
+                </a>
             </div>
         </div>
+
         <div class="col-md-6">
             <a class="action-card text-decoration-none text-reset" th:href="@{/edit-form}">
                 <div class="icon-wrapper">
@@ -334,7 +336,6 @@
                 <p class="card-desc">Update existing questionnaires, modify logic paths, or archive old forms.</p>
             </a>
         </div>
-    </div>
 
 </main>
 

@@ -39,6 +39,18 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             } else {
                 response.sendRedirect("/login?error=role_mismatch");
             }
+
+        } else if ("ADMIN".equals(selectedRole)) {
+            if (authorities.contains("ROLE_HOSPITAL_ADMIN")) {
+                Optional<User> user = userRepository.findByEmail(authentication.getName());
+                session.setAttribute("userId", user.get().getId());
+                Role role = roleRepository.findById(user.get().getRoleId());
+                session.setAttribute("userRole", role.getName());
+                response.sendRedirect("/home/hospital");
+            } else {
+                response.sendRedirect("/login?error=role_mismatch");
+            }
+
         } else if ("HOSPITAL".equals(selectedRole)) {
             if (authorities.contains("ROLE_HOSPITAL_USER")) {
                 Optional<User> user = userRepository.findByEmail(authentication.getName());
