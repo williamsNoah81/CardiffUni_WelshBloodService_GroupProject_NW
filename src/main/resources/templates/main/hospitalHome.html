@@ -246,49 +246,22 @@
 <!-- ==============================
      UNFINISHED QUESTIONNAIRE BANNER
      ============================== -->
-<div th:if="${hasUnfinishedRun}" class="container mt-4">
-    <div class="alert alert-warning d-flex justify-content-between align-items-center"
-         style="border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.08);">
-
-        <!-- Left side: message -->
-        <div>
-            <strong>Unfinished questionnaire detected.</strong><br>
-            <span th:text="'You have an unfinished questionnaire: ' + ${unfinishedQuestionnaireName}">
-                You have an unfinished questionnaire.
-            </span>
-        </div>
-
-        <!-- Right side: buttons -->
-        <div class="d-flex">
-
-            <!-- Continue button: go back to questionnaire/test -->
-            <form th:action="@{/questionnaire/test}" method="get" class="me-2">
-                <input type="hidden" name="referenceResultId"
-                       th:value="${unfinishedReferenceResultId}"/>
-                <button type="submit" class="btn btn-primary">
-                    Continue
-                </button>
-            </form>
-
-            <!-- Discard button: cancel this run -->
-            <form th:action="@{/questionnaire/cancel}" method="post">
-                <input type="hidden" name="referenceResultId"
-                       th:value="${unfinishedReferenceResultId}"/>
-
-                <!-- CSRF token: only rendered when _csrf is available, so it won't crash -->
-                <th:block th:if="${_csrf != null}">
-                    <input type="hidden"
-                           th:name="${_csrf.parameterName}"
-                           th:value="${_csrf.token}"/>
-                </th:block>
-
-                <button type="submit" class="btn btn-outline-danger">
-                    Discard
-                </button>
-            </form>
-        </div>
+<!-- 未完成问卷提示 -->
+<div th:if="${hasUnfinishedRun}" class="alert alert-warning text-center" role="alert">
+    You have an unfinished questionnaire:
+    <strong th:text="${unfinishedQuestionnaireName}">Questionnaire name</strong>
+    <div class="mt-2">
+        <form th:action="@{/questionnaire/test}" method="get" style="display:inline;">
+            <input type="hidden" name="referenceResultId" th:value="${unfinishedReferenceResultId}"/>
+            <button type="submit" class="btn btn-sm btn-primary">Continue</button>
+        </form>
+        <form th:action="@{/questionnaire/cancel}" method="post" style="display:inline;">
+            <input type="hidden" name="referenceResultId" th:value="${unfinishedReferenceResultId}"/>
+            <button type="submit" class="btn btn-sm btn-outline-danger">Discard</button>
+        </form>
     </div>
 </div>
+
 <!-- ============================== -->
 
 <!-- Quiz / CTA Section -->

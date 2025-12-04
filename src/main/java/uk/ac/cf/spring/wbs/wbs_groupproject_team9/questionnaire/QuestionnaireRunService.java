@@ -72,8 +72,14 @@ public class QuestionnaireRunService {
      *
      * "Pending" is represented by outcome_code = 'PENDING' in reference_results.
      */
+    private String normalizeTestType(String mode){
+        if(mode != null && mode.trim().equalsIgnoreCase("REFERRAL")){
+            return  "REFERRAL";
+        }
+        return "EDUCATIONAL";
+    }
     @Transactional
-    public ReferenceResult getOrCreateRun(UUID questionnaireId) {
+    public ReferenceResult getOrCreateRun(UUID questionnaireId, String testType) {
         Questionnaire questionnaire = loadQuestionnaire(questionnaireId);
 
         // 1) Hospital identity from logged-in user (users.reference_code)
@@ -82,10 +88,11 @@ public class QuestionnaireRunService {
         // 2) Check if there is already a pending run for this hospital + questionnaire
         Optional<ReferenceResult> existing =
                 referenceResultRepository
-                        .findFirstByQuestionnaire_IdAndReferenceCodeAndOutcomeCode(
+                        .findFirstByQuestionnaire_IdAndReferenceCodeAndOutcomeCodeAndTestType(
                                 questionnaireId,
                                 hospitalRefCode,
-                                PENDING_OUTCOME_CODE
+                                PENDING_OUTCOME_CODE,
+                                testType
                         );
 
         if (existing.isPresent()) {
@@ -97,6 +104,7 @@ public class QuestionnaireRunService {
         ref.setId(UUID.randomUUID());
         ref.setQuestionnaire(questionnaire);
         ref.setReferenceCode(hospitalRefCode);
+        ref.setTestType(testType);
         ref.setOutcomeCode(PENDING_OUTCOME_CODE);  // 🔹 mark as pending
         ref.setCreatedAt(LocalDateTime.now());
 

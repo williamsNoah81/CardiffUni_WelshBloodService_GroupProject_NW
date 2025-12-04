@@ -21,6 +21,9 @@ public class ReferenceResult {
     @JoinColumn(name = "questionnaire_id", nullable = false)
     private Questionnaire questionnaire;
 
+    @Column(name = "test_type", nullable = false, length = 50)
+    private String testType;
+
     @Column(name = "outcome_code", nullable = false, length = 50)
     private String outcomeCode;
 
@@ -50,6 +53,10 @@ public class ReferenceResult {
     public void setQuestionnaire(Questionnaire questionnaire) {
         this.questionnaire = questionnaire;
     }
+
+    public String getTestType() {return testType;}
+
+    public void setTestType(String testType) {this.testType=testType;}
 
     public String getOutcomeCode() {
         return outcomeCode;

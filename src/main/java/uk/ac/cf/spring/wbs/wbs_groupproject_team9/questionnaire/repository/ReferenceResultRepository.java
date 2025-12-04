@@ -14,10 +14,11 @@ public interface ReferenceResultRepository extends JpaRepository<ReferenceResult
      * Pending run for this questionnaire + hospital.
      * Pending is represented by outcome_code = 'PENDING'.
      */
-    Optional<ReferenceResult> findFirstByQuestionnaire_IdAndReferenceCodeAndOutcomeCode(
+    Optional<ReferenceResult> findFirstByQuestionnaire_IdAndReferenceCodeAndOutcomeCodeAndTestType(
             UUID questionnaireId,
             String referenceCode,
-            String outcomeCode
+            String outcomeCode,
+            String testType
     );
 
     /**

@@ -7,6 +7,7 @@ import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.QuestionnaireReposito
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Questionnaire;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.model.ReferenceResult;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.repository.ReferenceResultRepository;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.repository.AnswerLogRepository;
 
 import java.util.List;
 import java.util.UUID;
@@ -18,27 +19,43 @@ public class QuestionnaireRunController {
     private final QuestionnaireRunService runService;
     private final QuestionnaireRepository questionnaireRepository;
     private final ReferenceResultRepository referenceResultRepository;
-
+    private final AnswerLogRepository answerLogRepository;
     public QuestionnaireRunController(QuestionnaireRunService runService,
                                       QuestionnaireRepository questionnaireRepository,
-                                      ReferenceResultRepository referenceResultRepository) {
+                                      ReferenceResultRepository referenceResultRepository,AnswerLogRepository answerLogRepository) {
         this.runService = runService;
         this.questionnaireRepository = questionnaireRepository;
         this.referenceResultRepository = referenceResultRepository;
+        this.answerLogRepository = answerLogRepository;
     }
 
     @GetMapping("/categories")
-    public String showCategories(Model model) {
+    public String showCategories(
+            @RequestParam(name = "mode", required = false) String mode,
+            Model model
+    ) {
+        System.out.println(mode);
+        if (mode == null || mode.isBlank()) {
+            mode = "EDUCATIONAL";
+        }
+
         List<Questionnaire> questionnaires = questionnaireRepository.findAllWithQuestions();
         model.addAttribute("questionnaires", questionnaires);
+        model.addAttribute("mode", mode);
+
         return "questionnaire/categories";
     }
 
     @GetMapping("/start")
-    public String startQuestionnaire(@RequestParam("questionnaireId") UUID questionnaireId) {
-
-        ReferenceResult ref = runService.getOrCreateRun(questionnaireId);
-
+    public String startQuestionnaire(
+            @RequestParam("questionnaireId") UUID questionnaireId,
+            @RequestParam(name = "mode", required = false) String mode
+    ) {
+        System.out.println(mode);
+        if (mode == null || mode.isBlank()) {
+            mode = "EDUCATIONAL";
+        }
+        ReferenceResult ref = runService.getOrCreateRun(questionnaireId, mode);
         return "redirect:/questionnaire/test?referenceResultId=" + ref.getId();
     }
 
@@ -97,6 +114,7 @@ public class QuestionnaireRunController {
         if (outcomeCode != null && !outcomeCode.isBlank()) {
             return "redirect:/questionnaire/result?referenceResultId=" + ref.getId();
         }
+
         return "redirect:/questionnaire/test?referenceResultId=" + ref.getId();
     }
 
@@ -115,7 +133,11 @@ public class QuestionnaireRunController {
 
         return "questionnaire/result";
     }
-
+    @PostMapping("/admin/{id}/reset-logs")
+    public String resetLogs(@PathVariable UUID id) {
+        answerLogRepository.deleteByAnswer_Question_Questionnaire_Id(id);
+        return "redirect:/edit/questionnaire/" + id;
+    }
     @PostMapping("/cancel")
     public String cancelRun(@RequestParam("referenceResultId") UUID refId) {
         ReferenceResult ref = referenceResultRepository.findById(refId)

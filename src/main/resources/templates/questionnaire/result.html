@@ -4,37 +4,260 @@
     <meta charset="UTF-8">
     <title>Questionnaire Result</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-red: #EF3A3A;
+            --brand-dark-red: #D12C2C;
+            --bg-light: #F5F7FA;
+            --text-main: #222;
+            --text-muted: #6c757d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        .app-header {
+            background-color: var(--brand-red);
+            color: #fff;
+            padding: 0.75rem 1rem;
+        }
+
+        .app-header .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .app-header .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #fff;
+            color: var(--brand-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .app-header small {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .main-wrapper {
+            max-width: 960px;
+            margin: 2.5rem auto;
+            padding: 0 1rem;
+        }
+
+        .card-result {
+            background-color: #fff;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            padding: 2rem 2.25rem;
+        }
+
+        .result-header {
+            margin-bottom: 1.75rem;
+        }
+
+        .result-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .result-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .outcome-card {
+            border-radius: 14px;
+            border: 1px solid #ffe1e1;
+            background: linear-gradient(135deg, #fff5f5, #ffffff);
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .outcome-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--brand-red);
+            margin-bottom: 0.3rem;
+        }
+
+        .outcome-desc {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .answers-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .answers-table-wrapper {
+            border-radius: 14px;
+            border: 1px solid #e4e4e4;
+            overflow: hidden;
+            background-color: #fff;
+        }
+
+        table.answers-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .answers-table thead {
+            background-color: #f9fafb;
+        }
+
+        .answers-table th,
+        .answers-table td {
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid #ececec;
+            vertical-align: top;
+        }
+
+        .answers-table th {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .answers-table tbody tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        .answers-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .btn-home {
+            border-radius: 999px;
+            padding: 0.6rem 1.6rem;
+            font-size: 0.92rem;
+            border: 1px solid var(--brand-red);
+            background-color: #fff;
+            color: var(--brand-red);
+            font-weight: 500;
+        }
+
+        .btn-home:hover {
+            background-color: #fff5f5;
+        }
+
+        .footer-actions {
+            margin-top: 1.75rem;
+            text-align: center;
+        }
+
+        @media (max-width: 576px) {
+            .card-result {
+                padding: 1.5rem 1.25rem;
+            }
+
+            .answers-table th,
+            .answers-table td {
+                padding: 0.5rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
 </head>
 <body>
-<div>
-    <h1>Questionnaire Result</h1>
-
-    <div th:if="${outcome != null}">
-        <h2 th:text="${outcome.label}">Outcome label</h2>
-        <p th:text="${outcome.descriptions}">Outcome description</p>
+<header class="app-header">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <div class="brand">
+            <div class="brand-icon">
+                <span class="bi bi-heart-pulse-fill"></span>
+            </div>
+            <div>
+                <span>Welsh Blood Service</span>
+                <small>Questionnaire Service</small>
+            </div>
+        </div>
     </div>
+</header>
 
-    <h3>Your answers</h3>
-    <table th:if="${answerLogs != null}">
-        <thead>
-        <tr>
-            <th>#</th>
-            <th>Question</th>
-            <th>Your answer</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="row, iter : ${answerLogs}">
-            <td th:text="${iter.index + 1}">1</td>
-            <td th:text="${row.questionText}">Question text</td>
-            <td th:text="${row.answerText}">Answer text</td>
-        </tr>
-        </tbody>
-    </table>
+<main class="main-wrapper">
+    <div class="card-result">
+        <div class="result-header">
+            <h1 class="result-title">Questionnaire Result</h1>
+            <p class="result-subtitle">
+                Summary of your clinical screening questionnaire.
+            </p>
+        </div>
 
-    <form th:action="@{${homeUrl}}" method="get">
-        <button type="submit">Back to home</button>
-    </form>
-</div>
+
+        <div th:if="${outcome != null}" class="outcome-card">
+            <div class="outcome-label" th:text="${outcome.label}">
+                Outcome label
+            </div>
+            <p class="outcome-desc" th:text="${outcome.descriptions}">
+                Outcome description
+            </p>
+        </div>
+
+
+        <section>
+            <h3 class="answers-title">Your answers</h3>
+
+            <div class="answers-table-wrapper" th:if="${answerLogs != null}">
+                <table class="answers-table">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Question</th>
+                        <th>Your answer</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="row, iter : ${answerLogs}">
+                        <td th:text="${iter.index + 1}">1</td>
+                        <td th:text="${row.questionText}">Question text</td>
+                        <td th:text="${row.answerText}">Answer text</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <div class="footer-actions">
+            <form th:action="@{${homeUrl}}" method="get" class="d-inline-block">
+                <button type="submit" class="btn-home">
+                    Back to home
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

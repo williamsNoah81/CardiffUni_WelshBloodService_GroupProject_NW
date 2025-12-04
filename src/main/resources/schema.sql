@@ -1,4 +1,6 @@
 
+create database if not exists wbs_schema;
+use wbs_schema;
 create table if not exists roles (
      id int PRIMARY KEY,
      name VARCHAR(50) NOT NULL
@@ -81,6 +83,7 @@ create table if not exists reference_results (
      id UUID primary key,
      reference_code VARCHAR(50) NOT NULL,
      questionnaire_id UUID NOT NULL,
+     test_type VARCHAR(50) NOT NULL,
      outcome_code VARCHAR(50) NOT NULL,
      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
