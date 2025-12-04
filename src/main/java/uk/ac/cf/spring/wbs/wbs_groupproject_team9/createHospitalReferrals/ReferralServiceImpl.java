@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.wbs.wbs_groupproject_team9.referrals;
+package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals;
 
 import org.springframework.stereotype.Service;
 
@@ -15,7 +15,13 @@ public class ReferralServiceImpl implements ReferralService {
     }
 
     public void save(Referral referral) {
-        referralRepository.save(referral);
+        //If the hospital is new, the function would be saved
+        //if it already exists, it will be updated
+        if (referralRepository.isNew(referral)) {
+            referralRepository.saveNew(referral);
+        } else {
+            referralRepository.update(referral);
+        }
     }
 
     public Referral getReferral(String hospital) { return referralRepository.getReferral(hospital);
@@ -25,7 +31,8 @@ public class ReferralServiceImpl implements ReferralService {
         return referralRepository.getAllReferrals();
     }
 
-    public void saveCode(Referral referral) {
+    public void saveReferral(Referral referral) {
+        //generates a code before saving referral
         String refCode = generateCode();
         referral.setCode(refCode);
         save(referral);
@@ -34,6 +41,8 @@ public class ReferralServiceImpl implements ReferralService {
     public String generateCode (){
         StringBuilder code = new StringBuilder();
         Random rand = new Random();
+        //String that contain all lower and upper case letters,
+        //that can be chosen randomly from
         String letters = "abcdefghijklmnopqrstuvwxyz";
         String upperLetters = letters.toUpperCase();
         String refCode = "";

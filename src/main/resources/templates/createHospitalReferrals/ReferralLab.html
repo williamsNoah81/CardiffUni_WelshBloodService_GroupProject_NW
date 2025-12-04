@@ -219,7 +219,7 @@
 
             <!-- 1. Hospital Selection and Generation -->
             <div class="row g-3 mb-4 align-items-center">
-                <form th:action="@{/lab/referral}" method="post" th:object="${thisRef}">
+                <form th:action="@{/lab/generate}" method="post" th:object="${thisRef}">
                 <!-- Dropdown Menu -->
                 <div class="col-12 col-lg-8">
                         <select th:field="*{hospital}" id="hospital-select" class="form-select form-select-lg" aria-label="Choose Hospital">
