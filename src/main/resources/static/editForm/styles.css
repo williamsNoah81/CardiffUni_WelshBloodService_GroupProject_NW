@@ -3,7 +3,7 @@ body {
     background: #f3f3f3;
 }
 .brand-header{
-    background: linear-gradient(160deg, #FF2E2E 55%, #8B0000 100%);
+    background: #FF2E2E;
     color: white;
     text-align: center;
     padding: 60px 20px 100px 20px;

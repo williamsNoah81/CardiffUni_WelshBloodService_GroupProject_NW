@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Admin - Manage Staff</title>
+
+    <!-- New CSS includes for header/layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" th:href="@{/styles/main.css}">
+    <link rel="stylesheet" th:href="@{/hospitalAdmin/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="page-content-overlap">
+
+    <!-- First container, for creating staff accounts -->
+    <div class="container">
+        <header class="section-header">
+            <label class="section-heading">Create Staff Account</label>
+        </header>
+        <div class="alert alert-danger" role="alert" th:if="${errorMessage}">
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <form th:action="@{/hospital-admin/add}" th:object="${staffForm}" method="post">
+            <div class="form-row">
+                <div class="input-group">
+                    <label class="input-label">First Name</label>
+                    <input type="text" th:field="*{firstName}" class="Input" placeholder="e.g. Jane">
+                    <span class="text-danger" style="color: red; font-size: 0.9em;"
+                          th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Last Name</label>
+                    <input type="text" th:field="*{lastName}" class="Input" placeholder="e.g. Doe">
+                    <span class="text-danger" style="color: red; font-size: 0.9em;"
+                          th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group email">
+                    <label class="input-label">Email Address</label>
+                    <input type="email" th:field="*{email}" class="Input" placeholder="e.g. jane.doe@wbs.wales" >
+                    <span class="text-danger" style="color: red; font-size: 0.9em;"
+                          th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </div>
+                <div class="input-group Role">
+                    <label class="input-label">Role</label>
+                    <select th:field="*{role}" class="Input">
+                        <option value="HOSPITAL_USER">Hospital Staff</option>
+                        <option value="HOSPITAL_ADMIN">Hospital Admin</option>
+                    </select>
+                    <span class="text-danger" style="color: red; font-size: 0.9em;"
+                          th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></span>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button type="submit" class="save-btn">Create Account</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Successful creation of staff account -->
+    <div class="container" th:if="${createdUser != null}">
+        <div class="alert alert-success" role="alert">
+            <h4 class="alert-title" th:text="${alertTitle != null ? alertTitle : 'Staff Member Created!'}">Staff Member Created!</h4>
+            <p>
+                Email:
+                <span th:text="${createdEmail}">Email</span><br>
+
+                <span th:if="${createdPassword != null}">
+                    <strong>IMPORTANT:</strong> Copy this password now. It cannot be viewed again.<br>
+                    Password: <span class="alert-password" th:text="${createdPassword}"></span>
+                </span>
+
+                <span th:if="${successMessage != null}" th:text="${successMessage}"></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Second container, for viewing staffs accounts -->
+    <div class="container existing-staff-container">
+        <header class="section-header">
+            <label class="section-heading">Existing Staff</label>
+        </header>
+
+        <div class="staff-list">
+            <!-- For each staff member in the list -->
+            <div class="staff-card" th:each="staffMember : ${staffList}">
+                <div class="staff-info">
+                    <span class="staff-name" th:text="${staffMember.firstName + ' ' + staffMember.lastName}">Name</span>
+                    <span class="staff-email" th:text="${staffMember.email}">Email</span>
+                    <small class="role" th:text="${staffMember.role}">Role</small>
+                </div>
+                <div class="staff-actions">
+                    <!-- Button for editing staff details, and passing through their data -->
+                    <button class="edit-button"
+                            th:data-id="${staffMember.id}"
+                            th:data-firstname="${staffMember.firstName}"
+                            th:data-lastname="${staffMember.lastName}"
+                            th:data-email="${staffMember.email}"
+                            onclick="openEditModal(this)">
+                        Edit
+                    </button>
+                    <!-- Button for deleting staff member -->
+                    <form th:action="@{/hospital-admin/delete}" method="post" style="display:inline;">
+                        <input type="hidden" name="email" th:value="${staffMember.email}" />
+                        <button type="submit" class="delete-button"
+                                onclick="return confirm('Are you sure you want to remove this staff member?');">
+                            Remove
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Of there isnt any staff for that hospital -->
+            <div th:if="${#lists.isEmpty(staffList)}">
+                <p>No staff members found for your hospital.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for editing staff data -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            <h2 class="section-heading edit-modal-heading">Edit Staff Member</h2>
+
+            <form th:action="@{/hospital-admin/edit}" th:object="${editForm}" method="post">
+                <!-- Display first and second name -->
+                <input type="hidden" id="edit-id" th:field="*{id}">
+
+                <!-- Display first and second name -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label class="input-label">First Name</label>
+                        <input type="text" id="edit-firstName" th:field="*{firstName}" class="Input">
+                        <span class="text-danger" style="color: red; font-size: 0.9em;"
+                              th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Last Name</label>
+                        <input type="text" id="edit-lastName" th:field="*{lastName}" class="Input">
+                        <span class="text-danger" style="color: red; font-size: 0.9em;"
+                              th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+                    </div>
+                </div>
+
+                <!-- Display email address -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label class="input-label">Email Address</label>
+                        <input type="email" id="edit-email" th:field="*{email}" class="Input">
+                        <span class="text-danger" style="color: red; font-size: 0.9em;"
+                              th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                    </div>
+                </div>
+
+                <!-- Display Reset password -->
+                <div class="reset-password-row">
+                    <label class="input-label">
+                        <input type="checkbox" th:field="*{resetPassword}" class="reset-checkbox">
+                        Reset Password (generates a new one)
+                    </label>
+                </div>
+
+                <!-- Display save and cancel button -->
+                <div class="modal-footer">
+                    <button type="button" class="cancel-button" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- flag to tell JS to open modal when needed -->
+    <div id="showEditModalFlag" th:if="${showEditModal}" style="display:none;"></div>
+
+</div>
+
+<script th:src="@{/hospitalAdmin/staff.js}"></script>
+</body>
+</html>
