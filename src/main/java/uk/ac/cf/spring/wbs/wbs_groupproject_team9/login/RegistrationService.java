@@ -21,8 +21,8 @@ public class RegistrationService {
         if ("LAB".equals(form.getRole())) {
             dbRole = "LAB_WORKER";
             refCode = null;
-        } else if ("HOSPITAL".equals(form.getRole())) {
-            dbRole = "HOSPITAL_USER";
+        } else if ("ADMIN".equals(form.getRole())) {
+            dbRole = "HOSPITAL_ADMIN";
             refCode = form.getHospitalRefCode();
         }
         userRepository.registerUser(form.getFirstName(), form.getLastName(), form.getEmail(), encodedPass, dbRole, refCode);

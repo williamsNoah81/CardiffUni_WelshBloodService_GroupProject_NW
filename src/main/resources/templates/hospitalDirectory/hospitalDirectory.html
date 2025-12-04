@@ -314,7 +314,7 @@
         <div class="container mt-4 mb-2" style="position: relative; z-index: 2;">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
-                    <a href="#" class="back-link"><i class="fas fa-arrow-left me-2"></i> Back to Dashboard</a>
+                    <a href="/home/lab" class="back-link"><i class="fas fa-arrow-left me-2"></i> Back to Dashboard</a>
                     <div class="text-center page-header-text mt-0">
                         <h2>Hospital Directory</h2>
                         <p class="mb-0 opacity-90">Manage registered hospitals and referral codes</p>
@@ -339,7 +339,7 @@
                 </form>
             </div>
             <div class="col-md-6 text-md-end">
-                <a href="#"  class="btn-add-hospital">
+                <a href="/lab/referral"  class="btn-add-hospital">
                     <i class="fas fa-plus"></i> Add New Hospital
                 </a>
             </div>
@@ -371,9 +371,9 @@
                         </td>
 
                         <td>
-                <span class="referral-code-badge" th:text="${hospital.code}">
-                    CODE
-                </span>
+                            <span class="referral-code-badge" th:text="${hospital.code}">
+                                CODE
+                            </span>
                         </td>
 
                         <td class="text-end">

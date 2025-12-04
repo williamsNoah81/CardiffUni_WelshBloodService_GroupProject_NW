@@ -7,9 +7,9 @@ import java.util.List;
 @Service
 public class HdServiceImpl implements HdService {
 
-    private final HdRespository hdRespository;
+    private final HdRepository hdRespository;
 
-    public HdServiceImpl(HdRespository hdRespository) {
+    public HdServiceImpl(HdRepository hdRespository) {
         this.hdRespository = hdRespository;
     }
 

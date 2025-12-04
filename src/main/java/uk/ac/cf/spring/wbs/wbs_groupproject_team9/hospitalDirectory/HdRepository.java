@@ -8,11 +8,11 @@ import java.util.List;
 import java.util.UUID;
 
 @Repository
-public interface HdRespository extends ListCrudRepository<HdEntity, UUID> {
+public interface HdRepository extends ListCrudRepository<HdEntity, UUID> {
 
 
     @Query("""
-        SELECT 
+        SELECT
             name as name,
             reference_code as code
             from wbs_schema.hospitals

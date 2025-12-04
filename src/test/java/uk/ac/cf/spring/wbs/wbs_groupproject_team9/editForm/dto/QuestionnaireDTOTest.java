@@ -18,11 +18,12 @@ public class QuestionnaireDTOTest {
 
     @BeforeEach
     public void setUp() {
-        // Build validator used for testing
+        // Set up validator for the tests
         ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
         validator = factory.getValidator();
     }
 
+    // Pass, checks that valid data passes validation
     @Test
     public void ValidData() {
         // Create a valid questionnaire
