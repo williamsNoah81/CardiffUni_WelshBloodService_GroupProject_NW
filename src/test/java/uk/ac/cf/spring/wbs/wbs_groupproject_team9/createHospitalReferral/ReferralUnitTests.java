@@ -28,6 +28,11 @@ public class ReferralUnitTests {
         assertTrue(ref.getCode().matches("[a-zA-Z0-9]{6}"));
     }
 
-
+    @Test
+    public void shouldSaveHospital(){
+        Referral ref = new Referral("h","a");
+        refRepo.saveNew(ref);
+        assertTrue(refRepo.getAllReferrals().contains(ref));
+    }
 
 }
