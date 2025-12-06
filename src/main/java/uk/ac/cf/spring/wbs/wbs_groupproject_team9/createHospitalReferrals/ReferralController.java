@@ -1,6 +1,9 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals;
 
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -9,11 +12,17 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.QuestionnaireController;
 
 import java.util.List;
 
+@Slf4j
 @Controller
 public class ReferralController {
+
+    // Create logger
+    private static final Logger logging = LoggerFactory.getLogger(ReferralController.class);
+
 
     private final ReferralService referralService;
 
@@ -39,6 +48,8 @@ public class ReferralController {
             );
             //code is generated within .saveReferral()
             referralService.saveReferral(newReferral);
+            logging.info("A new hospital, '{}' , has been referred", referral.getHospital());
+            logging.info("The code, '{}' has been generated for '{}' during creation", referral.getCode(), referral.getHospital());
             mav = new ModelAndView("redirect:/lab/hospitalDirectory");
         }
         return mav;
@@ -54,7 +65,6 @@ public class ReferralController {
         } else {
             code = "";
         }
-        System.out.println(code);
         mav.addObject("code", code);
 
         List<Referral> referrals = referralService.getAllReferrals();
@@ -73,6 +83,7 @@ public class ReferralController {
             Referral ref = referralService.getReferral(hospitalName);
             if (ref.getCode() == null) {
                 referralService.saveReferral(ref);
+                logging.info("The code, '{}' has been generated for '{}'", ref.getCode(), ref.getHospital());
             }
             return new ModelAndView("redirect:/lab/generate?hospital=" + hospitalName);
         }
