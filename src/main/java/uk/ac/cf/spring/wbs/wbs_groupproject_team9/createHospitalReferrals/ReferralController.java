@@ -30,6 +30,8 @@ public class ReferralController {
 
     @GetMapping("/lab/referral")
     public ModelAndView createReferral() {
+        //gets the page to add a new hospital
+
         ModelAndView mav = new ModelAndView("createHospitalReferrals/CreateHospital");
         mav.addObject("referral", new Referral());
         return  mav;
@@ -39,7 +41,10 @@ public class ReferralController {
     public ModelAndView createReferral(@Valid @ModelAttribute Referral referral,
                                        BindingResult bindingResult,
                                        Model model) {
+        //posts new hospital to database
+
         ModelAndView mav;
+        //checks if there are errors in the name before adding to database
         if (bindingResult.hasErrors()) {
             mav = new ModelAndView("createHospitalReferrals/CreateHospital", model.asMap());
         } else {
@@ -57,6 +62,9 @@ public class ReferralController {
 
     @GetMapping({"/lab/generate"})
     public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
+        //Initial page made for generating codes, no longer in use
+        //Could be deleted in the future, but will be used for analysis
+
         ModelAndView mav = new ModelAndView("createHospitalReferrals/ReferralLab");
         String code;
         System.out.println("hospital: " + thisHospital);
@@ -75,6 +83,9 @@ public class ReferralController {
 
     @PostMapping({"lab/generate"})
     public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral) {
+        //Initial page made for generating codes, no longer in use
+        //Could be deleted in the future, but will be used for analysis
+
         String hospitalName = referral.getHospital();
         System.out.println("hospitalName: " + hospitalName);
         if(hospitalName == null || hospitalName.equals("Choose")) {
