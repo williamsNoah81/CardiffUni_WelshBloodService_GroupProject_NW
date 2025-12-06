@@ -4,12 +4,15 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.Referral;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -21,7 +24,7 @@ public class ReferralFullTests {
     private MockMvc mvc;
 
     @Test
-    @WithMockUser
+    @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGetHospitals() throws Exception {
         MvcResult result = mvc
                 .perform(get("/lab/generate"))
@@ -34,5 +37,30 @@ public class ReferralFullTests {
         assertTrue(content.contains("Hospital 1</option>"));
         assertTrue(content.contains("Hospital 2</option>"));
         assertTrue(content.contains("Hospital 3</option>"));
+    }
+
+    @Test
+    @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
+    public void shouldSaveHospital() throws Exception {
+
+        String hospitalName = "Test Hospital";
+
+        MvcResult when = mvc
+                .perform(post("/lab/referral")
+                        .param("hospital", hospitalName)
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED))
+                .andDo(print())
+                .andExpect(status().is3xxRedirection())
+                .andReturn();
+
+        MvcResult result = mvc
+                .perform(get("/lab/hospitalDirectory"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String content = result.getResponse().getContentAsString();
+
+        assertTrue(content.contains("Test Hospital</div>"));
     }
 }
