@@ -92,7 +92,7 @@ public class ReferralController {
             return new ModelAndView("redirect:/lab/generate");
         } else {
             Referral ref = referralService.getReferral(hospitalName);
-            if (ref.getCode() == null) {
+            if (ref.getCode().isEmpty()) {
                 referralService.saveReferral(ref);
                 logging.info("The code, '{}' has been generated for '{}'", ref.getCode(), ref.getHospital());
             }
