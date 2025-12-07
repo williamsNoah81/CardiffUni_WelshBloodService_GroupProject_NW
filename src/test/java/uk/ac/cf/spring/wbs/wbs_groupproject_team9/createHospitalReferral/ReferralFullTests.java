@@ -25,6 +25,7 @@ public class ReferralFullTests {
     @Autowired
     private MockMvc mvc;
 
+    //checks that the generate code page can get the hospitals from the database
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGetHospitals() throws Exception {
@@ -41,6 +42,7 @@ public class ReferralFullTests {
         assertTrue(content.contains("Hospital 3</option>"));
     }
 
+    // checks that the referral page can save a new hospital
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldSaveHospital() throws Exception {
@@ -66,6 +68,7 @@ public class ReferralFullTests {
         assertTrue(content.contains("Test Hospital</div>"));
     }
 
+    // checks the getting of the create hospital page
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGetCreateHospitalPage() throws Exception {

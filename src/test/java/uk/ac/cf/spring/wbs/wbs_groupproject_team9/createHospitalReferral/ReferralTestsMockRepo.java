@@ -34,6 +34,7 @@ public class ReferralTestsMockRepo {
     @MockitoBean
     private ReferralRepository refRepository;
 
+    //gets one hospital from generate page
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGetOneHospital() throws Exception {
@@ -53,6 +54,7 @@ public class ReferralTestsMockRepo {
         assertTrue(content.contains("h</option>"));
     }
 
+    //gets two hospitals from generate page
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGetMultipleHospitals() throws Exception {

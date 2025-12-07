@@ -18,10 +18,13 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.BDDMockito.willAnswer;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 
@@ -36,6 +39,7 @@ public class ReferralTestsMockService {
     @MockitoBean
     private ReferralService referralService;
 
+    //checks if the generate page can show a hospital
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldShowHospital() throws Exception {
@@ -56,6 +60,7 @@ public class ReferralTestsMockService {
         assertTrue(content.contains("Another Hospital</option>"));
     }
 
+    //checks if the generate page can set the code of a hospital
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGenerateCode() throws Exception {
@@ -66,7 +71,13 @@ public class ReferralTestsMockService {
 
         given(referralService.getAllReferrals()).willReturn(refs);
         given(referralService.getReferral(ref.getHospital())).willReturn(ref);
-        given(referralService.generateCode()).willReturn("123456");
+
+        //makes sure that when the hospital is saved, the code is set to 123456
+        willAnswer(invocation -> {
+            Referral passedRef = invocation.getArgument(0);
+            passedRef.setCode("123456");
+            return null;
+        }).given(referralService).saveReferral(any(Referral.class));
 
         MvcResult when = mvc
                 .perform(post("/lab/generate")
@@ -74,17 +85,17 @@ public class ReferralTestsMockService {
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/lab/generate?hospital=Test Hospital"))
                 .andReturn();
 
         MvcResult result = mvc
-                .perform(get("/lab/hospitalDirectory"))
+                .perform(get("/lab/generate").param("hospital", hospitalName))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
 
         String content = result.getResponse().getContentAsString();
 
-        assertTrue(content.contains("Test Hospital</div>"));
-        assertTrue(content.contains("123456</span>"));
+        assertTrue(content.contains("123456</textarea>"));
     }
 }

@@ -7,10 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.QuestionnaireController;
 
@@ -18,6 +15,7 @@ import java.util.List;
 
 @Slf4j
 @Controller
+@RequestMapping("/lab")
 public class ReferralController {
 
     // Create logger
@@ -28,7 +26,7 @@ public class ReferralController {
 
     public ReferralController(ReferralService referralService) {this.referralService = referralService;}
 
-    @GetMapping("/lab/referral")
+    @GetMapping("/referral")
     public ModelAndView createReferral() {
         //gets the page to add a new hospital
 
@@ -37,7 +35,7 @@ public class ReferralController {
         return  mav;
     }
 
-    @PostMapping("lab/referral")
+    @PostMapping("/referral")
     public ModelAndView createReferral(@Valid @ModelAttribute Referral referral,
                                        BindingResult bindingResult,
                                        Model model) {
@@ -60,7 +58,7 @@ public class ReferralController {
         return mav;
     }
 
-    @GetMapping({"/lab/generate"})
+    @GetMapping({"/generate"})
     public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
         //Initial page made for generating codes, no longer in use
         //Could be deleted in the future, but will be used for analysis
@@ -81,13 +79,13 @@ public class ReferralController {
         return mav;
     }
 
-    @PostMapping({"lab/generate"})
+    @PostMapping({"/generate"})
     public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral) {
         //Initial page made for generating codes, no longer in use
         //Could be deleted in the future, but will be used for analysis
 
         String hospitalName = referral.getHospital();
-        System.out.println("hospitalName: " + hospitalName);
+        logging.info("hospitalName: {}", hospitalName);
         if(hospitalName == null || hospitalName.equals("Choose")) {
             return new ModelAndView("redirect:/lab/generate");
         } else {

@@ -21,7 +21,7 @@ public class ReferralUnitTests {
     @Autowired
     private ReferralRepository refRepo;
 
-
+    //tests the generate code function
     @Test
     public void shouldGenerateCode(){
         Referral ref = new Referral("h","a");
@@ -29,11 +29,19 @@ public class ReferralUnitTests {
         assertTrue(ref.getCode().matches("[a-zA-Z0-9]{6}"));
     }
 
+    //tests the save new hospital function
     @Test
     public void shouldSaveHospital(){
         Referral ref = new Referral("h","a");
         refRepo.saveNew(ref);
         assertTrue(refRepo.getAllReferrals().contains(ref));
+    }
+
+    //tests the get hospital/referral function
+    @Test
+    public void shouldGetHospital(){
+        Referral ref = refRepo.getReferral("Hospital 1");
+        assertEquals("Hospital 1", ref.getHospital());
     }
 
 }
