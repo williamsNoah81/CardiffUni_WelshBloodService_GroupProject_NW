@@ -16,7 +16,6 @@ import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.Referr
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
@@ -74,8 +73,8 @@ public class ReferralTestsMockService {
 
         //makes sure that when the hospital is saved, the code is set to 123456
         willAnswer(invocation -> {
-            Referral passedRef = invocation.getArgument(0);
-            passedRef.setCode("123456");
+            Referral thisRef = invocation.getArgument(0);
+            thisRef.setCode("123456");
             return null;
         }).given(referralService).saveReferral(any(Referral.class));
 
