@@ -1,6 +1,4 @@
 
-create database if not exists wbs_schema;
-use wbs_schema;
 create table if not exists roles (
      id int PRIMARY KEY,
      name VARCHAR(50) NOT NULL

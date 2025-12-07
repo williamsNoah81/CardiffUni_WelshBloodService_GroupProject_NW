@@ -34,7 +34,6 @@ public class QuestionnaireRunController {
             @RequestParam(name = "mode", required = false) String mode,
             Model model
     ) {
-        System.out.println(mode);
         if (mode == null || mode.isBlank()) {
             mode = "EDUCATIONAL";
         }
@@ -51,7 +50,6 @@ public class QuestionnaireRunController {
             @RequestParam("questionnaireId") UUID questionnaireId,
             @RequestParam(name = "mode", required = false) String mode
     ) {
-        System.out.println(mode);
         if (mode == null || mode.isBlank()) {
             mode = "EDUCATIONAL";
         }

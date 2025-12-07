@@ -1,7 +1,7 @@
 -- ==========================================
 -- 1. CLEAR EXISTING DATA (Optional, for clean state)
 -- ==========================================
--- DELETE FROM answer_logs;
+-- DELETE FROM answer_logs；
 -- DELETE FROM reference_results;
 -- DELETE FROM answers;
 -- DELETE FROM questions;
