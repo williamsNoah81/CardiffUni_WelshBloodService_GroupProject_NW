@@ -75,11 +75,11 @@ create table if not exists answers (
        foreign key (outcome_code) references outcomes(code)
 );
 
-
-
 create table if not exists reference_results (
      id UUID primary key,
      reference_code VARCHAR(50) NOT NULL,
+     referencer UUID not null,
+     isEducational boolean not null,
      questionnaire_id UUID NOT NULL,
      test_type VARCHAR(50) NOT NULL,
      outcome_code VARCHAR(50) NOT NULL,
@@ -92,7 +92,10 @@ create table if not exists reference_results (
          foreign key (questionnaire_id) references questionnaire(id),
 
      constraint fk_refresults_outcome
-         foreign key (outcome_code) references outcomes(code)
+         foreign key (outcome_code) references outcomes(code),
+
+     constraint fk_refresults_referencer
+         foreign key (referencer) references users(id)
 );
 
 create table if not exists answer_logs (
@@ -111,3 +114,4 @@ create table if not exists answer_logs (
      constraint fk_answerlogs_answer
          foreign key (answer_id) references answers(id)
 );
+

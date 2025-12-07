@@ -18,6 +18,10 @@
         body {
             font-family: 'Poppins', sans-serif;
             overflow-x: hidden;
+            background-color: #FFF5F5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
 
@@ -37,7 +41,7 @@
             left: -10%;
             width: 120%;
             height: 120px;
-            background-color: white;
+            background-color: #FFF5F5;
             border-radius: 50%;
             z-index: 1;
         }
@@ -83,7 +87,7 @@
         }
 
         .quiz-section {
-            background-color: white;
+            background-color: #FFF5F5;
             text-align: center;
             padding: 4rem 1rem 6rem 1rem;
             position: relative;
@@ -128,6 +132,8 @@
             display: flex;
             overflow: hidden;
             z-index: 1;
+
+            flex: 1;
         }
 
         .image-side {
@@ -187,6 +193,101 @@
             background-color: #f0f0f0;
         }
 
+        /* --- Section Labels --- */
+        .section-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #888;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--brand-red);
+            padding-left: 12px;
+        }
+
+        /* --- Cards --- */
+        .action-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        /* Red top accent bar on hover */
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--brand-red);
+            transition: height 0.3s ease;
+        }
+
+        .action-card:hover::before {
+            height: 6px;
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background-color: #FFF5F5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+            color: var(--brand-red);
+        }
+
+        .action-card:hover .icon-wrapper {
+            background-color: var(--brand-red);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .icon-wrapper i {
+            font-size: 2rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #222;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        /* Fix grid gutters */
+        .row {
+            --bs-gutter-x: 2rem;
+            --bs-gutter-y: 2rem;
+        }
+
         @media (max-width: 768px) {
             .navbar-pill {
                 flex-direction: column;
@@ -218,29 +319,42 @@
                 clip-path: none;
             }
         }
+
+        .management-section {
+            /* 30px creates the overlap, 20px adds breathing room. Total 50px. */
+            padding-top: 50px;
+            margin-bottom: 100px;
+            position: relative;
+            z-index: 1;
+        }
     </style>
 </head>
 <body>
 
-<!-- Red Header with Curve -->
-<header class="custom-header">
-    <div class="container">
-        <div class="navbar-pill">
-            <!-- Logo Section -->
-            <div class="logo-area">
-                <i class="fas fa-heart logo-icon"></i>
-                <div>
-                    <div>Gwasanaeth Gwaed Cymru</div>
-                    <div>Welsh Blood Service</div>
+    <!-- Red Header with Curve -->
+    <header class="custom-header">
+        <div class="container">
+            <nav class="navbar-pill">
+                <!-- Logo Section -->
+                <div class="logo-area">
+                    <i class="fas fa-heart logo-icon"></i>
+                    <div>
+                        <div>Gwasanaeth Gwaed Cymru</div>
+                        <div>Welsh Blood Service</div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Navigation Links -->
-            <div class="nav-links">
-                <a th:href="@{/hospital-admin}">Manage Staff</a>
-                <a href="#">Past Referrals</a>
-                <a href="#">Past Educational Referrals</a>
-            </div>
+                <!-- Navigation Links -->
+                <div class="nav-links">
+                    <!-- Hospital Admin Links -->
+                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" href="#">All Referrals</a>
+                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" href="#">All Educational Referrals</a>
+
+                    <!-- All Staff Links -->
+                    <a  th:href="@{/hospital/view-own-referrals}">My Past Referrals</a>
+                    <a  href="#">My Past Educational Referrals</a>
+                </div>
+            </nav>
         </div>
     </div>
 </header>
@@ -287,21 +401,38 @@
 
         </div>
     </div>
-</section>
+    </section>
 
-<!-- Bottom Split Section -->
-<div class="split-wrapper">
-    <!-- Left: Image -->
-    <div class="image-side"></div>
+    <section class="container management-section"  th:if="${userRole == 'HOSPITAL_ADMIN'}">
+        <!-- Hospital Management Dashboard Section -->
+        <h3 class="section-label">Hospital Management</h3>
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="action-card" onclick="console.log('Analytics')">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3 class="card-title">Create & Delete User Accounts</h3>
+                    <p class="card-desc">Visualise all the user accounts and their information, and insert new users</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <!-- Right: Red Info Box -->
-    <div class="red-side">
-        <p class="info-text">
-            If you are wanting to understand more about what makes blood samples complex click the button and learn.
-        </p>
-        <a href="#" class="btn-white">Educational Reading</a>
+
+    <!-- Bottom Split Section -->
+    <div class="split-wrapper">
+        <!-- Left: Image -->
+        <div class="image-side"></div>
+
+        <!-- Right: Red Info Box -->
+        <div class="red-side">
+            <p class="info-text">
+                If you are wanting to understand more about what makes blood samples complex click the button and learn.
+            </p>
+            <a href="#" class="btn-white">Educational Reading</a>
+        </div>
     </div>
-</div>
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

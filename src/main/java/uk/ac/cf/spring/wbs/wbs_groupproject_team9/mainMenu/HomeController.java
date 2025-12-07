@@ -1,5 +1,6 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.mainMenu;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,9 +22,18 @@ public class HomeController {
     }
 
     @GetMapping("/hospital")
-    public String hospitalHomePage(Model model) {
-        // default
+    public String hospitalHomePage(Model model, HttpSession session) {
+
+        // ---- 1. userRole ----
+        Object userRoleObj = session.getAttribute("userRole");
+        if (userRoleObj != null) {
+            model.addAttribute("userRole", userRoleObj.toString());
+            System.out.println(userRoleObj.toString());
+        }
+
+        // ---- 2. unfinished run ----
         model.addAttribute("hasUnfinishedRun", false);
+
         try {
             Optional<ReferenceResult> unfinishedOpt = runService.findFirstIncompleteRun();
 
@@ -32,13 +42,11 @@ public class HomeController {
                 model.addAttribute("hasUnfinishedRun", true);
                 model.addAttribute("unfinishedQuestionnaireName", ref.getQuestionnaire().getName());
                 model.addAttribute("unfinishedReferenceResultId", ref.getId());
-            } else {
-                model.addAttribute("hasUnfinishedRun", false);
             }
         } catch (IllegalStateException ex) {
-            // e.g. current user is LAB and has no reference_code
             model.addAttribute("hasUnfinishedRun", false);
         }
+
 
         return "/main/hospitalHome";
     }
@@ -47,4 +55,5 @@ public class HomeController {
     public String labHomePage() {
         return "/main/labHome";
     }
+
 }
