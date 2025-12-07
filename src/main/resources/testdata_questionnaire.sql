@@ -13,182 +13,189 @@
 -- 2. INSERT OUTCOMES
 -- ==========================================
 INSERT INTO outcomes (code, label, descriptions) VALUES
-                                                     ('PENDING','Pending questionnaire','This questionnaire run has not been complete yet'),
-                                                     ('END', 'End Process', 'The process is complete. No further action required.'),
-                                                     ('RCI', 'Refer to RCI', 'Please refer this sample/case to the Reference Laboratory (RCI).'),
-                                                     ('INFO_NEO', 'Neonate Info', 'ABO antigens are not fully developed on neonates, explaining dual population reactions. Re-testing at 6 months is advised.'),
-                                                     ('INFO_BMT', 'BMT Info', 'BMT/SCT patients have strict transfusion protocol which must be followed.'),
-                                                     ('ISSUE', 'Issue Unit', 'Crossmatch compatible. Unit is suitable for issue.');
-
--- ==========================================
--- 3. INSERT CATEGORIES
--- ==========================================
--- Using hardcoded UUIDs for reference in this script
-SET @CAT_ABO = UUID();
-SET @CAT_RH = UUID();
-SET @CAT_ABID = UUID();
-SET @CAT_AUTO = UUID();
-SET @CAT_XM = UUID();
+                                                     ('END', 'Process Complete', 'The process has ended successfully.'),
+                                                     ('RCI', 'Refer to RCI', 'Please refer to the Reference Centre for Investigations.'),
+                                                     ('PENDING', 'Pending', 'Questionnaire is not yet completed');
 
 INSERT INTO categories (id, name) VALUES
-                                      (@CAT_ABO, 'ABO'),
-                                      (@CAT_RH, 'Rh'),
-                                      (@CAT_ABID, 'Antibody ID'),
-                                      (@CAT_AUTO, 'Autoantibody ID'),
-                                      (@CAT_XM, 'Crossmatch');
+                                      ('11111111-1111-1111-1111-111111111111', 'ABO'),
+                                      ('22222222-2222-2222-2222-222222222222', 'Rh'),
+                                      ('33333333-3333-3333-3333-333333333333', 'Antibody ID'),
+                                      ('44444444-4444-4444-4444-444444444444', 'Autoantibody ID'),
+                                      ('55555555-5555-5555-5555-555555555555', 'Crossmatch');
 
--- ==========================================
--- 4. INSERT QUESTIONNAIRES
--- ==========================================
--- Common start statement for all
-SET @STMT = 'Review the patients record for the following: Transfusion history, BMT history, Monoclonal Antibody therapies, Pregnancies';
-
-SET @QN_ABO = UUID();
-SET @QN_RH = UUID();
-SET @QN_ABID = UUID();
-SET @QN_AUTO = UUID();
-SET @QN_XM = UUID();
-
-INSERT INTO questionnaire (id, category_id, name, start_statement) VALUES
-                                                                       (@QN_ABO, @CAT_ABO, 'ABO Discrepancy Check', @STMT),
-                                                                       (@QN_RH, @CAT_RH, 'Rh Grouping Check', @STMT),
-                                                                       (@QN_ABID, @CAT_ABID, 'Antibody Identification', @STMT),
-                                                                       (@QN_AUTO, @CAT_AUTO, 'Autoantibody Investigation', @STMT),
-                                                                       (@QN_XM, @CAT_XM, 'Crossmatch Resolution', @STMT);
-
--- ==========================================
--- 5. ABO QUESTIONS & ANSWERS
--- ==========================================
-
--- Q1
-SET @Q_ABO_1 = UUID();
-INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-    (@Q_ABO_1, @QN_ABO, 'Do you have a valid ABO?', 'Information option: Valid ABO group – no dual population reactions, accepted control result, reverse group reactions as expected.', 1);
-
--- Q2
-SET @Q_ABO_2 = UUID();
-INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-    (@Q_ABO_2, @QN_ABO, 'Has patient been transfused in last 3 months?', NULL, 2);
-
--- Q3
-SET @Q_ABO_3 = UUID();
-INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-    (@Q_ABO_3, @QN_ABO, 'Is the patient > 6 months old?', NULL, 3);
-
--- Q4
-SET @Q_ABO_4 = UUID();
-INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-    (@Q_ABO_4, @QN_ABO, 'Was the patient transfused identical ABO type? (e.g. group A to a group A)', NULL, 4);
-
--- Q5
-SET @Q_ABO_5 = UUID();
-INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-    (@Q_ABO_5, @QN_ABO, 'Has the patient received a Bone Marrow Transplant / Stem Cell Transplant?', NULL, 5);
-
--- Q6
-SET @Q_ABO_6 = UUID();
-INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-    (@Q_ABO_6, @QN_ABO, 'Is the dual population supported by the transfusion information?', NULL, 6);
-
--- Q7
-SET @Q_ABO_7 = UUID();
-INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-    (@Q_ABO_7, @QN_ABO, 'Is the dual population supported by BMT/ SCT information?', NULL, 7);
-
--- ANSWERS FOR ABO --
-
--- Q1 Answers
-INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_ABO_1, 'Yes', NULL, 'END'),
-                                                                                         (UUID(), @Q_ABO_1, 'No', @Q_ABO_2, NULL);
-
--- Q2 Answers
-INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_ABO_2, 'Yes', @Q_ABO_4, NULL),
-                                                                                         (UUID(), @Q_ABO_2, 'No', @Q_ABO_3, NULL);
-
--- Q3 Answers
-INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_ABO_3, 'Yes', @Q_ABO_4, NULL),
-                                                                                         (UUID(), @Q_ABO_3, 'No', NULL, 'INFO_NEO'); -- Outcome with Neonate Info
-
--- Q4 Answers
-INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_ABO_4, 'Yes', @Q_ABO_5, NULL),
-                                                                                         (UUID(), @Q_ABO_4, 'No', @Q_ABO_6, NULL);
-
--- Q5 Answers
-INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_ABO_5, 'Yes', @Q_ABO_7, NULL),
-                                                                                         (UUID(), @Q_ABO_5, 'No', NULL, 'RCI');
-
--- Q6 Answers
-INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_ABO_6, 'Yes', NULL, 'END'),
-                                                                                         (UUID(), @Q_ABO_6, 'No', NULL, 'RCI');
-
--- Q7 Answers
-INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_ABO_7, 'Yes', NULL, 'INFO_BMT'), -- Outcome with BMT Info
-                                                                                         (UUID(), @Q_ABO_7, 'No', NULL, 'RCI');
-
-
--- ==========================================
--- 6. Rh CATEGORY (Generated Questions)
--- ==========================================
-SET @Q_RH_1 = UUID();
-SET @Q_RH_2 = UUID();
+INSERT INTO questionnaire (id, category_id, name, start_statement, last_updated) VALUES
+    ('aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '11111111-1111-1111-1111-111111111111', 'ABO Check',
+     'Review the patients record for the following:
+     Transfusion history
+     BMT history
+     Monoclonal Antibody therapies
+     Pregnancies', CURRENT_TIMESTAMP);
 
 INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-                                                                                            (@Q_RH_1, @QN_RH, 'Does the RhD grouping match historical records?', 'Check previous LIMS records for D-type.', 1),
-                                                                                            (@Q_RH_2, @QN_RH, 'Is the patient showing a weak D reaction?', NULL, 2);
+                                                                                            ('11111111-1111-1111-1111-000000000001', 'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Do you have a valid ABO?', 'Information option: Valid ABO group – no dual population reactions, accepted control result, reverse group reactions as expected.', 1),
+                                                                                            ('11111111-1111-1111-1111-000000000002', 'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Has patient been transfused in last 3 months?', NULL, 2),
+                                                                                            ('11111111-1111-1111-1111-000000000003', 'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Is the patient > 6 months old?', NULL, 3),
+                                                                                            ('11111111-1111-1111-1111-000000000004', 'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Was the patient transfused identical ABO type? E.g. group A to a group A', NULL, 4),
+                                                                                            ('11111111-1111-1111-1111-000000000005', 'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Has the patient received a Bone Marrow Transplant/ Stem Cell Transplant?', NULL, 5),
+                                                                                            ('11111111-1111-1111-1111-000000000006', 'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Is the dual population supported by the transfusion information?', NULL, 6),
+                                                                                            ('11111111-1111-1111-1111-000000000007', 'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Is the dual population supported by BMT/ SCT information?', NULL, 7);
 
 INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_RH_1, 'Yes', NULL, 'END'),
-                                                                                         (UUID(), @Q_RH_1, 'No', @Q_RH_2, NULL),
-                                                                                         (UUID(), @Q_RH_2, 'Yes', NULL, 'RCI'),
-                                                                                         (UUID(), @Q_RH_2, 'No', NULL, 'RCI');
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000001', 'Yes', NULL, 'END'),
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000001', 'No', '11111111-1111-1111-1111-000000000002', NULL),
 
--- ==========================================
--- 7. ANTIBODY ID CATEGORY (Generated Questions)
--- ==========================================
-SET @Q_ABID_1 = UUID();
-SET @Q_ABID_2 = UUID();
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000002', 'Yes', '11111111-1111-1111-1111-000000000004', NULL),
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000002', 'No', '11111111-1111-1111-1111-000000000003', NULL),
+
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000003', 'Yes', '11111111-1111-1111-1111-000000000004', NULL),
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000003', 'No', NULL, 'END'),
+
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000004', 'Yes', '11111111-1111-1111-1111-000000000005', NULL),
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000004', 'No', '11111111-1111-1111-1111-000000000006', NULL),
+
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000005', 'Yes', '11111111-1111-1111-1111-000000000007', NULL),
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000005', 'No', NULL, 'RCI'),
+
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000006', 'Yes', NULL, 'END'),
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000006', 'No', NULL, 'RCI'),
+
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000007', 'Yes', NULL, 'END'),
+                                                                                         (UUID(), '11111111-1111-1111-1111-000000000007', 'No', NULL, 'RCI');
+
+INSERT INTO questionnaire (id, category_id, name, start_statement, last_updated) VALUES
+    ('bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '22222222-2222-2222-2222-222222222222', 'Rh Grouping',
+     'Review the patients record for the following:
+     Transfusion history
+     BMT history
+     Monoclonal Antibody therapies
+     Pregnancies', CURRENT_TIMESTAMP);
 
 INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-                                                                                            (@Q_ABID_1, @QN_ABID, 'Is the antibody screen positive?', 'Ensure controls are valid.', 1),
-                                                                                            (@Q_ABID_2, @QN_ABID, 'Can the antibody be identified using the standard panel?', NULL, 2);
+                                                                                            ('22222222-2222-2222-2222-000000000001', 'bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Are the Rh(D) control results negative?', 'Controls must be negative to validate the Rh type.', 1),
+                                                                                            ('22222222-2222-2222-2222-000000000002', 'bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Is there a discrepancy between current and historical Rh type?', NULL, 2),
+                                                                                            ('22222222-2222-2222-2222-000000000003', 'bbbb2222-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Does the patient have a history of Anti-D?', NULL, 3);
 
 INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_ABID_1, 'Yes', @Q_ABID_2, NULL),
-                                                                                         (UUID(), @Q_ABID_1, 'No', NULL, 'END'),
-                                                                                         (UUID(), @Q_ABID_2, 'Yes', NULL, 'END'),
-                                                                                         (UUID(), @Q_ABID_2, 'No', NULL, 'RCI');
+                                                                                         (UUID(), '22222222-2222-2222-2222-000000000001', 'Yes', '22222222-2222-2222-2222-000000000002', NULL),
+                                                                                         (UUID(), '22222222-2222-2222-2222-000000000001', 'No', NULL, 'RCI'),
 
--- ==========================================
--- 8. AUTOANTIBODY ID CATEGORY (Generated Questions)
--- ==========================================
-SET @Q_AUTO_1 = UUID();
+                                                                                         (UUID(), '22222222-2222-2222-2222-000000000002', 'Yes', NULL, 'RCI'),
+                                                                                         (UUID(), '22222222-2222-2222-2222-000000000002', 'No', '22222222-2222-2222-2222-000000000003', NULL),
+
+                                                                                         (UUID(), '22222222-2222-2222-2222-000000000003', 'Yes', NULL, 'RCI'),
+                                                                                         (UUID(), '22222222-2222-2222-2222-000000000003', 'No', NULL, 'END');
+
+INSERT INTO questionnaire (id, category_id, name, start_statement, last_updated) VALUES
+    ('cccc3333-cccc-cccc-cccc-cccccccccccc', '33333333-3333-3333-3333-333333333333', 'Antibody Identification',
+     'Review the patients record for the following:
+     Transfusion history
+     BMT history
+     Monoclonal Antibody therapies
+     Pregnancies', CURRENT_TIMESTAMP);
 
 INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-    (@Q_AUTO_1, @QN_AUTO, 'Is the Direct Antiglobulin Test (DAT) positive?', 'Check for auto-agglutination.', 1);
+                                                                                            ('33333333-3333-3333-3333-000000000001', 'cccc3333-cccc-cccc-cccc-cccccccccccc', 'Is the Antibody Screen Positive?', NULL, 1),
+                                                                                            ('33333333-3333-3333-3333-000000000002', 'cccc3333-cccc-cccc-cccc-cccccccccccc', 'Does the panel suggest a single alloantibody?', 'Check for clear specificity patterns.', 2),
+                                                                                            ('33333333-3333-3333-3333-000000000003', 'cccc3333-cccc-cccc-cccc-cccccccccccc', 'Is the Autocontrol Negative?', NULL, 3);
 
 INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_AUTO_1, 'Yes', NULL, 'RCI'),
-                                                                                         (UUID(), @Q_AUTO_1, 'No', NULL, 'END');
+                                                                                         (UUID(), '33333333-3333-3333-3333-000000000001', 'Yes', '33333333-3333-3333-3333-000000000002', NULL),
+                                                                                         (UUID(), '33333333-3333-3333-3333-000000000001', 'No', NULL, 'END'),
 
--- ==========================================
--- 9. CROSSMATCH CATEGORY (Generated Questions)
--- ==========================================
-SET @Q_XM_1 = UUID();
-SET @Q_XM_2 = UUID();
+                                                                                         (UUID(), '33333333-3333-3333-3333-000000000002', 'Yes', '33333333-3333-3333-3333-000000000003', NULL),
+                                                                                         (UUID(), '33333333-3333-3333-3333-000000000002', 'No', NULL, 'RCI'),
+
+                                                                                         (UUID(), '33333333-3333-3333-3333-000000000003', 'Yes', NULL, 'END'),
+                                                                                         (UUID(), '33333333-3333-3333-3333-000000000003', 'No', NULL, 'RCI');
+
+INSERT INTO questionnaire (id, category_id, name, start_statement, last_updated) VALUES
+    ('dddd4444-dddd-dddd-dddd-dddddddddddd', '44444444-4444-4444-4444-444444444444', 'Autoantibody Check',
+     'Review the patients record for the following:
+     Transfusion history
+     BMT history
+     Monoclonal Antibody therapies
+     Pregnancies', CURRENT_TIMESTAMP);
 
 INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
-                                                                                            (@Q_XM_1, @QN_XM, 'Is the crossmatch compatible at IAT phase?', NULL, 1),
-                                                                                            (@Q_XM_2, @QN_XM, 'Does the patient have a history of clinically significant antibodies?', NULL, 2);
+                                                                                            ('44444444-4444-4444-4444-000000000001', 'dddd4444-dddd-dddd-dddd-dddddddddddd', 'Is the Direct Antiglobulin Test (DAT) Positive?', NULL, 1),
+                                                                                            ('44444444-4444-4444-4444-000000000002', 'dddd4444-dddd-dddd-dddd-dddddddddddd', 'Has the patient been transfused in the last 3 months?', 'Recent transfusion may indicate alloantibodies masking as auto.', 2);
 
 INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
-                                                                                         (UUID(), @Q_XM_1, 'Yes', @Q_XM_2, NULL),
-                                                                                         (UUID(), @Q_XM_1, 'No', NULL, 'RCI'),
-                                                                                         (UUID(), @Q_XM_2, 'Yes', NULL, 'RCI'), -- Refer complex history to RCI
-                                                                                         (UUID(), @Q_XM_2, 'No', NULL, 'ISSUE');  -- Safe to issue
+                                                                                         (UUID(), '44444444-4444-4444-4444-000000000001', 'Yes', '44444444-4444-4444-4444-000000000002', NULL),
+                                                                                         (UUID(), '44444444-4444-4444-4444-000000000001', 'No', NULL, 'END'),
+
+                                                                                         (UUID(), '44444444-4444-4444-4444-000000000002', 'Yes', NULL, 'RCI'),
+                                                                                         (UUID(), '44444444-4444-4444-4444-000000000002', 'No', NULL, 'END');
+
+INSERT INTO questionnaire (id, category_id, name, start_statement, last_updated) VALUES
+    ('eeee5555-eeee-eeee-eeee-eeeeeeeeeeee', '55555555-5555-5555-5555-555555555555', 'Crossmatch',
+     'Review the patients record for the following:
+     Transfusion history
+     BMT history
+     Monoclonal Antibody therapies
+     Pregnancies', CURRENT_TIMESTAMP);
+
+INSERT INTO questions (id, questionnaire_id, question, additional_info, question_order) VALUES
+                                                                                            ('55555555-5555-5555-5555-000000000001', 'eeee5555-eeee-eeee-eeee-eeeeeeeeeeee', 'Are the donor and recipient ABO compatible?', NULL, 1),
+                                                                                            ('55555555-5555-5555-5555-000000000002', 'eeee5555-eeee-eeee-eeee-eeeeeeeeeeee', 'Is the IAT Crossmatch compatible?', 'Look for agglutination or hemolysis.', 2);
+
+INSERT INTO answers (id, question_id, answers_text, next_questions_id, outcome_code) VALUES
+                                                                                         (UUID(), '55555555-5555-5555-5555-000000000001', 'Yes', '55555555-5555-5555-5555-000000000002', NULL),
+                                                                                         (UUID(), '55555555-5555-5555-5555-000000000001', 'No', NULL, 'RCI'),
+
+                                                                                         (UUID(), '55555555-5555-5555-5555-000000000002', 'Yes', NULL, 'END'),
+                                                                                         (UUID(), '55555555-5555-5555-5555-000000000002', 'No', NULL, 'RCI');
+
+
+
+
+INSERT INTO roles (id, name) VALUES
+                                 (1, 'LAB_WORKER'),
+                                 (2, 'HOSPITAL_USER'),
+                                 (3, 'HOSPITAL_ADMIN')
+ON DUPLICATE KEY UPDATE name = name;
+
+INSERT INTO hospitals (id, name, reference_code) VALUES
+                                                     (UUID(), 'St. Mary''s Hospital', 'STM001'),
+                                                     (UUID(), 'General Cross Hospital', 'GEN002'),
+                                                     (UUID(), 'Royal Infirmary', 'ROY003');
+
+INSERT INTO users (id, first_name, last_name, email, reference_code, password, role_id) VALUES
+                                                                                            (UUID(), 'Alice', 'Admin', 'admin@stmarys.com', 'STM001', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 3),
+                                                                                            (UUID(), 'Bob', 'User', 'bob@stmarys.com', 'STM001', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 2),
+                                                                                            (UUID(), 'Carol', 'User', 'carol@gencross.com', 'GEN002', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 2),
+                                                                                            (UUID(), 'David', 'Lab', 'david@labservices.com', 'ROY003', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 1);
+
+-- Example 1: Bob completed an ABO check successfully (END)
+INSERT INTO reference_results (id, reference_code, questionnaire_id, test_type, outcome_code, created_at)
+VALUES (
+           UUID(),
+           'STM001',
+           'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+           0,               -- not educational
+           'END',
+           NOW() - INTERVAL 2 DAY
+       );
+
+-- Example 2: Carol did a check that required referral (RCI)
+INSERT INTO reference_results (id, reference_code, questionnaire_id, test_type, outcome_code, created_at)
+VALUES (
+           UUID(),
+           'GEN002',
+           'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+           0,
+           'RCI',
+           NOW() - INTERVAL 5 HOUR
+       );
+
+-- Example 3: Alice (Admin) ran an educational check
+INSERT INTO reference_results (id, reference_code, questionnaire_id, test_type, outcome_code, created_at)
+VALUES (
+           UUID(),
+           'STM001',
+           'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+           1,               -- educational
+           'END',
+           NOW()
+       );
