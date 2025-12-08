@@ -8,7 +8,10 @@
 -- DELETE FROM questionnaire;
 -- DELETE FROM categories;
 -- DELETE FROM outcomes;
-
+SHOW CREATE TABLE users;
+UPDATE users
+SET password = '$2a$10$A1Yo5M9VrsNDxvB496Xb5O9zLOk5now3Mt6uFZFPzuMZarHfdV2xa'
+WHERE email = 'bob@stmarys.com';
 -- ==========================================
 -- 2. INSERT OUTCOMES
 -- ==========================================
