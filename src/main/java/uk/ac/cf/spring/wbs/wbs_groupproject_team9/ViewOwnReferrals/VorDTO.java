@@ -12,8 +12,6 @@ public class VorDTO {
 
     private String categoryName;
 
-    private String referenceType;
-
     private String outcomeCode;
 
     private LocalDateTime createdAt;

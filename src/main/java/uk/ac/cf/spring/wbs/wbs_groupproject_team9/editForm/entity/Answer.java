@@ -30,7 +30,7 @@ public class Answer {
     private String answerText;
 
     // Where this answer takes the user
-    @Column(name = "next_questionS_id")
+    @Column(name = "next_questions_id")
     private UUID nextQuestionId;
 
     @Column(name = "outcome_code")
