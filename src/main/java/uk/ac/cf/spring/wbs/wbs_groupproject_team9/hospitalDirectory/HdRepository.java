@@ -3,6 +3,7 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.hospitalDirectory;
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.ListCrudRepository;
 import org.springframework.stereotype.Repository;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.Referral;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,9 +16,11 @@ public interface HdRepository extends ListCrudRepository<HdEntity, UUID> {
         SELECT
             name as name,
             reference_code as code
-            from wbs_schema.hospitals
+            from "hospitals"
     """)
     List<HdDTO> findAllAsDto();
+
+
 
 
 
