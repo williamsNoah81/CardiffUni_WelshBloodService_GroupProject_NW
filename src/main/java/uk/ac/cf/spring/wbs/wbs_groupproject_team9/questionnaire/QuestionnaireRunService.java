@@ -1,11 +1,14 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire;
 
+import jakarta.servlet.http.HttpSession;
+import org.springframework.data.util.BeanLookup;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.QuestionnaireRepository;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Answer;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Question;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Questionnaire;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.entity.User;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.model.AnswerLog;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.model.Outcome;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.model.ReferenceResult;
@@ -79,16 +82,16 @@ public class QuestionnaireRunService {
         return true;
     }
     @Transactional
-    public ReferenceResult getOrCreateRun(UUID questionnaireId, String testType) {
+    public ReferenceResult getOrCreateRun(UUID questionnaireId, String mode, HttpSession session) {
         Questionnaire questionnaire = loadQuestionnaire(questionnaireId);
-
+        Boolean isEducational = normalizeTestType(mode);
         // 1) Hospital identity from logged-in user (users.reference_code)
         String hospitalRefCode = currentHospitalService.getCurrentHospitalReferenceCode();
 
         // 2) Check if there is already a pending run for this hospital + questionnaire
         Optional<ReferenceResult> existing =
                 referenceResultRepository
-                        .findFirstByQuestionnaire_IdAndReferenceCodeAndOutcomeCodeAndTestType(
+                        .findFirstByQuestionnaire_IdAndReferenceCodeAndOutcomeCodeAndIsEducational(
                                 questionnaireId,
                                 hospitalRefCode,
                                 PENDING_OUTCOME_CODE,
@@ -99,12 +102,15 @@ public class QuestionnaireRunService {
             return existing.get();
         }
 
+        User user = (User) session.getAttribute("user");
+
         // 3) No pending run → create a new one
         ReferenceResult ref = new ReferenceResult();
         ref.setId(UUID.randomUUID());
+        ref.setReferencer(UUID.fromString(session.getAttribute("userId").toString()));
         ref.setQuestionnaire(questionnaire);
         ref.setReferenceCode(hospitalRefCode);
-        ref.setisEducational(isEducational);
+        ref.setIsEducational(isEducational);
         ref.setOutcomeCode(PENDING_OUTCOME_CODE);  // 🔹 mark as pending
         ref.setCreatedAt(LocalDateTime.now());
 

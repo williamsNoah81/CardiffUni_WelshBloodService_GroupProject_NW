@@ -9,9 +9,11 @@
 -- DELETE FROM categories;
 -- DELETE FROM outcomes;
 -- SHOW CREATE TABLE users;
--- UPDATE users
--- SET password = '$2a$10$A1Yo5M9VrsNDxvB496Xb5O9zLOk5now3Mt6uFZFPzuMZarHfdV2xa'
--- WHERE email = 'bob@stmarys.com';
+UPDATE users
+SET password = '$2a$10$A1Yo5M9VrsNDxvB496Xb5O9zLOk5now3Mt6uFZFPzuMZarHfdV2xa'
+WHERE email = 'bob@stmarys.com';
+
+DESC reference_results;
 -- ==========================================
 -- 2. INSERT OUTCOMES
 -- ==========================================
@@ -171,34 +173,13 @@ INSERT INTO users (id, first_name, last_name, email, reference_code, password, r
                                                                                             (UUID(), 'David', 'Lab', 'david@labservices.com', 'ROY003', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 1);
 
 -- Example 1: Bob completed an ABO check successfully (END)
-INSERT INTO reference_results (id, reference_code, questionnaire_id, isEducational, outcome_code, created_at)
+INSERT INTO reference_results (id, reference_code, referencer, questionnaire_id, is_educational, outcome_code, created_at)
 VALUES (
            UUID(),
            'STM001',
+           '2974e55e-d43c-11f0-8b3f-30138b7a200d',
            'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
            0,               -- not educational
            'END',
            NOW() - INTERVAL 2 DAY
-       );
-
--- Example 2: Carol did a check that required referral (RCI)
-INSERT INTO reference_results (id, reference_code, questionnaire_id, isEducational, outcome_code, created_at)
-VALUES (
-           UUID(),
-           'GEN002',
-           'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
-           0,
-           'RCI',
-           NOW() - INTERVAL 5 HOUR
-       );
-
--- Example 3: Alice (Admin) ran an educational check
-INSERT INTO reference_results (id, reference_code, questionnaire_id, isEducational, outcome_code, created_at)
-VALUES (
-           UUID(),
-           'STM001',
-           'aaaa1111-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
-           1,               -- educational
-           'END',
-           NOW()
        );

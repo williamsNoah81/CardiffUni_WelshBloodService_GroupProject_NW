@@ -1,8 +1,10 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.support.SessionStatus;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.QuestionnaireRepository;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Questionnaire;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.model.ReferenceResult;
@@ -33,6 +35,7 @@ public class QuestionnaireRunController {
     public String showCategories(
             @RequestParam(name = "mode", required = false) String mode,
             Model model
+
     ) {
         if (mode == null || mode.isBlank()) {
             mode = "EDUCATIONAL";
@@ -48,12 +51,12 @@ public class QuestionnaireRunController {
     @GetMapping("/start")
     public String startQuestionnaire(
             @RequestParam("questionnaireId") UUID questionnaireId,
-            @RequestParam(name = "mode", required = false) String mode
-    ) {
+            @RequestParam(name = "mode", required = false) String mode,
+            SessionStatus sessionStatus, HttpSession session) {
         if (mode == null || mode.isBlank()) {
             mode = "EDUCATIONAL";
         }
-        ReferenceResult ref = runService.getOrCreateRun(questionnaireId, mode);
+        ReferenceResult ref = runService.getOrCreateRun(questionnaireId, mode, session );
         return "redirect:/questionnaire/test?referenceResultId=" + ref.getId();
     }
 

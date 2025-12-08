@@ -2,6 +2,7 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.model;
 
 import jakarta.persistence.*;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Questionnaire;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.entity.User;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -21,7 +22,7 @@ public class ReferenceResult {
     @JoinColumn(name = "questionnaire_id", nullable = false)
     private Questionnaire questionnaire;
 
-    @Column(name = "isEducational", nullable = false, length = 50)
+    @Column(name = "is_educational", nullable = false, length = 50)
     private Boolean isEducational;
 
     @Column(name = "outcome_code", nullable = false, length = 50)
@@ -29,6 +30,9 @@ public class ReferenceResult {
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
+
+    @Column(name = "referencer")
+    private UUID referencer;
 
     public UUID getId() {
         return id;
@@ -54,9 +58,9 @@ public class ReferenceResult {
         this.questionnaire = questionnaire;
     }
 
-    public Boolean getisEducational() {return isEducational;}
+    public Boolean getIsEducational() {return isEducational;}
 
-    public void setisEducational(Boolean isEducational) {this.isEducational= isEducational;}
+    public void setIsEducational(Boolean isEducational) {this.isEducational= isEducational;}
 
     public String getOutcomeCode() {
         return outcomeCode;
@@ -73,4 +77,6 @@ public class ReferenceResult {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
+    public void setReferencer(UUID referencer) { this.referencer = referencer; }
 }
