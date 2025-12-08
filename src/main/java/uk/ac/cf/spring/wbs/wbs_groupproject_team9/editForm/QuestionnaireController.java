@@ -39,13 +39,13 @@ public class QuestionnaireController {
         String username = (principal != null) ? principal.getName() : "Unknown";
 
         // Log of whos is deleting the questionnaire
-        logger.info("AUDIT: User '{}' is attempting to delete questionnaire category '{}'", username, categoryName);
+        logger.info("LOGGIN: User '{}' is attempting to delete questionnaire category '{}'", username, categoryName);
 
         try {
             questionnaireService.deleteQuestionnaireAndCategory(categoryName);
 
             // Log when user succesfully delets the questionnaire
-            logger.info("AUDIT: User '{}' successfully deleted the category:'{}'", username, categoryName);
+            logger.info("LOGGIN: User '{}' successfully deleted the category:'{}'", username, categoryName);
             return ResponseEntity.ok("Deleted successfully");
 
         } catch (Exception e) {
@@ -60,12 +60,12 @@ public class QuestionnaireController {
         String username = (principal != null) ? principal.getName() : "Unknown";
 
         // Log whos trying to make changes
-        logger.info("AUDIT: User '{}' is attempting to save questionnaire '{}'", username, questionnaireDTO.getName());
+        logger.info("LOGGIN: User '{}' is attempting to save questionnaire '{}'", username, questionnaireDTO.getName());
 
         try {
             questionnaireService.saveQuestionnaire(questionnaireDTO);
 
-            logger.info("AUDIT: User '{}' successfully saved questionnaire '{}'", username, questionnaireDTO.getName());
+            logger.info("LOGGIN: User '{}' successfully saved questionnaire '{}'", username, questionnaireDTO.getName());
             return ResponseEntity.ok("Saved successfully");
 
         } catch (Exception e) {

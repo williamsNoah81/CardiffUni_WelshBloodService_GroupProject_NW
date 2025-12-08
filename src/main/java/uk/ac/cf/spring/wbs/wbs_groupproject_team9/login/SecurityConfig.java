@@ -74,6 +74,8 @@ public class SecurityConfig {
                         .successHandler(authenticationSuccessHandler(userRepositoryJPA, roleRepositoryJPA))
                         .permitAll()
                 )
+
+                // Enabling csrf
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 )
