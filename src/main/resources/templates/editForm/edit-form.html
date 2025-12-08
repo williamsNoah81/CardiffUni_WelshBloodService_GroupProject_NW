@@ -79,6 +79,10 @@
         </div>
     </div>
 
+    <!-- CSRF tokens -->
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
     <script th:src="@{/editForm/script.js}"></script>
 
 </body>

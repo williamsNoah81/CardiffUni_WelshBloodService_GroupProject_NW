@@ -1,4 +1,3 @@
-
 create table if not exists roles (
      id int PRIMARY KEY,
      name VARCHAR(50) NOT NULL
@@ -49,7 +48,7 @@ create table if not exists questions (
      additional_info TEXT,
      question_order INT,
      constraint fk_question_quiz
-         foreign key (questionnaire_id) references questionnaire(id)
+         foreign key (questionnaire_id) references questionnaire(id) on delete cascade
 );
 
 create table if not exists outcomes (
@@ -66,13 +65,13 @@ create table if not exists answers (
    outcome_code VARCHAR(50) default null,
 
    constraint fk_answers_questions
-       foreign key (question_id) references questions(id),
+       foreign key (question_id) references questions(id)on delete cascade,
 
    constraint fk_answers_next_question
-       foreign key (next_questions_id) references questions(id),
+       foreign key (next_questions_id) references questions(id)on delete cascade,
 
    constraint fk_answers_outcome
-       foreign key (outcome_code) references outcomes(code)
+       foreign key (outcome_code) references outcomes(code)on delete cascade
 );
 
 create table if not exists reference_results (
@@ -88,7 +87,7 @@ create table if not exists reference_results (
          foreign key (reference_code) references hospitals(reference_code),
 
      constraint fk_refresults_questionnaire
-         foreign key (questionnaire_id) references questionnaire(id),
+         foreign key (questionnaire_id) references questionnaire(id) on delete cascade,
 
      constraint fk_refresults_outcome
          foreign key (outcome_code) references outcomes(code),
@@ -105,12 +104,12 @@ create table if not exists answer_logs (
      timestamp DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
      constraint fk_answerlogs_ref
-         foreign key (reference_result_id) references reference_results(id),
+         foreign key (reference_result_id) references reference_results(id) on delete cascade,
 
      constraint fk_answerlogs_question
-         foreign key (question_id) references questions(id),
+         foreign key (question_id) references questions(id) on delete cascade,
 
      constraint fk_answerlogs_answer
-         foreign key (answer_id) references answers(id)
+         foreign key (answer_id) references answers(id) on delete cascade
 );
 
