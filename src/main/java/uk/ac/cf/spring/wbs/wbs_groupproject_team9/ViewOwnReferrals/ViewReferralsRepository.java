@@ -3,6 +3,7 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.DTO.ViewOwnReferralsDTO;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.entity.ReferenceResults;
 
 import java.util.List;
@@ -12,7 +13,7 @@ public interface ViewReferralsRepository extends JpaRepository<ReferenceResults,
 
 
     @Query("""
-        SELECT new uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.ViewReferralsDTO(
+        SELECT new uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.DTO.ViewOwnReferralsDTO(
             q.name,
             c.name,
             r.isEducational,
@@ -25,10 +26,10 @@ public interface ViewReferralsRepository extends JpaRepository<ReferenceResults,
         WHERE r.referencer = :userId
         AND r.isEducational = false
     """)
-    List<ViewReferralsDTO> findMyRealReferrals(@Param("userId") UUID userId);
+    List<ViewOwnReferralsDTO> findMyRealReferrals(@Param("userId") UUID userId);
 
     @Query("""
-        SELECT new uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.ViewReferralsDTO(
+        SELECT new uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.DTO.ViewOwnReferralsDTO(
             q.name,
             c.name,
             r.isEducational,
@@ -41,6 +42,6 @@ public interface ViewReferralsRepository extends JpaRepository<ReferenceResults,
         WHERE r.referencer = :userId
         AND r.isEducational = true
     """)
-    List<ViewReferralsDTO> findMyEducationalReferrals(@Param("userId") UUID userId);
+    List<ViewOwnReferralsDTO> findMyEducationalReferrals(@Param("userId") UUID userId);
 
 }

@@ -1,13 +1,15 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals;
 
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.DTO.ViewOwnReferralsDTO;
+
 import java.util.List;
 import java.util.UUID;
 
 
 public interface ViewReferralsService {
 
-    List<ViewReferralsDTO> getListOfUsersReferrals(UUID userId);
-    List<ViewReferralsDTO> getListOfUserEducationnalReferrals(UUID userId);
+    List<ViewOwnReferralsDTO> getListOfUsersReferrals(UUID userId);
+    List<ViewOwnReferralsDTO> getListOfUserEducationalReferrals(UUID userId);
 
 }
 

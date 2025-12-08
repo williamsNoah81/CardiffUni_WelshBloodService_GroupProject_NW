@@ -3,6 +3,7 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.DTO.ViewOwnReferralsDTO;
 
 import java.util.Collections;
 import java.util.List;
@@ -18,10 +19,10 @@ public class ViewReferralsServiceImpl implements ViewReferralsService {
     }
 
     @Override
-    public List<ViewReferralsDTO> getListOfUsersReferrals(UUID userId) {
+    public List<ViewOwnReferralsDTO> getListOfUsersReferrals(UUID userId) {
 
         try {
-            List<ViewReferralsDTO> results = vorRepo.findMyRealReferrals(userId);
+            List<ViewOwnReferralsDTO> results = vorRepo.findMyRealReferrals(userId);
 
             if (results.isEmpty()) {
                 return Collections.emptyList();
@@ -40,9 +41,9 @@ public class ViewReferralsServiceImpl implements ViewReferralsService {
     }
 
     @Override
-    public List<ViewReferralsDTO> getListOfUserEducationnalReferrals(UUID userId) {
+    public List<ViewOwnReferralsDTO> getListOfUserEducationalReferrals(UUID userId) {
         try {
-            List<ViewReferralsDTO> results = vorRepo.findMyEducationalReferrals(userId);
+            List<ViewOwnReferralsDTO> results = vorRepo.findMyEducationalReferrals(userId);
 
             if (results.isEmpty()) {
                 return Collections.emptyList();

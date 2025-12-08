@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.DTO.ViewOwnReferralsDTO;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.UserRepositoryJPA;
 
 import java.security.Principal;
@@ -28,10 +29,17 @@ public class ViewReferralsController {
     @GetMapping("/view-own-referrals")
     public String showViewOwnReferrals(Model model, Principal principal, HttpSession session){
 
-        List<ViewReferralsDTO> vorDTOList = vorService.getListOfUsersReferrals(UUID.fromString(session.getAttribute("userId").toString()));
+        List<ViewOwnReferralsDTO> vorDTOList = vorService.getListOfUsersReferrals(UUID.fromString(session.getAttribute("userId").toString()));
 
         model.addAttribute("UserReferrals", vorDTOList);
 
         return "/viewReferrals/viewOwnReferrals";
+    }
+
+    @GetMapping("/view-own-educational-referrals")
+    public String showViewOwnEducationnalReferrals(Model model, Principal principal, HttpSession session){
+        List<ViewOwnReferralsDTO> vorDTOList = vorService.getListOfUserEducationalReferrals(UUID.fromString(session.getAttribute("userId").toString()));
+        model.addAttribute("UserReferrals", vorDTOList);
+        return "/viewReferrals/viewOwnEducationalReferrals";
     }
 }
