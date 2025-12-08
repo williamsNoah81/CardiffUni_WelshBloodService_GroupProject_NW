@@ -78,6 +78,7 @@ public class ReferralTestsMockService {
             return null;
         }).given(referralService).saveReferral(any(Referral.class));
 
+        //posts the hospital without a code, and saves a new code to it
         MvcResult when = mvc
                 .perform(post("/lab/generate")
                         .param("hospital", hospitalName)
