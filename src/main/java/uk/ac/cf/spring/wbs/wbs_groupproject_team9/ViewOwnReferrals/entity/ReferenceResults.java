@@ -34,12 +34,10 @@ public class ReferenceResults {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-
-    @ManyToOne
-    @JoinColumn(name = "reference_type")
-    private ReferenceTypes referenceType;
-
     @Column(name = "referencer")
     private UUID referencer;
+
+    @Column(name = "isEducational")
+    private boolean isEducational;
 
 }

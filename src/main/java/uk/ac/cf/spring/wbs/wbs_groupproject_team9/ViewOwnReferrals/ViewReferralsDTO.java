@@ -6,13 +6,13 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class VorDTO {
+public class ViewReferralsDTO {
 
     private String questionnaireName;
 
     private String categoryName;
 
-    private String referenceType;
+    private boolean isEducational;
 
     private String outcomeCode;
 
