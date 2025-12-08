@@ -72,11 +72,11 @@ public class QuestionnaireRunService {
      *
      * "Pending" is represented by outcome_code = 'PENDING' in reference_results.
      */
-    private String normalizeTestType(String mode){
+    private Boolean normalizeTestType(String mode){
         if(mode != null && mode.trim().equalsIgnoreCase("REFERRAL")){
-            return  "REFERRAL";
+            return false;
         }
-        return "EDUCATIONAL";
+        return true;
     }
     @Transactional
     public ReferenceResult getOrCreateRun(UUID questionnaireId, String testType) {
@@ -92,7 +92,7 @@ public class QuestionnaireRunService {
                                 questionnaireId,
                                 hospitalRefCode,
                                 PENDING_OUTCOME_CODE,
-                                testType
+                                isEducational
                         );
 
         if (existing.isPresent()) {
@@ -104,7 +104,7 @@ public class QuestionnaireRunService {
         ref.setId(UUID.randomUUID());
         ref.setQuestionnaire(questionnaire);
         ref.setReferenceCode(hospitalRefCode);
-        ref.setTestType(testType);
+        ref.setisEducational(isEducational);
         ref.setOutcomeCode(PENDING_OUTCOME_CODE);  // 🔹 mark as pending
         ref.setCreatedAt(LocalDateTime.now());
 

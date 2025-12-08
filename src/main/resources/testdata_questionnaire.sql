@@ -171,7 +171,7 @@ INSERT INTO users (id, first_name, last_name, email, reference_code, password, r
                                                                                             (UUID(), 'David', 'Lab', 'david@labservices.com', 'ROY003', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 1);
 
 -- Example 1: Bob completed an ABO check successfully (END)
-INSERT INTO reference_results (id, reference_code, questionnaire_id, test_type, outcome_code, created_at)
+INSERT INTO reference_results (id, reference_code, questionnaire_id, isEducational, outcome_code, created_at)
 VALUES (
            UUID(),
            'STM001',
@@ -182,7 +182,7 @@ VALUES (
        );
 
 -- Example 2: Carol did a check that required referral (RCI)
-INSERT INTO reference_results (id, reference_code, questionnaire_id, test_type, outcome_code, created_at)
+INSERT INTO reference_results (id, reference_code, questionnaire_id, isEducational, outcome_code, created_at)
 VALUES (
            UUID(),
            'GEN002',
@@ -193,7 +193,7 @@ VALUES (
        );
 
 -- Example 3: Alice (Admin) ran an educational check
-INSERT INTO reference_results (id, reference_code, questionnaire_id, test_type, outcome_code, created_at)
+INSERT INTO reference_results (id, reference_code, questionnaire_id, isEducational, outcome_code, created_at)
 VALUES (
            UUID(),
            'STM001',

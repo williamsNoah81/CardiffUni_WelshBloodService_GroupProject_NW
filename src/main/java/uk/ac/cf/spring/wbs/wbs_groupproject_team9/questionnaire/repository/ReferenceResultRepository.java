@@ -18,7 +18,7 @@ public interface ReferenceResultRepository extends JpaRepository<ReferenceResult
             UUID questionnaireId,
             String referenceCode,
             String outcomeCode,
-            String testType
+            Boolean isEducational
     );
 
     /**
