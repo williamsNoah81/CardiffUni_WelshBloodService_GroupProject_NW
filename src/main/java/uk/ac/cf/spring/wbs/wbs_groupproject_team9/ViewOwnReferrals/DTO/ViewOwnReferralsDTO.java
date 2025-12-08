@@ -12,8 +12,6 @@ public class ViewOwnReferralsDTO {
 
     private String categoryName;
 
-    private boolean isEducational;
-
     private String outcomeCode;
 
     private LocalDateTime createdAt;

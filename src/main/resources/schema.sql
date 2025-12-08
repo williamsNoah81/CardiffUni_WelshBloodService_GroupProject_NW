@@ -79,7 +79,7 @@ create table if not exists reference_results (
      id UUID primary key,
      reference_code VARCHAR(50) NOT NULL,
      referencer UUID not null,
-     isEducational boolean not null,
+     is_educational boolean not null,
      questionnaire_id UUID NOT NULL,
      outcome_code VARCHAR(50) NOT NULL,
      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

@@ -3,6 +3,7 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.DTO.ViewAllReferralsDTO;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewOwnReferrals.DTO.ViewOwnReferralsDTO;
 
 import java.util.Collections;
@@ -59,5 +60,16 @@ public class ViewReferralsServiceImpl implements ViewReferralsService {
             return Collections.emptyList();
         }
     }
+
+    @Override
+    public List<ViewAllReferralsDTO> getListOfAllReferralsForHospitalCode(String referenceCode) {
+        return List.of();
+    }
+
+    @Override
+    public List<ViewAllReferralsDTO> getListOfAllEducationalReferralsForHospitalCode(String referenceCode) {
+        return List.of();
+    }
+
 
 }

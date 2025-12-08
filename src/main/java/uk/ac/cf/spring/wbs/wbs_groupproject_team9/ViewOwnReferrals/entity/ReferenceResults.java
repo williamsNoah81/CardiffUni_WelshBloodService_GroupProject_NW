@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Questionnaire;
+import uk.ac.cf.spring.wbs.wbs_groupproject_team9.login.entity.User;
 
 
 import java.time.LocalDateTime;
@@ -34,8 +35,9 @@ public class ReferenceResults {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    @Column(name = "referencer")
-    private UUID referencer;
+    @ManyToOne
+    @JoinColumn(name = "referencer")
+    private User referencer;
 
     @Column(name = "isEducational")
     private boolean isEducational;
