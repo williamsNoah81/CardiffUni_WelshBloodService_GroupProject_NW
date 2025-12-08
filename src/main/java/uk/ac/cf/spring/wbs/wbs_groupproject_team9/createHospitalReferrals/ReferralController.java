@@ -1,36 +1,47 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals;
 
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
 
+@Slf4j
 @Controller
+@RequestMapping("/lab")
 public class ReferralController {
+
+    // Create logger
+    private static final Logger logging = LoggerFactory.getLogger(ReferralController.class);
+
 
     private final ReferralService referralService;
 
     public ReferralController(ReferralService referralService) {this.referralService = referralService;}
 
-    @GetMapping("/lab/referral")
+    @GetMapping("/referral")
     public ModelAndView createReferral() {
+        //gets the page to add a new hospital
+
         ModelAndView mav = new ModelAndView("createHospitalReferrals/CreateHospital");
         mav.addObject("referral", new Referral());
         return  mav;
     }
 
-    @PostMapping("lab/referral")
+    @PostMapping("/referral")
     public ModelAndView createReferral(@Valid @ModelAttribute Referral referral,
                                        BindingResult bindingResult,
                                        Model model) {
+        //posts new hospital to database
+
         ModelAndView mav;
+        //checks if there are errors in the name before adding to database
         if (bindingResult.hasErrors()) {
             mav = new ModelAndView("createHospitalReferrals/CreateHospital", model.asMap());
         } else {
@@ -39,13 +50,18 @@ public class ReferralController {
             );
             //code is generated within .saveReferral()
             referralService.saveReferral(newReferral);
+            logging.info("A new hospital, '{}' , has been referred", referral.getHospital());
+            logging.info("The code, '{}' has been generated for '{}' during creation", referral.getCode(), referral.getHospital());
             mav = new ModelAndView("redirect:/lab/hospitalDirectory");
         }
         return mav;
     }
 
-    @GetMapping({"/lab/generate"})
+    @GetMapping({"/generate"})
     public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
+        //Initial page made for generating codes, no longer in use
+        //Could be deleted in the future, but will be used for analysis
+
         ModelAndView mav = new ModelAndView("createHospitalReferrals/ReferralLab");
         String code;
         System.out.println("hospital: " + thisHospital);
@@ -54,7 +70,6 @@ public class ReferralController {
         } else {
             code = "";
         }
-        System.out.println(code);
         mav.addObject("code", code);
 
         List<Referral> referrals = referralService.getAllReferrals();
@@ -63,16 +78,20 @@ public class ReferralController {
         return mav;
     }
 
-    @PostMapping({"lab/generate"})
+    @PostMapping({"/generate"})
     public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral) {
+        //Initial page made for generating codes, no longer in use
+        //Could be deleted in the future, but will be used for analysis
+
         String hospitalName = referral.getHospital();
-        System.out.println("hospitalName: " + hospitalName);
+        logging.info("hospitalName: {}", hospitalName);
         if(hospitalName == null || hospitalName.equals("Choose")) {
             return new ModelAndView("redirect:/lab/generate");
         } else {
             Referral ref = referralService.getReferral(hospitalName);
-            if (ref.getCode() == null) {
+            if (ref.getCode().isEmpty()) {
                 referralService.saveReferral(ref);
+                logging.info("The code, '{}' has been generated for '{}'", ref.getCode(), ref.getHospital());
             }
             return new ModelAndView("redirect:/lab/generate?hospital=" + hospitalName);
         }

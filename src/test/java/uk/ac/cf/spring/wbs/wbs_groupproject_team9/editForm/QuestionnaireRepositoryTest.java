@@ -1,7 +1,6 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm;
 
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
-import org.springframework.test.context.ActiveProfiles;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Answer;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Category;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Question;
@@ -14,7 +13,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
-@ActiveProfiles("dev")
 public class QuestionnaireRepositoryTest {
 
     @Autowired

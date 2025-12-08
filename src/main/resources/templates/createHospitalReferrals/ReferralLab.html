@@ -4,186 +4,15 @@
     <meta charset="UTF-8">
     <title>Create Referral Codes</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-<style>
-    :root {
-        --bs-primary-red: #FF2E2E;
-        --bs-dark-gray: #1f2937;
-        --bs-dark-red: #C50507;
-        --brand-red: #EF3A3A;
-        --brand-dark-red: #d12c2c;
-        --bg-light: #f4f6f8;
-        --text-dark: #2c3e50;
-        --text-light: white;
-        --card-hover-shadow: 0 15px 30px rgba(239, 58, 58, 0.15);
-    }
-
-    .custom-header {
-        background-color: var(--brand-red);
-        padding-top: 2rem;
-        /* Increased padding bottom to accommodate the deeper curve */
-        padding-bottom: 5rem;
-        position: relative;
-        width: 100%;
-        z-index: 10;
-    }
-
-    .custom-header::after {
-        content: "";
-        position: absolute;
-        bottom: -40px; /* Controls how deep the curve hangs */
-        left: -5%; /* Extend beyond viewport to smooth edges */
-        width: 110%;
-        height: 100px;
-        background-color: var(--brand-red);
-        border-radius: 50%;
-        z-index: -1; /* Behind the content but part of the header block */
-    }
-
-    .bg-primary-red {
-        background-color: var(--bs-primary-red) !important;
-    }
-
-    .btn-primary-red {
-        background-color: var(--bs-primary-red);
-        border-color: var(--bs-primary-red);
-        color: white;
-        transition: all 0.15s ease-in-out;
-        box-shadow: 0 4px 6px rgba(255, 56, 56, 0.4);
-    }
-
-    .btn-primary-red:hover {
-        background-color: #e03030;
-        border-color: #e03030;
-        box-shadow: 0 6px 8px rgba(255, 56, 56, 0.5);
-        transform: translateY(-1px);
-    }
-
-    .form-select:focus,
-    .form-control:focus {
-        border-color: var(--bs-primary-red);
-        box-shadow: 0 0 0 0.25rem rgba(255, 56, 56, 0.25);
-    }
-
-    .navbar-pill {
-        background: white;
-        border-radius: 50px;
-        padding: 0.8rem 2rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        max-width: 1100px;
-        margin: 0 auto;
-        position: relative;
-        z-index: 2;
-    }
-
-    .logo-area {
-        display: flex;
-        align-items: center;
-        color: #333;
-        font-weight: 700;
-        font-size: 0.9rem;
-        line-height: 1.2;
-    }
-
-    .logo-icon {
-        font-size: 1.8rem;
-        color: #cc0000;
-        margin-right: 12px;
-    }
-
-    .user-profile {
-        display: flex;
-        align-items: center;
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #333;
-        background: #f8f9fa;
-        padding: 6px 16px;
-        border-radius: 30px;
-        border: 1px solid #eee;
-    }
-
-    .user-avatar {
-        width: 32px;
-        height: 32px;
-        background-color: var(--brand-red);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        margin-left: 10px;
-        font-size: 0.9rem;
-    }
-
-    .page-header-text {
-        color: white;
-        text-align: center;
-        margin-top: 2.5rem;
-        font-weight: 600;
-        position: relative;
-        z-index: 2;
-    }
-
-    .page-header-text h2 {
-        font-weight: 700;
-        font-size: 2rem;
-    }
-
-    .code-font {
-        font-family: monospace;
-        text-align: center;
-    }
-
-    /* Adjust textarea to be slightly taller and non-resizable by user */
-    #referral-code-display {
-        min-height: 80px;
-        resize: none; /* Prevents user resizing */
-    }
-
-    /* Ensure the body takes full height for a consistent look */
-    body {
-        background-color: #f3f4f6;
-        min-height: 100vh;
-    }
-
-
-    .avatar-circle {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background-color: var(--bs-primary-red);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.25rem;
-        margin-left: 0.5rem;
-    }
-
-    /* Styling for the main content card */
-    .main-card {
-        margin-top: -60px; /* Pull the card up into the red banner area for better visual integration */
-        z-index: 10;
-        position: relative;
-    }
-</style>
+    <link rel="stylesheet" th:href="@{/static/createHospital/refLab.css}"/>
 </head>
 <body>
 
-<!-- Header Section -->
 <header class="custom-header">
     <div class="container-fluid px-3 px-md-5">
-        <!-- Pill Navbar -->
         <div class="navbar-pill">
             <div class="logo-area">
                 <i class="fas fa-heart logo-icon"></i>
@@ -201,7 +30,6 @@
             </div>
         </div>
 
-        <!-- Page Title -->
         <div class="page-header-text">
             <h2>Hospital Referral Tool</h2>
             <p class="mb-0 opacity-90">Generate a code to refer a hospital</p>
@@ -210,17 +38,13 @@
 </header>
 
 
-<!-- Main Content Area -->
 <main class="container-fluid container-lg pb-5 pt-0">
-    <!-- The referral card is pulled up visually -->
     <div class="card shadow-lg border-0 mx-auto main-card" style="max-width: 800px;">
         <div class="card-body p-4 p-md-5">
             <h2 class="fs-4 fw-bold text-dark-gray mb-4">Referral Code Generation</h2>
 
-            <!-- 1. Hospital Selection and Generation -->
             <div class="row g-3 mb-4 align-items-center">
                 <form th:action="@{/lab/generate}" method="post" th:object="${thisRef}">
-                <!-- Dropdown Menu -->
                 <div class="col-12 col-lg-8">
                         <select th:field="*{hospital}" id="hospital-select" class="form-select form-select-lg" aria-label="Choose Hospital">
                             <option selected value="Choose">Choose Hospital</option>
@@ -228,7 +52,6 @@
                         </select>
                 </div>
 
-                <!-- Generate Button -->
                 <div class="col-12 col-lg-4">
                     <button id="generate-button" type="submit" class="btn btn-primary-red btn-lg w-150 text-decoration-none text-reset">
                         Generate/Show Code
@@ -237,20 +60,16 @@
                 </form>
             </div>
 
-            <!-- 2. Code Display and Copy Box -->
             <div class="p-4 bg-light rounded-3 border">
                 <label for="referral-code-display" class="form-label fs-4 fw-bold text-dark-gray mb-4">Generated Referral Code:</label>
                 <div class="d-flex flex-column flex-sm-row">
 
-                    <!-- Code Display Textarea -->
                     <textarea th:text="${code}" id="referral-code-display" readonly placeholder="No hospital selected" class="form-control flex-grow-1 fs-5 shadow-sm me-sm-3 mb-3 mb-sm-0"></textarea>
 
-                    <!-- Copy Button -->
                     <button id="copy-button" class="btn btn-lg btn-primary-red flex-shrink-0 text-decoration-none text-reset" style="min-width: 120px;">
                         Copy
                     </button>
                 </div>
-                <!-- Message for successful copy/error -->
                 <p id="copy-message" class="text-center mt-3 small fw-medium mb-0" style="height: 20px; transition: opacity 0.3s; opacity: 0;"></p>
             </div>
 
