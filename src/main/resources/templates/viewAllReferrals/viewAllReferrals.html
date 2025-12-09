@@ -17,10 +17,10 @@
             <thead>
                 <tr>
                     <th scope="col" style="width: 25%;">QUESTIONNAIRE</th>
+                    <th scope="col" style="width: 20%;">HOSPITAL</th>
                     <th scope="col" style="width: 20%;">CATEGORY & TYPE</th>
                     <th scope="col" style="width: 10%;">OUTCOME</th>
                     <th scope="col" style="width: 15%;">DATE COMPLETED</th>
-                    <th scope="col" style="width: 20%;">HOSPITAL</th>
                     <th scope="col" style="width: 10%;">ACTIONS</th>
                 </tr>
             </thead>
@@ -35,12 +35,15 @@
                     </div>
                 </td>
                 <td>
+                    <span th:text="${referral.getHospitalName()}">A Hospital</span>
+                </td>
+                <td>
                     <span th:text="${referral.getCategoryName()}">Antibody ID</span>
                 </td>
                 <td>
                     <!--
                         OUTCOME BADGE LOGIC:
-                        1. th:if checks if outcome exists (so empty outcomes don't show empty badge)
+                        1. th:if checks if the outcome exists (so empty outcomes don't show empty badge)
                         2. th:classappend logic:
                            - If 'Complex' -> Purple
                            - If 'Non-complex' -> Grey
@@ -55,9 +58,6 @@
                 </td>
                 <td>
                     <span th:text="${referral.getCreatedAt()}">2025-11-29</span>
-                </td>
-                <td>
-                    <span th:text="${referral.getHospitalName()}">A Hospital</span>
                 </td>
                 <td>
                     <a href="#" class="action-btn" title="Edit"><i class="fa-solid fa-pencil"></i></a>

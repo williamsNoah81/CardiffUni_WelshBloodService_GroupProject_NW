@@ -31,7 +31,8 @@ public class ViewAllRepositoryImpl implements ViewAllRepository {
                 "        JOIN questionnaire q" +
                 "        JOIN categories c" +
                 "        JOIN hospitals h" +
-                "        WHERE r.is_educational = false";
+                "        WHERE r.is_educational = false" +
+                "        ORDER BY h.name";
         return jdbc.query(sql, rowMapper);
     }
 }
