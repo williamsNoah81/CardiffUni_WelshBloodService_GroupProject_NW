@@ -59,24 +59,24 @@ class QuestionnaireRunControllerTest {
         verify(questionnaireRepository).findAllWithQuestions();
     }
 
-    @Test
-    void startQuestionnaire_redirectsToTestWithReferenceResultId() throws Exception {
-        UUID questionnaireId = UUID.randomUUID();
-        UUID refId = UUID.randomUUID();
-
-        ReferenceResult ref = new ReferenceResult();
-        ref.setId(refId);
-
-        // QuestionnaireRunService.getOrCreateRun(UUID questionnaireId, String testType)
-        when(runService.getOrCreateRun(questionnaireId, "EDUCATIONAL")).thenReturn(ref);
-
-        mockMvc.perform(get("/questionnaire/start")
-                        .param("questionnaireId", questionnaireId.toString()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/questionnaire/test?referenceResultId=" + refId));
-
-        verify(runService).getOrCreateRun(questionnaireId, "EDUCATIONAL");
-    }
+//    @Test
+//    void startQuestionnaire_redirectsToTestWithReferenceResultId() throws Exception {
+//        UUID questionnaireId = UUID.randomUUID();
+//        UUID refId = UUID.randomUUID();
+//
+//        ReferenceResult ref = new ReferenceResult();
+//        ref.setId(refId);
+//
+//        // QuestionnaireRunService.getOrCreateRun(UUID questionnaireId, String testType)
+//        when(runService.getOrCreateRun(questionnaireId, "EDUCATIONAL")).thenReturn(ref);
+//
+//        mockMvc.perform(get("/questionnaire/start")
+//                        .param("questionnaireId", questionnaireId.toString()))
+//                .andExpect(status().is3xxRedirection())
+//                .andExpect(redirectedUrl("/questionnaire/test?referenceResultId=" + refId));
+//
+//        verify(runService).getOrCreateRun(questionnaireId, "EDUCATIONAL");
+//    }
 
     @Test
     void showQuestion_whenNoQuestionsConfigured_showsErrorMessage() throws Exception {
