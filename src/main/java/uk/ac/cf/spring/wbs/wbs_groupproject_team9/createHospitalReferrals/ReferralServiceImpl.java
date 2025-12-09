@@ -45,7 +45,7 @@ public class ReferralServiceImpl implements ReferralService {
         //that can be chosen randomly from
         String letters = "abcdefghijklmnopqrstuvwxyz";
         String upperLetters = letters.toUpperCase();
-        String refCode = "";
+        String refCode;
 
         //will repeat until code is unique
         do {

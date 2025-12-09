@@ -35,11 +35,11 @@ public class ReferenceResults {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    @Column(name = "is_educational")
+    private boolean isEducational;
+
     @ManyToOne
     @JoinColumn(name = "referencer")
     private User referencer;
-
-    @Column(name = "isEducational")
-    private boolean isEducational;
 
 }

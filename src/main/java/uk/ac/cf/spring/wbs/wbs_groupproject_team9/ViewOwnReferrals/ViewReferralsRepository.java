@@ -23,7 +23,7 @@ public interface ViewReferralsRepository extends JpaRepository<ReferenceResults,
         FROM ReferenceResults r
         JOIN r.questionnaire q
         JOIN q.category c
-        WHERE r.referencer = :userId
+        WHERE r.referencer.id = :userId
         AND r.isEducational = false
     """)
     List<ViewOwnReferralsDTO> findMyRealReferrals(@Param("userId") UUID userId);
@@ -38,7 +38,7 @@ public interface ViewReferralsRepository extends JpaRepository<ReferenceResults,
         FROM ReferenceResults r
         JOIN r.questionnaire q
         JOIN q.category c
-        WHERE r.referencer = :userId
+        WHERE r.referencer.id = :userId
         AND r.isEducational = true
     """)
     List<ViewOwnReferralsDTO> findMyEducationalReferrals(@Param("userId") UUID userId);
