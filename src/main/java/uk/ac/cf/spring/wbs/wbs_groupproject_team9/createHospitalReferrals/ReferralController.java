@@ -20,7 +20,6 @@ public class ReferralController {
     // Create logger
     private static final Logger logging = LoggerFactory.getLogger(ReferralController.class);
 
-
     private final ReferralService referralService;
 
     public ReferralController(ReferralService referralService) {this.referralService = referralService;}
