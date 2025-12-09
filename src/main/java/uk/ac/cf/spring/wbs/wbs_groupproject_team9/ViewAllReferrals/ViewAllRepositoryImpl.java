@@ -3,7 +3,6 @@ package uk.ac.cf.spring.wbs.wbs_groupproject_team9.ViewAllReferrals;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.Referral;
 
 import java.util.List;
 
@@ -27,11 +26,12 @@ public class ViewAllRepositoryImpl implements ViewAllRepository {
         );
     }
     public List<ViewAllDTO> getListOfReferrals() {
-        String sql = "SELECT q.name, c.name, r.outcome_code, r.created_at) (" +
+        String sql = "SELECT q.name, c.name, r.outcome_code, r.created_at, h.name " +
                 "        FROM reference_results r" +
-                "        JOIN r.questionnaire q" +
-                "        JOIN q.category c" +
-                "        WHERE r.referencer = :userId";
+                "        JOIN questionnaire q" +
+                "        JOIN categories c" +
+                "        JOIN hospitals h" +
+                "        WHERE r.is_educational = false";
         return jdbc.query(sql, rowMapper);
     }
 }
