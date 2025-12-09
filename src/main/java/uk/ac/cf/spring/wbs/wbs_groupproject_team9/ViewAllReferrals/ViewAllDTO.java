@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.sql.Timestamp;
 
 @Data
 @AllArgsConstructor
@@ -14,6 +14,6 @@ public class ViewAllDTO {
     private String questionnaireName;
     private String categoryName;
     private String outcomeCode;
-    private LocalDateTime createdAt;
+    private Timestamp createdAt;
     private String hospitalName;
 }
