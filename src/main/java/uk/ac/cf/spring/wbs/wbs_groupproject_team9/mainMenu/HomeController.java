@@ -29,6 +29,7 @@ public class HomeController {
         if (userRoleObj != null) {
             model.addAttribute("userRole", userRoleObj.toString());
             System.out.println(userRoleObj.toString());
+
         }
 
         // ---- 2. unfinished run ----

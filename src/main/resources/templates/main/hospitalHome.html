@@ -347,7 +347,7 @@
                 <!-- Navigation Links -->
                 <div class="nav-links">
                     <!-- Hospital Admin Links -->
-                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" href="#">All Referrals</a>
+                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" th:href="@{/hospital/view-all-referrals}">All Referrals</a>
                     <a th:if="${userRole == 'HOSPITAL_ADMIN'}" href="#">All Educational Referrals</a>
 
                     <!-- All Staff Links -->

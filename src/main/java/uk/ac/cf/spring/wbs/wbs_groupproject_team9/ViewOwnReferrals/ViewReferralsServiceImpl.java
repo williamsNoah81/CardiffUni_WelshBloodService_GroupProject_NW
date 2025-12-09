@@ -63,7 +63,22 @@ public class ViewReferralsServiceImpl implements ViewReferralsService {
 
     @Override
     public List<ViewAllReferralsDTO> getListOfAllReferralsForHospitalCode(String referenceCode) {
-        return List.of();
+        try {
+            List<ViewAllReferralsDTO> results = vorRepo.findAllRealReferrals(referenceCode);
+
+            if (results.isEmpty()) {
+                return Collections.emptyList();
+            }
+
+            return results;
+        } catch (Exception e) {
+
+            System.out.println("Error fetching referrals: " + referenceCode + e );
+
+            RequestContextHolder.currentRequestAttributes().getSessionId();
+
+            return Collections.emptyList();
+        }
     }
 
     @Override
