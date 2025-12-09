@@ -20,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.willAnswer;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -81,6 +82,7 @@ public class ReferralTestsMockService {
         //posts the hospital without a code, and saves a new code to it
         MvcResult when = mvc
                 .perform(post("/lab/generate")
+                        .with(csrf())
                         .param("hospital", hospitalName)
                         .contentType(MediaType.APPLICATION_FORM_URLENCODED))
                 .andDo(print())
