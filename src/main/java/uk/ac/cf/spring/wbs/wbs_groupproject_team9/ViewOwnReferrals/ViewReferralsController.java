@@ -52,4 +52,14 @@ public class ViewReferralsController {
         model.addAttribute("AllReferrals", referralsList);
         return "/viewReferrals/viewAllReferrals";
     }
+
+    @GetMapping("view-all-educational-referrals")
+    public String showViewAllEducationalReferrals(Model model, Principal principal, HttpSession session){
+        User user = userRepository.findById(UUID.fromString(session.getAttribute("userId").toString())).orElseThrow();
+        List<ViewAllReferralsDTO> referralsList = vorService.getListOfAllEducationalReferralsForHospitalCode(user.getReferenceCode());
+        model.addAttribute("AllReferrals", referralsList);
+        return "/viewReferrals/viewAllEducationalReferrals";
+    }
+
+
 }
