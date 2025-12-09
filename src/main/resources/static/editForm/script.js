@@ -456,11 +456,15 @@ class QuestionnaireBuilder {
             return;
         }
 
+        // Get tokens for CSRF protection
+        const csrfToken  = document.querySelector('meta[name="_csrf"]').content;
+        const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+
         // Send a delete request to the backend
         fetch(`/api/questionnaire/delete/${encodeURIComponent(selectedCategory)}`, {
             method: 'DELETE',
             headers: {
-                'X-CSRF-TOKEN': document.cookie.replace(/(?:(?:^|.*;\s*)XSRF-TOKEN\s*\=\s*([^;]*).*$)|^.*$/, '$1')
+                [csrfHeader]: csrfToken
             }
         })
             .then(async response => {
@@ -608,11 +612,14 @@ class QuestionnaireBuilder {
         }
 
         // Frontend to Backend validation
+        // Get tokens for CSRF protection
+        const csrfToken  = document.querySelector('meta[name="_csrf"]').content;
+        const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
         fetch('/api/questionnaire/save', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.cookie.replace(/(?:(?:^|.*;\s*)XSRF-TOKEN\s*\=\s*([^;]*).*$)|^.*$/, '$1')
+                [csrfHeader]: csrfToken
             },
             body: JSON.stringify(questionnaireDTO)
         })

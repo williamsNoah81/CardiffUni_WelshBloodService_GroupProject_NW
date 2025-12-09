@@ -1,12 +1,20 @@
-INSERT INTO roles (id, name) VALUES (1, 'LAB_WORKER');
-INSERT INTO roles (id, name) VALUES (2, 'HOSPITAL_USER');
-INSERT INTO roles (id, name) VALUES (3, 'HOSPITAL_ADMIN');
+INSERT INTO outcomes (code, label, descriptions) VALUES
+                                                     ('END', 'Process Complete', 'The process has ended successfully.'),
+                                                     ('RCI', 'Refer to RCI', 'Please refer to the Reference Centre for Investigations.'),
+                                                     ('PENDING', 'Pending', 'Questionnaire is not yet completed');
 
-insert into hospitals (id, name, reference_code)
-values (UUID(), 'Hospital 1', 'A5u8GB');
+INSERT INTO hospitals (id, name, reference_code) VALUES
+                                                     (UUID(), 'Hospital 1', 'STM001'),
+                                                     (UUID(), 'Hospital 2', 'GEN002'),
+                                                     (UUID(), 'Hospital 3', 'ROY003');
 
-insert into hospitals (id, name, reference_code)
-values (uuid(), 'Hospital 2', 'AB255j');
+INSERT INTO roles (id, name) VALUES
+                                 (1, 'LAB_WORKER'),
+                                 (2, 'HOSPITAL_USER'),
+                                 (3, 'HOSPITAL_ADMIN');
 
-insert into hospitals (id, name, reference_code)
-values (uuid(), 'Hospital 3', '55nfJ9');
+INSERT INTO users (id, first_name, last_name, email, reference_code, password, role_id) VALUES
+                                                                                            (UUID(), 'user', '1', 'user1@stmarys.com', 'STM001', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 3),
+                                                                                            (UUID(), 'user', '2', 'user2@stmarys.com', 'STM001', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 2),
+                                                                                            (UUID(), 'user', '3', 'user3@gencross.com', 'GEN002', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 2),
+                                                                                            (UUID(), 'user', '4', 'user4@labservices.com', 'ROY003', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG', 1);

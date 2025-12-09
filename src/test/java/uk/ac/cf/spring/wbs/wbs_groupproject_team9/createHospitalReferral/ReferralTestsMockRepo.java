@@ -4,10 +4,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.transaction.annotation.Transactional;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.Referral;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.createHospitalReferrals.ReferralRepository;
 
@@ -22,6 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@Transactional
 public class ReferralTestsMockRepo {
 
     @Autowired
@@ -30,6 +33,7 @@ public class ReferralTestsMockRepo {
     @MockitoBean
     private ReferralRepository refRepository;
 
+    //gets one hospital from generate page
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGetOneHospital() throws Exception {
@@ -49,6 +53,7 @@ public class ReferralTestsMockRepo {
         assertTrue(content.contains("h</option>"));
     }
 
+    //gets two hospitals from generate page
     @Test
     @WithMockUser(username = "abc", password = "lab", roles = "LAB_WORKER")
     public void shouldGetMultipleHospitals() throws Exception {

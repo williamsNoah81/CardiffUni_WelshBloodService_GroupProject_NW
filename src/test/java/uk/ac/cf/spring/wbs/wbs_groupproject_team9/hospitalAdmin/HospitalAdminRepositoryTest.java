@@ -32,7 +32,7 @@ public class HospitalAdminRepositoryTest {
 
         String insertUserSql = String.format(
                 "INSERT INTO users (id, first_name, last_name, email, reference_code, password, role_id) " +
-                        "VALUES ('%s', 'Test', 'Admin', 'admin@test.com', '%s', 'password123', 1)",
+                        "VALUES ('%s', 'Test', 'Admin', 'admin@test.com', '%s', 'password123', 3)",
                 userId, refCode
         );
         jdbcTemplate.execute(insertUserSql);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.theymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -356,17 +356,51 @@
                 </div>
             </nav>
         </div>
-    </header>
+    </div>
+</header>
+<!-- ==============================
+     UNFINISHED QUESTIONNAIRE BANNER
+     ============================== -->
+<div th:if="${hasUnfinishedRun}" class="alert alert-warning text-center" role="alert">
+    You have an unfinished questionnaire:
+    <strong th:text="${unfinishedQuestionnaireName}">Questionnaire name</strong>
+    <div class="mt-2">
+        <form th:action="@{/questionnaire/test}" method="get" style="display:inline;">
+            <input type="hidden" name="referenceResultId" th:value="${unfinishedReferenceResultId}"/>
+            <button type="submit" class="btn btn-sm btn-primary">Continue</button>
+        </form>
+        <form th:action="@{/questionnaire/cancel}" method="post" style="display:inline;">
+            <input type="hidden" name="referenceResultId" th:value="${unfinishedReferenceResultId}"/>
+            <button type="submit" class="btn btn-sm btn-outline-danger">Discard</button>
+        </form>
+    </div>
+</div>
 
-    <!-- Quiz / CTA Section -->
-    <section class="quiz-section">
-        <div class="container">
-            <h2 class="quiz-title">Take our Quiz to find out if you have a complex referral!</h2>
-            <div class="d-flex justify-content-center flex-wrap">
-                <button class="custom-btn-red">Educational</button>
-                <button class="custom-btn-red">For Referrals</button>
-            </div>
+<!-- ============================== -->
+
+<!-- Quiz / CTA Section -->
+<section class="quiz-section">
+    <div class="container">
+        <h2 class="quiz-title">Take our Quiz to find out if you have a complex referral!</h2>
+
+        <div class="d-flex justify-content-center flex-wrap">
+
+            <!-- Educational Mode -->
+            <a href="/questionnaire/categories?mode=EDUCATIONAL"
+               class="custom-btn-red"
+               style="text-decoration: none; display: inline-block; margin: 5px;">
+                Educational
+            </a>
+
+            <!-- Referral Mode -->
+            <a href="/questionnaire/categories?mode=REFERRAL"
+               class="custom-btn-red"
+               style="text-decoration: none; display: inline-block; margin: 5px;">
+                For Referrals
+            </a>
+
         </div>
+    </div>
     </section>
 
     <section class="container management-section"  th:if="${userRole == 'HOSPITAL_ADMIN'}">
@@ -374,13 +408,13 @@
         <h3 class="section-label">Hospital Management</h3>
         <div class="row mb-5">
             <div class="col-12">
-                <div class="action-card" onclick="console.log('Analytics')">
+                <a th:href="@{/hospital-admin}" class="action-card text-decoration-none text-reset">
                     <div class="icon-wrapper">
                         <i class="fas fa-plus-circle"></i>
                     </div>
                     <h3 class="card-title">Create & Delete User Accounts</h3>
                     <p class="card-desc">Visualise all the user accounts and their information, and insert new users</p>
-                </div>
+                </a>
             </div>
         </div>
     </section>
