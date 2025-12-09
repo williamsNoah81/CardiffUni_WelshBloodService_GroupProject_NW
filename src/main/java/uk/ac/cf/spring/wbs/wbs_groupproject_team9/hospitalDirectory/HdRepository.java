@@ -15,7 +15,7 @@ public interface HdRepository extends ListCrudRepository<HdEntity, UUID> {
         SELECT
             name as name,
             reference_code as code
-            from wbs_schema.hospitals
+            from hospitals
     """)
     List<HdDTO> findAllAsDto();
 
