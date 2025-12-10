@@ -134,11 +134,6 @@ public class QuestionnaireRunController {
 
         return "questionnaire/result";
     }
-    @PostMapping("/admin/{id}/reset-logs")
-    public String resetLogs(@PathVariable UUID id) {
-        answerLogRepository.deleteByAnswer_Question_Questionnaire_Id(id);
-        return "redirect:/edit/questionnaire/" + id;
-    }
     @PostMapping("/cancel")
     public String cancelRun(@RequestParam("referenceResultId") UUID refId) {
         ReferenceResult ref = referenceResultRepository.findById(refId)

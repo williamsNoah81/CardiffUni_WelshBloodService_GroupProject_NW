@@ -239,16 +239,6 @@ class QuestionnaireRunControllerTest {
         verify(runService).buildResultView(ref);
     }
 
-    @Test
-    void resetLogs_deletesAnswerLogsAndRedirects() throws Exception {
-        UUID questionnaireId = UUID.randomUUID();
-
-        mockMvc.perform(post("/questionnaire/admin/{id}/reset-logs", questionnaireId.toString()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/edit/questionnaire/" + questionnaireId));
-
-        verify(answerLogRepository).deleteByAnswer_Question_Questionnaire_Id(questionnaireId);
-    }
 
     @Test
     void cancelRun_callsServiceAndRedirectsHome() throws Exception {
