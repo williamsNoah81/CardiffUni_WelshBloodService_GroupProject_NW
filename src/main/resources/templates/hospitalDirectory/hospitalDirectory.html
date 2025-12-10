@@ -12,6 +12,9 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Header -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/styles/main.css}">
     <style>
         :root {
             --brand-red: #EF3A3A;
@@ -290,40 +293,7 @@
 <body>
 
 <!-- Header Section -->
-<header class="custom-header">
-    <div class="container-fluid px-3 px-md-5">
-        <!-- Pill Navbar -->
-        <div class="navbar-pill">
-            <div class="logo-area">
-                <i class="fas fa-heart logo-icon"></i>
-                <div>
-                    <div>Gwasanaeth Gwaed Cymru</div>
-                    <div>Welsh Blood Service</div>
-                </div>
-            </div>
-
-            <div class="user-profile">
-                <span class="d-none d-sm-inline" >Labs Administrator</span>
-                <div class="user-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-            </div>
-        </div>
-
-        <!-- Page Title Area -->
-        <div class="container mt-4 mb-2" style="position: relative; z-index: 2;">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <a href="/home/lab" class="back-link"><i class="fas fa-arrow-left me-2"></i> Back to Dashboard</a>
-                    <div class="text-center page-header-text mt-0">
-                        <h2>Hospital Directory</h2>
-                        <p class="mb-0 opacity-90">Manage registered hospitals and referral codes</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
+<div th:replace="~{fragments/header :: header}"></div>
 
 <!-- Main Content -->
 <main class="main-content">
