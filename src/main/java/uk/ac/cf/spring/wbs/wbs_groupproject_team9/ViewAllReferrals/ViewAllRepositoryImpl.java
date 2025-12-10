@@ -18,11 +18,11 @@ public class ViewAllRepositoryImpl implements ViewAllRepository {
 
     public void setRowMapper() {
         rowMapper = (rs, i) -> new ViewAllDTO(
-                rs.getString("questionnaireName"),
-                rs.getString("categoryName"),
-                rs.getString("outcomeCode"),
-                rs.getTimestamp("createdAt"),
-                rs.getString("hospitalName")
+                rs.getString("q.name"),
+                rs.getString("c.name"),
+                rs.getString("r.outcome_code"),
+                rs.getTimestamp("r.created_at"),
+                rs.getString("h.name")
         );
     }
     public List<ViewAllDTO> getListOfReferrals() {
