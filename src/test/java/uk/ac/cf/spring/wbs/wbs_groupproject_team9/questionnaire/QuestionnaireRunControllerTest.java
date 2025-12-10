@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.QuestionnaireRepository;
@@ -42,6 +43,7 @@ class QuestionnaireRunControllerTest {
     @MockBean
     private AnswerLogRepository answerLogRepository;
 
+    @WithMockUser(username="testuser", password="test123", roles="HOSPITAL_USER")
     @Test
     void showCategories_usesDefaultModeAndReturnsView() throws Exception {
         Questionnaire q = new Questionnaire();
@@ -78,6 +80,7 @@ class QuestionnaireRunControllerTest {
 //        verify(runService).getOrCreateRun(questionnaireId, "EDUCATIONAL");
 //    }
 
+    @WithMockUser(username="testuser", password="test123", roles="HOSPITAL_USER")
     @Test
     void showQuestion_whenNoQuestionsConfigured_showsErrorMessage() throws Exception {
         UUID refId = UUID.randomUUID();
@@ -108,6 +111,7 @@ class QuestionnaireRunControllerTest {
         verify(runService).loadCurrentQuestion(ref);
     }
 
+    @WithMockUser(username="testuser", password="test123", roles="HOSPITAL_USER")
     @Test
     void showQuestion_withQuestion_populatesModel() throws Exception {
         UUID refId = UUID.randomUUID();
@@ -206,6 +210,7 @@ class QuestionnaireRunControllerTest {
         verify(runService).submitAnswer(ref, questionId, answerId);
     }
 
+    @WithMockUser(username="testuser", password="test123", roles="HOSPITAL_USER")
     @Test
     void showResult_buildsResultViewAndReturnsResultTemplate() throws Exception {
         UUID refId = UUID.randomUUID();
