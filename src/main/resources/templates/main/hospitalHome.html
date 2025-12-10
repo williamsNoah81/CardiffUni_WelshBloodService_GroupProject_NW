@@ -321,7 +321,6 @@
         }
 
         .management-section {
-            /* 30px creates the overlap, 20px adds breathing room. Total 50px. */
             padding-top: 50px;
             margin-bottom: 100px;
             position: relative;
@@ -347,12 +346,12 @@
                 <!-- Navigation Links -->
                 <div class="nav-links">
                     <!-- Hospital Admin Links -->
-                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" href="#">All Referrals</a>
-                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" href="#">All Educational Referrals</a>
+                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" th:href="@{/hospital/view-all-referrals}">All Referrals</a>
+                    <a th:if="${userRole == 'HOSPITAL_ADMIN'}" th:href="@{/hospital/view-all-educational-referrals}">All Educational Referrals</a>
 
                     <!-- All Staff Links -->
                     <a  th:href="@{/hospital/view-own-referrals}">My Past Referrals</a>
-                    <a  href="#">My Past Educational Referrals</a>
+                    <a  th:href="@{/hospital/view-own-educational-referrals}">My Past Educational Referrals</a>
                 </div>
             </nav>
         </div>

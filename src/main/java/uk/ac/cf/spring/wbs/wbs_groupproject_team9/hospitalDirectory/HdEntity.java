@@ -1,28 +1,26 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.hospitalDirectory;
 
 
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import java.util.UUID;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.Version;
-import org.springframework.data.relational.core.mapping.Column;
-import org.springframework.data.relational.core.mapping.Table;
 
 
+@Entity
 @Getter
 @Setter
 @Table(name = "hospitals")
 public class HdEntity{
 
     @Id
-    @Column("id")
+    @Column(name = "id")
     private UUID id = UUID.randomUUID();
 
-    @Column("name")
+    @Column(name = "name")
     private String name;
 
-    @Column("reference_code")
+    @Column(name = "reference_code")
     private String referralCode;
 
     @Version

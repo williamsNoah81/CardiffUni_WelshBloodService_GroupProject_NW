@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.util.UUID;
+
 @Entity
 @Getter
 @Setter
@@ -17,7 +19,7 @@ public class User {
     @Id
     @UuidGenerator(style = UuidGenerator.Style.RANDOM)
     @Column(name = "id")
-    private String id;
+    private UUID id;
 
     @Column(name = "first_name")
     private String firstName;

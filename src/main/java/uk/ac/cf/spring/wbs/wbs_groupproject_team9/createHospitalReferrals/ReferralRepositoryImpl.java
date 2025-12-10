@@ -5,11 +5,14 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class ReferralRepositoryImpl implements ReferralRepository {
 
+    private Referral referral;
     private final JdbcTemplate jdbc;
     private RowMapper<Referral> rowMapper;
 
@@ -33,7 +36,7 @@ public class ReferralRepositoryImpl implements ReferralRepository {
     public void saveNew(Referral referral) {
         //This is a prepared statement, therefore will prevent SQL injection,
         //due to the data not being treated as code, and instead as data
-       String sql = "insert into hospitals values (uuid(), ?, ?)";
+       String sql = "insert into hospitals(id, name, reference_code) values (uuid(), ?, ?)";
        jdbc.update(sql, referral.getHospital(), referral.getCode());
     }
 

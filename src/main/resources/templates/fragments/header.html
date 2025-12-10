@@ -12,8 +12,10 @@
         <div class="wbs-nav-pill">
 
             <div class="d-flex align-items-center">
-                <img th:src="@{/images/wbs_logo.png}" alt="WBS Logo" class="logo-image"
-                     style="height: 50px; width: auto; margin-right: 15px;">
+                <a th:href="@{/home/redirect}" class="text-decoration-none">
+                    <img th:src="@{/images/wbs_logo.png}" alt="WBS Logo"
+                         style="height: 50px; width: auto; margin-right: 15px;">
+                </a>
             </div>
 
             <div class="d-flex align-items-center">
@@ -28,6 +30,15 @@
                 <div sec:authorize="!isAuthenticated()">
                     <span class="user-text">Welcome</span>
                 </div>
+
+                <form th:if="${#authorization.expression('isAuthenticated()')}"
+                      th:action="@{/logout}" method="post" class="d-inline ms-3">
+
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold">
+                        <i class="fas fa-sign-out-alt me-1"></i> Logout
+                    </button>
+
+                </form>
 
             </div>
         </div>

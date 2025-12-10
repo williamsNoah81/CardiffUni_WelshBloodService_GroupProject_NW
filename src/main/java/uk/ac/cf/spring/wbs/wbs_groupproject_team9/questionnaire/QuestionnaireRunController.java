@@ -131,13 +131,8 @@ public class QuestionnaireRunController {
         model.addAttribute("outcome", view.outcome());
         model.addAttribute("answerLogs", view.answerRows());
         model.addAttribute("homeUrl", "/home/hospital");
-
+        model.addAttribute("referenceResultId", ref.getId());
         return "questionnaire/result";
-    }
-    @PostMapping("/admin/{id}/reset-logs")
-    public String resetLogs(@PathVariable UUID id) {
-        answerLogRepository.deleteByAnswer_Question_Questionnaire_Id(id);
-        return "redirect:/edit/questionnaire/" + id;
     }
     @PostMapping("/cancel")
     public String cancelRun(@RequestParam("referenceResultId") UUID refId) {
