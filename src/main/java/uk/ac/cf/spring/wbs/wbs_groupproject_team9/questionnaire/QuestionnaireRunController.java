@@ -131,7 +131,7 @@ public class QuestionnaireRunController {
         model.addAttribute("outcome", view.outcome());
         model.addAttribute("answerLogs", view.answerRows());
         model.addAttribute("homeUrl", "/home/hospital");
-
+        model.addAttribute("referenceResultId", ref.getId());
         return "questionnaire/result";
     }
     @PostMapping("/cancel")

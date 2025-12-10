@@ -42,7 +42,7 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     runtimeOnly 'com.h2database:h2'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-
+    implementation 'org.apache.pdfbox:pdfbox:2.0.30'
 }
 
 // All tests run the dev profile
