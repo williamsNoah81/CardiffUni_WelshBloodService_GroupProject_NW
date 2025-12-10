@@ -114,4 +114,3 @@ create table if not exists answer_logs (
      constraint fk_answerlogs_answer
          foreign key (answer_id) references answers(id)
 );
-

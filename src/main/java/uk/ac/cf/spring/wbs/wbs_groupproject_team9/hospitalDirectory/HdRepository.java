@@ -16,6 +16,4 @@ public interface HdRepository extends JpaRepository<HdEntity, UUID> {
 
 
 
-
-
 }

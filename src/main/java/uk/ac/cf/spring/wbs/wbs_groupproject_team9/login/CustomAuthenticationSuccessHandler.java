@@ -59,8 +59,7 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
                 System.out.println(session.getAttribute("HospitalCode"));
                 Role role = roleRepository.findById(user.get().getRoleId());
                 session.setAttribute("userRole", role.getName());
-
-                System.out.println(authentication.getName() + "\n" + session.getAttribute("userId") + "\n" + session.getAttribute("Hospita"));
+                System.out.println(authentication.getName() + "\n" + session.getAttribute("userId") + "\n" + session.getAttribute("userRole"));
 
                 response.sendRedirect("/home/hospital");
             } else {
