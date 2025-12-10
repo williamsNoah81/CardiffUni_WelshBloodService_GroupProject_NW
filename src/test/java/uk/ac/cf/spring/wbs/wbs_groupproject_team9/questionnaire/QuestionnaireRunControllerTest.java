@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.QuestionnaireRepository;
@@ -30,16 +30,16 @@ class QuestionnaireRunControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     private QuestionnaireRunService runService;
 
-    @MockBean
+    @MockitoBean
     private QuestionnaireRepository questionnaireRepository;
 
-    @MockBean
+    @MockitoBean
     private ReferenceResultRepository referenceResultRepository;
 
-    @MockBean
+    @MockitoBean
     private AnswerLogRepository answerLogRepository;
 
     @Test
