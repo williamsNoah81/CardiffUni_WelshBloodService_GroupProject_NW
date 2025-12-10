@@ -26,7 +26,6 @@ class HdRepositoryTests {
 
     @Test
     void findAllAsDto_ShouldReturnCorrectData() {
-        // 1. Arrange
         HdEntity hospital = new HdEntity();
         hospital.setId(UUID.randomUUID());
         hospital.setName("St. Mary's");

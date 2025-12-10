@@ -321,7 +321,6 @@
         }
 
         .management-section {
-            /* 30px creates the overlap, 20px adds breathing room. Total 50px. */
             padding-top: 50px;
             margin-bottom: 100px;
             position: relative;
@@ -358,9 +357,7 @@
         </div>
     </div>
 </header>
-<!-- ==============================
-     UNFINISHED QUESTIONNAIRE BANNER
-     ============================== -->
+
 <div th:if="${hasUnfinishedRun}" class="alert alert-warning text-center" role="alert">
     You have an unfinished questionnaire:
     <strong th:text="${unfinishedQuestionnaireName}">Questionnaire name</strong>
