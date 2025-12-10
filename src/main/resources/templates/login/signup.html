@@ -86,6 +86,11 @@
         <div class="error-text text-center" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></div>
       </div>
 
+      <div class="mb-4">
+        <label class="form-label">Hospital Reference Code</label>
+        <input type="text" th:field="*{hospitalRefCode}" class="form-control" placeholder="Leave empty if Lab Worker">
+      </div>
+
       <button type="submit" class="btn btn-wbs btn-lg">Sign Up</button>
 
       <div class="text-center mt-4">
