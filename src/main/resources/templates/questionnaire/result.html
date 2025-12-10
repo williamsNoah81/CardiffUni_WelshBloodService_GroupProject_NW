@@ -205,7 +205,10 @@
             </div>
         </section>
 
-
+        <a th:href="@{'/questionnaire/result/pdf'(referenceResultId=${referenceResultId})}"
+           class="btn btn-secondary">
+            Download as PDF
+        </a>
         <div class="footer-actions">
             <form th:action="@{${homeUrl}}" method="get" class="d-inline-block">
                 <button type="submit" class="btn-home">
