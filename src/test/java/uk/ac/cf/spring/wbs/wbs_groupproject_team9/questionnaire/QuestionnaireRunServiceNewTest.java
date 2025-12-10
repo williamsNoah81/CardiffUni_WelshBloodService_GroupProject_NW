@@ -202,8 +202,6 @@ class QuestionnaireRunServiceNewTest {
         assertFalse(result.completed());
     }
 
-    // =================== 回退逻辑 ===================
-
     /**
      * When clicking "Return to Previous Question", the last AnswerLog should be deleted.
      */
@@ -224,8 +222,6 @@ class QuestionnaireRunServiceNewTest {
 
         verify(answerLogRepository).delete(last);
     }
-
-    // =================== submitAnswer ===================
 
     /**
      * submitAnswer - The first time answering this question with no outcomeCode in the answer.
@@ -340,8 +336,6 @@ class QuestionnaireRunServiceNewTest {
         verify(answerLogRepository).save(any(AnswerLog.class));
         verify(referenceResultRepository).save(ref);
     }
-
-
 
     /**
      * The "buildResultView" function will look up the "Outcome" based on the "outcomeCode".
