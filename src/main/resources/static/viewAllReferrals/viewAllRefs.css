@@ -1,0 +1,159 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* --- Main Content --- */
+.main-container {
+    margin-top: -3rem; /* Pulls content up to overlap header */
+    padding-bottom: 3rem;
+}
+
+.search-bar {
+    background: white;
+    border-radius: 50px;
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    max-width: 600px;
+}
+.search-bar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 10px;
+    color: #555;
+}
+.search-bar i {
+    color: #aaa;
+}
+
+/* --- Table Card --- */
+.table-card {
+    background: white;
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    padding: 1rem;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    border-bottom: none;
+    color: #8898aa;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.table tbody td {
+    padding: 1.2rem 1rem;
+    border-bottom: none; /* REMOVED BORDER FOR CLEANER LOOK */
+    color: #000; /* CHANGED TO PURE BLACK */
+    font-size: 0.95rem;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Specific Column Styling */
+.doc-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #f1f3f5;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    margin-right: 12px;
+}
+
+.questionnaire-name {
+    font-weight: 600;
+    color: #000; /* CHANGED TO PURE BLACK */
+}
+
+.status-badge {
+    /* Removed padding and background radius to remove the "box" look */
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* --- Outcome Badge Colors (Text Only - All Black) --- */
+
+/* Purple (Complex) */
+.badge-complex {
+    background-color: transparent;
+    color: #000; /* CHANGED TO BLACK */
+}
+
+/* Grey (Non-complex) */
+.badge-non-complex {
+    background-color: transparent;
+    color: #000; /* CHANGED TO BLACK */
+}
+
+/* Blue (Default / Info) */
+.badge-info {
+    background-color: transparent;
+    color: #000; /* CHANGED TO BLACK */
+}
+
+/* Green (Success/Complete) */
+.badge-success {
+    background-color: transparent;
+    color: #000; /* CHANGED TO BLACK */
+}
+
+/* Yellow (Pending/Warning) */
+.badge-warning {
+    background-color: transparent;
+    color: #000; /* CHANGED TO BLACK */
+}
+
+.action-btn {
+    color: #8898aa;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: color 0.2s;
+    text-decoration: none !important; /* REMOVES UNDERLINE OUTLINES */
+}
+.action-btn:hover {
+    color: #e31c23;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1rem 0.5rem 1rem;
+    border-top: 1px solid #f0f0f0;
+    color: #8898aa;
+    font-size: 0.9rem;
+}
+
+.page-link-custom {
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-left: 5px;
+    text-decoration: none;
+    color: #8898aa;
+}
+.page-link-custom.active {
+    background-color: #e31c23;
+    color: white;
+}

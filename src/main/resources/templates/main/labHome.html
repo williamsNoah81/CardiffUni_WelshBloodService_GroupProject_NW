@@ -280,13 +280,13 @@
             </a>
         </div>
         <div class="col-md-6 col-lg-4 mb-4 mb-lg-0">
-            <div class="action-card" onclick="console.log('View Referrals')">
+            <a href="/lab/view-all-referrals" class="action-card text-decoration-none text-reset" onclick="console.log('View Referrals')">
                 <div class="icon-wrapper">
                     <i class="fas fa-clipboard-check"></i>
                 </div>
                 <h3 class="card-title">View Hospital Referrals</h3>
                 <p class="card-desc">Browse incoming referrals from all hospitals, track status, and review results.</p>
-            </div>
+            </a>
         </div>
         <div class="col-md-6 col-lg-4">
             <a class="action-card text-decoration-none text-reset" th:href="@{/lab/hospitalDirectory}" onclick="console.log('View All Hospitals')">
