@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.QuestionnaireRepository;
@@ -48,6 +49,7 @@ class QuestionnaireRunControllerExtraTest {
      * - Return to the view "questionnaire/categories"
      */
     @Test
+    @WithMockUser(username = "user", password = "abc", roles = "HOSPITAL_USER")
     void showCategories_usesDefaultModeAndReturnsView() throws Exception {
         Questionnaire q = new Questionnaire();
         q.setId(UUID.randomUUID());
@@ -71,6 +73,7 @@ class QuestionnaireRunControllerExtraTest {
      * - Put outcome / answerLogs / homeUrl into the model
      */
     @Test
+    @WithMockUser(username = "user", password = "abc", roles = "HOSPITAL_USER")
     void showResult_usesServiceResultViewAndRendersTemplate() throws Exception {
         UUID refId = UUID.randomUUID();
         ReferenceResult ref = new ReferenceResult();

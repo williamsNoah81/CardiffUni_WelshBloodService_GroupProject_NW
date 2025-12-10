@@ -44,6 +44,7 @@ class QuestionnaireRunControllerTest {
     private AnswerLogRepository answerLogRepository;
 
     @Test
+    @WithMockUser(username = "user", password = "abc", roles = "HOSPITAL_USER")
     void showCategories_usesDefaultModeAndReturnsView() throws Exception {
         Questionnaire q = new Questionnaire();
         q.setId(UUID.randomUUID());
@@ -80,6 +81,7 @@ class QuestionnaireRunControllerTest {
 //    }
 
     @Test
+    @WithMockUser(username = "user", password = "abc", roles = "HOSPITAL_USER")
     void showQuestion_whenNoQuestionsConfigured_showsErrorMessage() throws Exception {
         UUID refId = UUID.randomUUID();
 
@@ -110,6 +112,7 @@ class QuestionnaireRunControllerTest {
     }
 
     @Test
+    @WithMockUser(username = "user", password = "abc", roles = "HOSPITAL_USER")
     void showQuestion_withQuestion_populatesModel() throws Exception {
         UUID refId = UUID.randomUUID();
 
@@ -208,6 +211,7 @@ class QuestionnaireRunControllerTest {
     }
 
     @Test
+    @WithMockUser(username = "user", password = "abc", roles = "HOSPITAL_USER")
     void showResult_buildsResultViewAndReturnsResultTemplate() throws Exception {
         UUID refId = UUID.randomUUID();
 
