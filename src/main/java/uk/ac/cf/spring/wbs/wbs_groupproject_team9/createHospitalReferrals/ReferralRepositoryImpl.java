@@ -66,8 +66,6 @@ public class ReferralRepositoryImpl implements ReferralRepository {
         String hospitalName = referral.getHospital();
         String sql = "select name, reference_code from hospitals where name = ?";
         int rows = jdbc.query(sql,rowMapper,hospitalName).size();
-        boolean result = rows == 0;
-        System.out.println(result);
-        return result;
+        return rows == 0;
     }
 }
