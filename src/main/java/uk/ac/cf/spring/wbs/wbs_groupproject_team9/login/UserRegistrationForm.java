@@ -19,6 +19,7 @@ public class UserRegistrationForm {
     @Email(message = "Please provide a valid email address")
     private String email;
 
+//  prevents a simple password, leading to mitigation of brute force attacks
     @Size(min = 8, message = "Password must be 8+ characters")
     private String password;
 

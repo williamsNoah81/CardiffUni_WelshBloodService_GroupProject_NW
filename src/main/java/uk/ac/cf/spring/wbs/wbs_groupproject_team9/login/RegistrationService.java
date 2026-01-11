@@ -15,6 +15,8 @@ public class RegistrationService {
     }
 
     public void register(UserRegistrationForm form) {
+//      The password encoder is used so that the inputted password
+//      is not stored as plain text and cannot be identified
         String encodedPass = passwordEncoder.encode(form.getPassword());
         String dbRole = "";
         String refCode = null;
