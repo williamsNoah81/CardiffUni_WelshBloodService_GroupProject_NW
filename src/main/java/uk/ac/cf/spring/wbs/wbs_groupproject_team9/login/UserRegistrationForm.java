@@ -14,6 +14,8 @@ public class UserRegistrationForm {
     private String lastName;
 
     @NotEmpty(message = "Email Required")
+    // This mitigated XSS by making sure that this is the correct format
+    // which includes the lack of <> before the @
     @Email(message = "Please provide a valid email address")
     private String email;
 

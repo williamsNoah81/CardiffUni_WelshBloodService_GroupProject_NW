@@ -18,6 +18,8 @@ public class HospitalStaffEditForm {
     @Size(min = 3, max = 50, message = "Last name must be between 3 and 50 characters")
     private String lastName;
 
+    // This mitigated XSS by making sure that this is the correct format
+    // which includes the lack of <> before the @
     @Email(message = "Invalid email format")
     @NotEmpty(message = "Email is required")
     private String email;
