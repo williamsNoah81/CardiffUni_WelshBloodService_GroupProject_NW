@@ -10,6 +10,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.security.Principal;
 import java.util.List;
 
 @Slf4j
@@ -36,7 +37,9 @@ public class ReferralController {
     @PostMapping("/referral")
     public ModelAndView createReferral(@Valid @ModelAttribute Referral referral,
                                        BindingResult bindingResult,
-                                       Model model) {
+                                       Model model,
+                                       Principal principal) {
+        String username = (principal != null) ? principal.getName() : "Unknown";
         //posts new hospital to database
 
         ModelAndView mav;
@@ -49,21 +52,21 @@ public class ReferralController {
             );
             //code is generated within .saveReferral()
             referralService.saveReferral(newReferral);
-            logging.info("A new hospital, '{}' , has been referred", referral.getHospital());
-            logging.info("The code, '{}' has been generated for '{}' during creation", referral.getCode(), referral.getHospital());
+            logging.info("A new hospital, '{}' , has been referred by user '{}'", referral.getHospital(), username);
+            logging.info("The code, '{}' has been generated for '{}' during creation by user '{}'", referral.getCode(), referral.getHospital(), username);
             mav = new ModelAndView("redirect:/lab/hospitalDirectory");
         }
         return mav;
     }
 
     @GetMapping({"/generate"})
-    public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
+    public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital, Principal principal) {
+        String username = (principal != null) ? principal.getName() : "Unknown";
         //Initial page made for generating codes, no longer in use
         //Could be deleted in the future, but will be used for analysis
 
         ModelAndView mav = new ModelAndView("createHospitalReferrals/ReferralLab");
         String code;
-        System.out.println("hospital: " + thisHospital);
         if(thisHospital != null) {
             code = referralService.getReferral(thisHospital).getCode();
         } else {
@@ -78,19 +81,21 @@ public class ReferralController {
     }
 
     @PostMapping({"/generate"})
-    public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral) {
+    public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral, Principal principal) {
+        String username = (principal != null) ? principal.getName() : "Unknown";
+
         //Initial page made for generating codes, no longer in use
         //Could be deleted in the future, but will be used for analysis
 
         String hospitalName = referral.getHospital();
-        logging.info("hospitalName: {}", hospitalName);
+        logging.info("User, '{}' is trying to generate a code for hospitalName: '{}'",username, hospitalName);
         if(hospitalName == null || hospitalName.equals("Choose")) {
             return new ModelAndView("redirect:/lab/generate");
         } else {
             Referral ref = referralService.getReferral(hospitalName);
             if (ref.getCode().isEmpty()) {
                 referralService.saveReferral(ref);
-                logging.info("The code, '{}' has been generated for '{}'", ref.getCode(), ref.getHospital());
+                logging.info("User, '{}', has generated code, '{}', for hospital, '{}'",username, ref.getCode(), ref.getHospital());
             }
             return new ModelAndView("redirect:/lab/generate?hospital=" + hospitalName);
         }

@@ -38,7 +38,7 @@ public class QuestionnaireController {
     public ResponseEntity<String> deleteQuestionnaire(@PathVariable String categoryName, Principal principal) {
         String username = (principal != null) ? principal.getName() : "Unknown";
 
-        // Log of whos is deleting the questionnaire
+        // Log of who is deleting the questionnaire
         logger.info("LOGGIN: User '{}' is attempting to delete questionnaire category '{}'", username, categoryName);
 
         try {
@@ -59,7 +59,7 @@ public class QuestionnaireController {
     public ResponseEntity<String> saveQuestionnaire(@Valid @RequestBody QuestionnaireDTO questionnaireDTO, Principal principal) {
         String username = (principal != null) ? principal.getName() : "Unknown";
 
-        // Log whos trying to make changes
+        // Log who is trying to make changes
         logger.info("LOGGIN: User '{}' is attempting to save questionnaire '{}'", username, questionnaireDTO.getName());
 
         try {
