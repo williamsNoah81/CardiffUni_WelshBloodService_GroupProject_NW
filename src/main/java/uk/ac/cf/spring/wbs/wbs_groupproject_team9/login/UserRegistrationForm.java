@@ -15,7 +15,7 @@ public class UserRegistrationForm {
 
     @NotEmpty(message = "Email Required")
     // This mitigated XSS by making sure that this is the correct format
-    // which includes the lack of <> before the @
+    // It also mitigates SQL Injection in the same way
     @Email(message = "Please provide a valid email address")
     private String email;
 

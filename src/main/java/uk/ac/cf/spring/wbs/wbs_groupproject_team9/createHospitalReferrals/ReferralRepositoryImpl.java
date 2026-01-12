@@ -28,6 +28,8 @@ public class ReferralRepositoryImpl implements ReferralRepository {
         );
     }
 
+    // All functions use JDBC prepared statements
+    // which treat inputs as data, preventing SQL Injection
     public void update(Referral referral) {
         String sql = "update hospitals set reference_code = ? where name = ?";
         jdbc.update(sql, referral.getCode(), referral.getHospital());
@@ -35,7 +37,7 @@ public class ReferralRepositoryImpl implements ReferralRepository {
 
     public void saveNew(Referral referral) {
         //This is a prepared statement, therefore will prevent SQL injection,
-        //due to the data not being treated as code, and instead as data
+        //due to the input not being treated as code, and instead as data
        String sql = "insert into hospitals(id, name, reference_code) values (uuid(), ?, ?)";
        jdbc.update(sql, referral.getHospital(), referral.getCode());
     }
