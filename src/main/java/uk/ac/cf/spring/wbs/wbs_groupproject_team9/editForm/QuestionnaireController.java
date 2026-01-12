@@ -44,11 +44,12 @@ public class QuestionnaireController {
         try {
             questionnaireService.deleteQuestionnaireAndCategory(categoryName);
 
-            // Log when user succesfully delets the questionnaire
+            // Log when user successfully deletes the questionnaire
             logger.info("LOGGIN: User '{}' successfully deleted the category:'{}'", username, categoryName);
             return ResponseEntity.ok("Deleted successfully");
 
         } catch (Exception e) {
+            //logs is there is an error with deleting
             logger.error("User '{}' failed to delete the category: '{}'. Error: {}", username, categoryName, e.getMessage(), e);
             return ResponseEntity.badRequest().body("Error deleting: " + e.getMessage());
         }
@@ -65,6 +66,7 @@ public class QuestionnaireController {
         try {
             questionnaireService.saveQuestionnaire(questionnaireDTO);
 
+            //log of successfully saving a questionnaire
             logger.info("LOGGIN: User '{}' successfully saved questionnaire '{}'", username, questionnaireDTO.getName());
             return ResponseEntity.ok("Saved successfully");
 

@@ -52,6 +52,7 @@ public class ReferralController {
             );
             //code is generated within .saveReferral()
             referralService.saveReferral(newReferral);
+            //logs the name of the hospital, user and the code generated for a new hospital
             logging.info("A new hospital, '{}' , has been referred by user '{}'", newReferral.getHospital(), username);
             logging.info("The code, '{}' has been generated for '{}' during creation by user '{}'", newReferral.getCode(), newReferral.getHospital(), username);
             mav = new ModelAndView("redirect:/lab/hospitalDirectory");
@@ -60,8 +61,7 @@ public class ReferralController {
     }
 
     @GetMapping({"/generate"})
-    public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital, Principal principal) {
-        String username = (principal != null) ? principal.getName() : "Unknown";
+    public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
         //Initial page made for generating codes, no longer in use
         //Could be deleted in the future, but will be used for analysis
 
@@ -88,6 +88,7 @@ public class ReferralController {
         //Could be deleted in the future, but will be used for analysis
 
         String hospitalName = referral.getHospital();
+        //logs who is trying to generate a code for a hospital
         logging.info("User, '{}' is trying to generate a code for hospitalName: '{}'",username, hospitalName);
         if(hospitalName == null || hospitalName.equals("Choose")) {
             return new ModelAndView("redirect:/lab/generate");
@@ -95,6 +96,7 @@ public class ReferralController {
             Referral ref = referralService.getReferral(hospitalName);
             if (ref.getCode().isEmpty()) {
                 referralService.saveReferral(ref);
+                //logs who has generated a code
                 logging.info("User, '{}', has generated code, '{}', for hospital, '{}'",username, ref.getCode(), ref.getHospital());
             }
             return new ModelAndView("redirect:/lab/generate?hospital=" + hospitalName);
