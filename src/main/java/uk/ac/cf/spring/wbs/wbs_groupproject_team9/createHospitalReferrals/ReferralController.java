@@ -52,8 +52,8 @@ public class ReferralController {
             );
             //code is generated within .saveReferral()
             referralService.saveReferral(newReferral);
-            logging.info("A new hospital, '{}' , has been referred by user '{}'", referral.getHospital(), username);
-            logging.info("The code, '{}' has been generated for '{}' during creation by user '{}'", referral.getCode(), referral.getHospital(), username);
+            logging.info("A new hospital, '{}' , has been referred by user '{}'", newReferral.getHospital(), username);
+            logging.info("The code, '{}' has been generated for '{}' during creation by user '{}'", newReferral.getCode(), newReferral.getHospital(), username);
             mav = new ModelAndView("redirect:/lab/hospitalDirectory");
         }
         return mav;

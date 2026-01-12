@@ -22,14 +22,14 @@ public class HdController {
 
         List<HdDTO> hospitals = hdService.getAllHospitals();
 
-        // --- DEBUGGING BLOCK START ---
-        System.out.println("--------------------------------------------------");
-        System.out.println("FOUND " + hospitals.size() + " HOSPITALS");
-        for (HdDTO h : hospitals) {
-            System.out.println("Name: '" + h.getName() + "' | Code: '" + h.getCode() + "'");
-        }
-        System.out.println("--------------------------------------------------");
-        // --- DEBUGGING BLOCK END ---
+//        // --- DEBUGGING BLOCK START ---
+//        System.out.println("--------------------------------------------------");
+//        System.out.println("FOUND " + hospitals.size() + " HOSPITALS");
+//        for (HdDTO h : hospitals) {
+//            System.out.println("Name: '" + h.getName() + "' | Code: '" + h.getCode() + "'");
+//        }
+//        System.out.println("--------------------------------------------------");
+//        // --- DEBUGGING BLOCK END ---
 
         model.addAttribute("hospitals", hospitals);
 
