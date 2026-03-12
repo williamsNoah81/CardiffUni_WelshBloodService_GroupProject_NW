@@ -48,6 +48,13 @@ dependencies {
 // All tests run the dev profile
 tasks.named('test') {
     useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = false
+        showExceptions = true
+        showStackTraces = false
+        exceptionFormat = 'short'
+    }
     systemProperty 'spring.profiles.active', 'test'
 }
 
