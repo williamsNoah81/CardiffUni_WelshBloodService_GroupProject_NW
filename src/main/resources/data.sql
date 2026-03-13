@@ -1,5 +1,3 @@
-ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD('comsc');
-FLUSH PRIVILEGES;
 INSERT INTO outcomes (code, label, descriptions) VALUES
                                                      ('END', 'Process Complete', 'The process has ended successfully.'),
                                                      ('RCI', 'Refer to RCI', 'Please refer to the Reference Centre for Investigations.'),
