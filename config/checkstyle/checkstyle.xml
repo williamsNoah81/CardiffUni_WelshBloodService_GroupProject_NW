@@ -4,9 +4,6 @@
         "https://checkstyle.org/dtds/configuration_1_3.dtd">
 
 <!--
-    This is the Google checkstyle standard, which I have used for this project
-
-
     Checkstyle configuration that checks the Google coding conventions from Google Java Style
     that can be found at https://google.github.io/styleguide/javaguide.html
 
