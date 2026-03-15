@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.List;
 
 @Controller
-@RequestMapping("/lab")
+//@RequestMapping("/lab")
 public class HdController {
 
     private final HdService hdService;
@@ -17,7 +17,7 @@ public class HdController {
         this.hdService = hdService;
     }
 
-    @GetMapping("/hospitalDirectory")
+    @GetMapping("/lab/hospitalDirectory")
     public String showHospitalDirectory(Model model){
 
         List<HdDTO> hospitals = hdService.getAllHospitals();

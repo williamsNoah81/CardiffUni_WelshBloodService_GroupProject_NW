@@ -12,7 +12,7 @@ import uk.ac.cf.spring.wbs.wbs_groupproject_team9.questionnaire.model.ReferenceR
 import java.util.Optional;
 
 @Controller
-@RequestMapping("/home")
+//@RequestMapping("/home")
 public class HomeController {
 
     private final QuestionnaireRunService runService;
@@ -21,7 +21,7 @@ public class HomeController {
         this.runService = runService;
     }
 
-    @GetMapping("/hospital")
+    @GetMapping("/home/hospital")
     public String hospitalHomePage(Model model, HttpSession session) {
 
         // ---- 1. userRole ----
@@ -51,7 +51,7 @@ public class HomeController {
         return "main/hospitalHome";
     }
 
-    @GetMapping("/lab")
+    @GetMapping("/home/lab")
     public String labHomePage() {
         return "main/labHome";
     }
