@@ -48,7 +48,7 @@ public class HomeController {
         }
 
 
-        return "/main/hospitalHome";
+        return "main/hospitalHome";
     }
 
     @GetMapping("/lab")

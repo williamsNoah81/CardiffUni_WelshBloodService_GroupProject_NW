@@ -17,15 +17,15 @@ public class LoginController {
     @GetMapping("/home/redirect")
     public String redirectBasedOnRole(Authentication auth) {
         if (auth.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_LAB_WORKER"))) {
-            return "redirect:/home/lab";
+            return "redirect:home/lab";
         }
         else if (auth.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_HOSPITAL_ADMIN"))) {
-            return "redirect:/home/hospital";
+            return "redirect:home/hospital";
         }
         else if (auth.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_HOSPITAL_USER"))) {
-            return "redirect:/home/hospital";
+            return "redirect:home/hospital";
         }
-        return "redirect:/login";
+        return "redirect:login";
     }
 
 }
