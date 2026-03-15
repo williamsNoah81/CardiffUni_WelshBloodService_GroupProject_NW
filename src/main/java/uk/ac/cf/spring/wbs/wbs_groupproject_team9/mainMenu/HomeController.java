@@ -53,7 +53,7 @@ public class HomeController {
 
     @GetMapping("/lab")
     public String labHomePage() {
-        return "/main/labHome";
+        return "main/labHome";
     }
 
 }
