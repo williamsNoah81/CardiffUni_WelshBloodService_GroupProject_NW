@@ -15,7 +15,7 @@ import java.util.List;
 
 @Slf4j
 @Controller
-@RequestMapping("/lab")
+//@RequestMapping("/lab")
 public class ReferralController {
 
     // Create logger
@@ -25,7 +25,7 @@ public class ReferralController {
 
     public ReferralController(ReferralService referralService) {this.referralService = referralService;}
 
-    @GetMapping("/referral")
+    @GetMapping("/lab/referral")
     public ModelAndView createReferral() {
         //gets the page to add a new hospital
 
@@ -34,7 +34,7 @@ public class ReferralController {
         return  mav;
     }
 
-    @PostMapping("/referral")
+    @PostMapping("/lab/referral")
     public ModelAndView createReferral(@Valid @ModelAttribute Referral referral,
                                        BindingResult bindingResult,
                                        Model model,
@@ -60,7 +60,7 @@ public class ReferralController {
         return mav;
     }
 
-    @GetMapping({"/generate"})
+    @GetMapping({"/lab/generate"})
     public ModelAndView referralPageLab(@RequestParam(name="hospital", required = false)String thisHospital) {
         //Initial page made for generating codes, no longer in use
         //Could be deleted in the future, but will be used for analysis
@@ -80,7 +80,7 @@ public class ReferralController {
         return mav;
     }
 
-    @PostMapping({"/generate"})
+    @PostMapping({"/lab/generate"})
     public ModelAndView generateCodeForHospital (@ModelAttribute("referral") Referral referral, Principal principal) {
         String username = (principal != null) ? principal.getName() : "Unknown";
 
