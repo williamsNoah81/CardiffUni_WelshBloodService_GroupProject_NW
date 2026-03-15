@@ -55,7 +55,7 @@ public class ReferralController {
             //logs the name of the hospital, user and the code generated for a new hospital
             logging.info("A new hospital, '{}' , has been referred by user '{}'", newReferral.getHospital(), username);
             logging.info("The code, '{}' has been generated for '{}' during creation by user '{}'", newReferral.getCode(), newReferral.getHospital(), username);
-            mav = new ModelAndView("redirect:lab/hospitalDirectory");
+            mav = new ModelAndView("redirect:/hospitalDirectory");
         }
         return mav;
     }
@@ -99,7 +99,7 @@ public class ReferralController {
                 //logs who has generated a code
                 logging.info("User, '{}', has generated code, '{}', for hospital, '{}'",username, ref.getCode(), ref.getHospital());
             }
-            return new ModelAndView("redirect:/lab/generate?hospital=" + hospitalName);
+            return new ModelAndView("redirect:/generate?hospital=" + hospitalName);
         }
     }
 
