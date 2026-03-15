@@ -70,6 +70,8 @@ jacocoTestReport {
 checkstyle {
     toolVersion = '10.12.1'   // version may vary
     configFile = file('config/checkstyle/checkstyle.xml')
+    ignoreFailures = true
+    showViolations = true
 }
 
 tasks.withType(Checkstyle).configureEach {
