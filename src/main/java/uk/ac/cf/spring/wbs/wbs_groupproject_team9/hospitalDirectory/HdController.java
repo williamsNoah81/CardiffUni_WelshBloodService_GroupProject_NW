@@ -33,6 +33,6 @@ public class HdController {
 
         model.addAttribute("hospitals", hospitals);
 
-        return "/hospitalDirectory/hospitalDirectory";
+        return "hospitalDirectory/hospitalDirectory";
     }
 }
