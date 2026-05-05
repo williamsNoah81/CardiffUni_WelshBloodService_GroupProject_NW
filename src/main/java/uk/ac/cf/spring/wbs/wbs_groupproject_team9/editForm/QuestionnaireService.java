@@ -1,6 +1,8 @@
 package uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm;
 
-import jakarta.transaction.Transactional;
+//import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional; // CHANGE: different transactional imported
+import org.springframework.transaction.annotation.Isolation;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Answer;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Category;
 import uk.ac.cf.spring.wbs.wbs_groupproject_team9.editForm.entity.Question;
@@ -107,7 +109,7 @@ public class QuestionnaireService {
     }
 
     // For saving changes to a questionnaire
-    @Transactional
+    @Transactional(isolation = Isolation.SERIALIZABLE) // CHANGE: added serializable so that only one happens at a time
     public void saveQuestionnaire(QuestionnaireDTO dto) {
 
         // Check if the category already exists

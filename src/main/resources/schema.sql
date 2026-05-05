@@ -35,7 +35,7 @@ create table if not exists categories (
 create table if not exists questionnaire (
      id UUID PRIMARY KEY,
      category_id UUID NOT NULL,
-     name varchar(150) NOT NULL,
+     name varchar(150) NOT NULL UNIQUE , # CHANGE: added unique here to create an index
      start_statement TEXT,
      last_updated DATETIME,
 
